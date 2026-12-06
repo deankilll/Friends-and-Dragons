@@ -1,0 +1,22 @@
+# Keeps the free Supabase project awake (it pauses after 7 days without activity)
+# Put this file in the repo at: .github/workflows/keepalive.yml
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: '17 6 */3 * *'   # every 3 days
+  workflow_dispatch: {}
+permissions:
+  actions: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the database
+        run: |
+          curl -fsS -X POST "https://mrpdkuyztuxjfnstzdbb.supabase.co/rest/v1/rpc/fd_ping" \
+            -H "apikey: sb_publishable_CwXQRgo4xTyoxLYUOaKzGg_kaKBkanJ" \
+            -H "Content-Type: application/json" -d '{}'
+      - name: Keep this schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable" || true
