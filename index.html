@@ -606,13 +606,13 @@ const blank=()=>({id:uid(),v:{},atk:[],inv:[],items:[],spells:[],rolls:[],cb:[],
 let S;try{S=JSON.parse(localStorage.fdData)}catch(e){}
 if(!S||!S.chars||!S.chars.length){const c=blank();c.v.name='New Hero';S={cur:c.id,chars:[c]}}
 
-const APP_VER='1.35';/* file version: bump the number after the dot with every new file (friends-and-dragons35.html = 1.35) */
+const APP_VER='1.38';/* file version: bump the number after the dot with every new file (friends-and-dragons38.html = 1.38) */
 const SN_COL={NPC:'#2f5d8a',Loot:'#8a5a14',Quest:'#7a1a14',Clue:'#3d6b3a',Rule:'#5b4a7a'},SN_TAGS=Object.keys(SN_COL);
 let snOpen=false,snTab='notes',snFil='All',snTag='Quest',snView=null;
 const $=id=>document.getElementById(id);
 {const e=document.getElementById('appver');if(e)e.textContent='v'+APP_VER}
 const C=()=>S.chars.find(c=>c.id==S.cur)||S.chars[0];
-const save=()=>localStorage.fdData=JSON.stringify(S);
+let save=()=>localStorage.fdData=JSON.stringify(S);
 const V=(k,d='')=>C().v[k]??d,N=k=>+V(k,0)||0;
 const mod=k=>Math.floor((N(k)-10)/2),sg=n=>(n>=0?'+':'')+n,pb=()=>N('pb')||2;
 const inp=(k,l,t='text',cls='')=>`<div class="${cls}"><label>${l}</label><input type="${t}" value="${String(V(k)).replace(/"/g,'&quot;')}" oninput="set('${k}',this.value,${t=='number'})"></div>`;
@@ -633,14 +633,14 @@ $('sel').innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id==c.id?'selecte
 
 $('p0').innerHTML=`<div class="box"><div class="f hdrf">${inp('name','Character Name')}${cbx('cls','Class','dl-cls')}<div class="cmb"><label>Level (1–99)</label>${cmbH('cmlvl',V('lvl',1),'lvl','Lv','inputmode="numeric" maxlength="2"')}</div><div class="cmb"><label>Background</label>${cmbH('cmbg',V('bg'),'bg','Pick or type…')}</div>${inp('pl','Player Name')}${cbx('race','Race','dl-rc')}${inp('al','Alignment')}</div>${mcBox()}</div><div class="dv"><svg class="art"><use href="#dr"/></svg></div>
 <div class="grid"><div class="box"><h3>Abilities</h3><div class="ab" style="font-size:.7rem;font-family:Cinzel"><span style="width:42px"></span><span style="flex:1">Ability <small>(racial bonuses are added automatically)</small></span><span style="width:60px;text-align:center">Base</span></div>${AB.map(a=>`<div class="ab"><div class="mod" id="m_${a}"></div><div style="flex:1"><label>${AN[a]}</label><br><small id="rb_${a}" style="color:var(--gold)"></small></div>${inp(a,'','number')}</div>`).join('')}
-<h3 class="sh">Proficiency & Saves</h3><div class="f">${inp('pb','Prof. Bonus','number')}<div><label>Inspiration</label><br>${chk('insp')}</div></div>
-${AB.map(a=>`<div class="row">${chk('sp_'+a)}<span class="nm" id="s_${a}"></span><span class="n">${AN[a]} Save</span></div>`).join('')}</div>
-<div class="box"><h3>Combat</h3><div class="stg"><div class="stat"><label>Armor Class</label><input type="number" value="${esc(V('ac'))}" aria-label="Armor Class" oninput="set('ac',this.value,true)"></div><div class="stat"><label>Speed</label><div class="spdw"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="${parseInt(V('spd'))||''}" aria-label="Speed in feet" oninput="spdSet(this)"><span class="spdu" aria-hidden="true">ft</span></div></div><div class="stat"><label>Initiative</label><input id="ini" type="text" inputmode="numeric" aria-label="Initiative" title="Automatic from Dexterity — type to override, clear to go back to automatic" oninput="ovSet('iniO',this)" onblur="ovBlur()"></div><div class="stat"><label>Passive Perception</label><input id="pp" type="text" inputmode="numeric" aria-label="Passive Perception" title="Automatic from Wisdom (Perception) — type to override, clear to go back to automatic" oninput="ovSet('ppO',this)" onblur="ovBlur()"></div></div>
-<h3 class="sh">Hit Points</h3><div class="hpb"><div class="f big">${inp('hp','Current','number')}${inp('mhp','Max','number')}${inp('thp','Temp','number')}</div>
+<h3 class="sh">Proficiency & Saves</h3><div class="f">${inp('pb','Prof. Bonus','number')}<div class="inspw"><label>Inspiration</label><br>${chk('insp')}</div></div>
+<div class="svl">${AB.map(a=>`<div class="row svr">${chk('sp_'+a)}<span class="nm" id="s_${a}"></span><span class="n">${AN[a]} Save</span></div>`).join('')}</div></div>
+<div class="mcol"><div class="box zone zc"><h3 class="zh"><span class="zi" aria-hidden="true">⚔</span>Combat</h3><div class="stg"><div class="stat"><label>Armor Class</label><input type="number" value="${esc(V('ac'))}" aria-label="Armor Class" oninput="set('ac',this.value,true)"></div><div class="stat"><label>Speed</label><div class="spdw"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="${parseInt(V('spd'))||''}" aria-label="Speed in feet" oninput="spdSet(this)"><span class="spdu" aria-hidden="true">ft</span></div></div><div class="stat"><label>Initiative</label><input id="ini" type="text" inputmode="numeric" aria-label="Initiative" title="Automatic from Dexterity — type to override, clear to go back to automatic" oninput="ovSet('iniO',this)" onblur="ovBlur()"></div><div class="stat"><label>Passive Perception</label><input id="pp" type="text" inputmode="numeric" aria-label="Passive Perception" title="Automatic from Wisdom (Perception) — type to override, clear to go back to automatic" oninput="ovSet('ppO',this)" onblur="ovBlur()"></div></div></div>
+<div class="box zone zhp"><h3 class="zh"><span class="zi" aria-hidden="true">❤</span>Hit Points</h3><div class="hpb"><div class="f big">${inp('hp','Current','number')}${inp('mhp','Max','number')}${inp('thp','Temp','number')}</div>
 <div class="hpheal"><button type="button" class="rb" onclick="shortRest()" title="Restore short-rest abilities">↺ Short Rest</button><button type="button" onclick="healFull()" title="Restore Current HP to Max HP">Heal</button><button type="button" class="rb${sodWs()?' blk':''}" onclick="rest()" title="${sodWs()?'No long rests in the Wasteland':'Long rest: restore all slots, HP, abilities and death saves'}">🌙 Long Rest</button></div>${sodBar()}
-<div class="dhr"><div class="dhd"><h4 class="subh">Death Saves</h4><div class="dsv"><div class="dsr"><span>Success</span><span class="dsb">${[0,1,2].map(i=>chk('ds'+i)).join('')}</span></div><div class="dsr"><span>Failure${sodPds()?'<small class="dsp">persists</small>':''}</span><span class="dsb">${[0,1,2].map(i=>chk('df'+i)).join('')}</span></div></div></div><div class="hdd"><h4 class="subh">Hit Dice</h4>${hdSel()}</div></div></div>
-<h3 class="sh">Equipment & Currency</h3><div class="eqb eqs ctr"><div class="f">${['cp','sp','ep','gp','pp2'].map(k=>inp(k,k=='pp2'?'PP':k.toUpperCase(),'number')).join('')}</div><h4 class="subh">Equipment</h4><div class="eqitems"><div id="eql"></div></div><br>${ta('equip','Other gear &amp; notes')}<button type="button" class="eqadd" onclick="addItem()">+ Add Item</button></div></div>
-<div class="box"><h3>Skills <small>(prof / expertise)</small></h3>${SK.map((s,i)=>`<div class="row">${chk('pr_'+i)}${chk('ex_'+i)}<span class="nm" id="k_${i}"></span><span class="n">${s[0]} <small>(${s[1]})</small></span></div>`).join('')}</div>
+<div class="dhr"><div class="dhd"><h4 class="subh">Death Saves</h4><div class="dsv"><div class="dsr"><span>Success</span><span class="dsb">${[0,1,2].map(i=>chk('ds'+i)).join('')}</span></div><div class="dsr"><span>Failure${sodPds()?'<small class="dsp">persists</small>':''}</span><span class="dsb">${[0,1,2].map(i=>chk('df'+i)).join('')}</span></div></div></div><div class="hdd"><h4 class="subh">Hit Dice</h4>${hdSel()}</div></div></div></div>
+<div class="box zone zeq"><h3 class="zh"><span class="zi" aria-hidden="true">🎒</span>Equipment</h3><div class="eqb eqs ctr"><div class="eqitems"><div id="eql"></div></div>${ta('equip','Other gear &amp; notes')}<button type="button" class="eqadd" onclick="addItem()">+ Add Item</button></div><h4 class="zsub">💰 Coin purse</h4>${purse()}</div></div>
+<div class="box skb"><h3>Skills</h3><div class="row skh" aria-hidden="true"><span>Prof</span><span>Exp</span></div>${SK.map((s,i)=>`<div class="row skr"><span class="ckp">${chk('pr_'+i)}</span><span class="ckx">${chk('ex_'+i)}</span><span class="nm" id="k_${i}"></span><span class="n">${s[0]} <small>(${s[1]})</small></span></div>`).join('')}</div>
 <div class="row3"><div class="box atkb"><h3>Attacks & Spellcasting</h3><div id="atk"></div><div id="satk"></div><button onclick="addR('atk')">+ Attack</button></div>
 <div class="box featb ctr"><h3>Features &amp; Traits <small>(click any item for its rules)</small></h3><div id="fl"></div><label>Feats &amp; extra notes (one per line — each becomes clickable)</label><textarea style="min-height:140px" oninput="set('feat',this.value);renderFeat()">${esc(V('feat'))}</textarea><div id="ml"></div></div></div>${persBox()}</div>`;
 $('p1').innerHTML=`<div class="grid"><div class="box"><h3>Appearance</h3><div class="f">${['Age','Height','Weight','Eyes','Skin','Hair'].map(x=>inp('ap'+x,x)).join('')}</div></div>
@@ -2047,7 +2047,7 @@ function helpGal(){hlpGal=!hlpGal;const b=$('galb');if(b){b.classList.toggle('on
 function helpList(){const el=$('hlpl');if(!el)return;const q=hlpQ.toLowerCase().trim(),hit=(...t)=>!q||t.join(' ').toLowerCase().includes(q);
  const sec=(k,t)=>{const r=HELP.filter(x=>x[0]===k&&hit(x[1],x[2],x[3],x[4]));return r.length?`<h4>${t}</h4>`+r.map(x=>`<details class="hlpi"${q?' open':''}><summary>${esc(x[1])}</summary><div>${esc(hlpGal?x[3]:x[2])}</div></details>`).join(''):''};
  let h=hlpGal?`<p class="galn">Hi Gal! 👋 Here is the app explained super simply.</p>`:'';
- h+=sec('app',hlpGal?'What the buttons do':'In the app')+sec('sod','Sands of Doom')+sec('word',hlpGal?'Game words':'D&D words');
+ h+=sec('app',hlpHe?'מה יש באפליקציה':hlpGal?'What the buttons do':'In the app')+sec('sod','Sands of Doom')+sec('word',hlpHe?'מילים של המשחק':hlpGal?'Game words':'D&D words');
  if(!hlpGal){const L=HELP_LOG.filter(x=>hit(x[0],x[1]));if(L.length)h+='<h4>What you asked for</h4><div class="hlog">'+L.slice().reverse().map(x=>`<div><b>${esc(x[0])}</b> ${esc(x[1])}</div>`).join('')+'</div>'}
  el.innerHTML=h||'<p class="empty">Nothing found.</p>'}
 
@@ -2199,7 +2199,7 @@ helpList=function(){const el=$('hlpl');if(!el)return;const q=hlpQ.toLowerCase().
    const title=hlpGal&&hlpHeT[i]&&he?`<span dir="rtl" lang="he">${esc(he[0])}</span>`:esc(x[1]);
    return `<details class="hlpi"${q?' open':''}><summary><span class="hlpt">${title}</span>${hlpGal&&he?`<button type="button" class="trb${hlpHeT[i]?' on':''}" aria-pressed="${!!hlpHeT[i]}" aria-label="Translate title" title="Translate title" onclick="event.preventDefault();event.stopPropagation();hlpTr(${i})">${hlpHeT[i]?'EN':'עב'}</button>`:''}</summary>${body}</details>`}).join(''):''};
  let h=hlpGal?`<p class="galn" dir="rtl" lang="he">היי גל! 👋 כאן הכול מוסבר בפשטות. הכותרות באנגלית — בכפתור „עב” אפשר לתרגם.</p>`:'';
- h+=sec('app',hlpGal?'What the buttons do':'In the app')+sec('sod','Sands of Doom')+sec('word',hlpGal?'Game words':'D&D words');
+ h+=sec('app',hlpHe?'מה יש באפליקציה':hlpGal?'What the buttons do':'In the app')+sec('sod','Sands of Doom')+sec('word',hlpHe?'מילים של המשחק':hlpGal?'Game words':'D&D words');
  if(!hlpGal){const L=HELP_LOG.filter(x=>hit(x[0],x[1]));if(L.length)h+='<h4>What you asked for</h4><div class="hlog">'+L.slice().reverse().map(x=>`<div><b>${esc(x[0])}</b> ${esc(x[1])}</div>`).join('')+'</div>'}
  const open=[...el.querySelectorAll('details[open] .hlpt')].map(e=>e.textContent);el.innerHTML=h||'<p class="empty">Nothing found.</p>';
  if(!q)el.querySelectorAll('details').forEach(d=>{const t=d.querySelector('.hlpt');if(t&&open.includes(t.textContent))d.open=true})};
@@ -2556,10 +2556,10 @@ helpList=function(){const el=$('hlpl');if(!el)return;const q=hlpQ.toLowerCase().
   return r.length?`<h4>${t}</h4>`+r.map(([x,i])=>{const he=HE[x[1]],live=HLIVE[x[1]];let lv='';try{lv=live?live():''}catch(e){}
    const txt=hlpGal?(he?he[1]:x[3]):hlpHe?(HEN[x[1]]||x[2]):x[2],rtl=heMode&&(hlpGal?he:HEN[x[1]]);
    const body=`<div${rtl?' dir="rtl" lang="he" class="galtx"':''}>${esc(txt)}</div>${lv?`<div class="hlv"><div class="hlvh"${heMode?' dir="rtl"':''}>${heMode?'אצל '+esc(C().v.name||'הדמות'):'On '+esc(C().v.name||'this character')}</div>${lv}</div>`:''}`;
-   const title=heMode&&hlpHeT[i]&&he?`<span dir="rtl" lang="he">${esc(he[0])}</span>`:esc(x[1]);
-   return `<details class="hlpi"${q?' open':''}><summary><span class="hlpt">${title}</span>${heMode&&he?`<button type="button" class="trb${hlpHeT[i]?' on':''}" aria-pressed="${!!hlpHeT[i]}" aria-label="Translate title" title="Translate title" onclick="event.preventDefault();event.stopPropagation();hlpTr(${i})">${hlpHeT[i]?'EN':'עב'}</button>`:''}</summary>${body}</details>`}).join(''):''};
+   const heT=!!he&&(hlpHe?!hlpHeT[i]:hlpGal&&!!hlpHeT[i]),title=heT?`<span dir="rtl" lang="he">${esc(he[0])}</span>`:esc(x[1]);
+   return `<details class="hlpi"${q?' open':''}><summary><span class="hlpt">${title}</span>${heMode&&he?`<button type="button" class="trb${heT!==hlpHe?' on':''}" aria-pressed="${heT!==hlpHe}" aria-label="Translate title" title="Translate title" onclick="event.preventDefault();event.stopPropagation();hlpTr(${i})">${heT?'EN':'עב'}</button>`:''}</summary>${body}</details>`}).join(''):''};
  let h=hlpGal?`<p class="galn" dir="rtl" lang="he">היי גל! 👋 כאן הכול מוסבר בפשטות, עם הנתונים של הדמות. הכותרות באנגלית — בכפתור „עב” אפשר לתרגם.</p>`:'';
- h+=sec('app',hlpGal?'What the buttons do':'In the app')+sec('sod','Sands of Doom')+sec('word',hlpGal?'Game words':'D&D words');
+ h+=sec('app',hlpHe?'מה יש באפליקציה':hlpGal?'What the buttons do':'In the app')+sec('sod','Sands of Doom')+sec('word',hlpHe?'מילים של המשחק':hlpGal?'Game words':'D&D words');
  if(!hlpGal){const L=HELP_LOG.filter(x=>hit(x[0],x[1]));if(L.length)h+='<h4>What you asked for</h4><div class="hlog">'+L.slice().reverse().map(x=>`<div><b>${esc(x[0])}</b> ${esc(x[1])}</div>`).join('')+'</div>'}
  const open=[...el.querySelectorAll('details[open] .hlpt')].map(e=>e.textContent);el.innerHTML=h||'<p class="empty">Nothing found.</p>';
  if(!q)el.querySelectorAll('details').forEach(d=>{const t=d.querySelector('.hlpt');if(t&&open.includes(t.textContent))d.open=true})};
@@ -2931,6 +2931,585 @@ body.dmon #dmc{display:none}
 .spin{animation:hb 1s infinite}
 @media (max-width:767px){.ptys{grid-template-columns:repeat(3,minmax(0,1fr))}.dmtab{font-size:.8rem;padding:0 4px}.mbab{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px}.mfab{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>`);
+/* ===== v36: sheet zones + gold sack, gem checkboxes, Battle Mode round/effects split with big panels, DM party views + clickable slots + class resources, initiative reset/party ===== */
+
+/* ---------- page 1: coin purse with a gold sack ---------- */
+function purse(){const cv=k=>esc(String(V(k)??''));
+ return `<div class="purse"><div class="sack" id="sack"><svg viewBox="0 0 140 132" aria-hidden="true"><defs><radialGradient id="sackg" cx="38%" cy="38%" r="72%"><stop offset="0" stop-color="#f0d38a"/><stop offset=".55" stop-color="#c08c38"/><stop offset="1" stop-color="#6e4513"/></radialGradient><linearGradient id="coing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#e3ad2c"/><stop offset="1" stop-color="#9a6a10"/></linearGradient></defs>
+ <ellipse cx="70" cy="126" rx="50" ry="5" fill="#0003"/>
+ <g class="sbody"><path d="M50 38C40 50 16 66 16 92c0 24 22 32 54 32s54-8 54-32c0-26-24-42-34-54Z" fill="url(#sackg)" stroke="#5a3a10" stroke-width="2.5"/>
+ <path d="M34 78c6 22 22 36 36 38" fill="none" stroke="#fff5" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="58" cy="24" r="9" fill="url(#coing)" stroke="#8a5a0a" stroke-width="1.5"/><circle cx="76" cy="20" r="9" fill="url(#coing)" stroke="#8a5a0a" stroke-width="1.5"/><circle cx="68" cy="30" r="9" fill="url(#coing)" stroke="#8a5a0a" stroke-width="1.5"/>
+ <path d="M44 40c-6-10-4-18 4-20 4 8 10 10 14 14M96 40c6-10 4-18-4-20-4 8-10 10-14 14" fill="#c9973a" stroke="#5a3a10" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M44 40q26 10 52 0" fill="none" stroke="#7a1a14" stroke-width="5" stroke-linecap="round"/><circle cx="96" cy="41" r="3.5" fill="#7a1a14"/><path d="M96 43l5 12M96 43l-2 13" stroke="#7a1a14" stroke-width="2.5" stroke-linecap="round"/></g>
+ <g class="sglint"><path d="M58 24l2-5 2 5 5 2-5 2-2 5-2-5-5-2Z" fill="#fff"/></g></svg>
+ <input id="gpv" type="number" inputmode="numeric" min="0" value="${cv('gp')}" placeholder="0" aria-label="Gold pieces" oninput="set('gp',this.value,true);sackFx(this.value)" onfocus="this.select()"><span class="sackl">GP</span></div>
+ <div class="coins">${[['cp','CP','cu','Copper'],['sp','SP','ag','Silver'],['ep','EP','el','Electrum'],['pp2','PP','pt','Platinum']].map(([k,l,c,t])=>`<label class="coin ${c}" title="${t} pieces"><span class="cdisc" aria-hidden="true">${l}</span><input type="number" inputmode="numeric" min="0" value="${cv(k)}" placeholder="0" aria-label="${t} pieces" oninput="set('${k}',this.value,true)"></label>`).join('')}</div></div>`}
+let sackPrev=null;
+function sackFx(val){const s=$('sack');if(!s)return;const n=+val||0,o=sackPrev===null?n:sackPrev;sackPrev=n;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ s.classList.remove('up','down');void s.offsetWidth;
+ if(n>o){s.classList.add('up');for(let i=0;i<Math.min(4,1+Math.floor(Math.log10(n-o+1)));i++){const c=document.createElement('i');c.className='sfc';c.style.left=(38+Math.random()*24)+'%';c.style.animationDelay=(i*90)+'ms';s.appendChild(c);setTimeout(()=>c.remove(),900+i*90)}}
+ else if(n<o)s.classList.add('down')}
+const _draw36=draw;draw=function(){_draw36();const g=$('gpv');sackPrev=g?(+g.value||0):null};
+
+/* ---------- Battle Mode: round on its own, effects as big buttons that open panels ---------- */
+let bsOpen=null,bsRe=null;
+const bsEffTxt=f=>[...FXK.filter(k=>f[k[0]]!==undefined&&f[k[0]]!=='').map(k=>k[1]+' '+(k[0]=='ac'?sg(+f.ac):f[k[0]])),f.thp?'Temp HP '+f.thp:''].filter(Boolean);
+const bsLeft=f=>f.r!==''&&f.r!=null?`${f.r} round${f.r==1?'':'s'} left`:'until removed';
+const bsItem=(f,i,kind)=>`<div class="bfi ${kind}"><div class="bfn">${kind=='neg'?'☠ ':'✨ '}${esc(f.n)}</div>${bsEffTxt(f).length?`<div class="bfd">${bsEffTxt(f).map(esc).join(' · ')}</div>`:''}<div class="bfr">${bsLeft(f)}${f.c?' · concentration':''}</div><div class="bfa"><button type="button" class="sm" onclick="bsRe='${kind}';fxForm(${i})">Edit</button><button type="button" class="sm x" onclick="fxDel(${i})">Remove</button></div></div>`;
+function bsPanelBody(kind){const v=bS(),fx=v.fx.map((f,i)=>[f,i]);
+ if(kind=='pos'){const L=Math.max(1,+V('lvl')||1),quick=CLB.map((b,i)=>[b,i]).filter(([b])=>{try{return b.if(L)}catch(e){return false}}),act=fx.filter(x=>!x[0].neg);
+  return `${act.length?act.map(([f,i])=>bsItem(f,i,'pos')).join(''):'<p class="bfe">No buffs on you right now.</p>'}
+  ${quick.length?`<h4 class="bfs">Your powers</h4><div class="bfq">${quick.map(([b,i])=>{const on=v.fx.some(x=>x.n===b.n),rd=b.res&&bmResDefs()[b.res];return `<button type="button" class="clbb${on?' on':''}" aria-pressed="${on}" onclick="clbUse(${i})">${esc(b.n)}${rd?` <small>${bmResCur(rd)}/${rd.max}</small>`:''}</button>`}).join('')}</div>`:''}
+  <p class="bfadd"><button type="button" onclick="bsRe='pos';fxForm(-1,0)">+ Buff from someone else</button></p>`}
+ const act=fx.filter(x=>x[0].neg),cs=v.cond,ex=+v.exh||0;
+ return `${cs.map(c=>`<div class="bfi neg"><div class="bfn">${esc(c)}</div><div class="bfd">${esc((COND.find(x=>x[0]==c)||['',''])[1])}</div><div class="bfa"><button type="button" class="sm x" onclick="bsCond('${c}')">Remove</button></div></div>`).join('')}
+ ${ex?`<div class="bfi neg"><div class="bfn">Exhaustion ${ex}</div><div class="bfd">${EXH.slice(1,ex+1).join(' · ')}</div></div>`:''}
+ ${act.map(([f,i])=>bsItem(f,i,'neg')).join('')}
+ ${!cs.length&&!ex&&!act.length?'<p class="bfe">No debuffs on you right now.</p>':''}
+ <h4 class="bfs">Conditions</h4><div class="cnds bfcn">${COND.map(c=>`<button type="button" class="cnd${cs.includes(c[0])?' on':''}" aria-pressed="${cs.includes(c[0])}" onclick="bsCond('${c[0]}')">${c[0]}</button>`).join('')}</div>
+ <div class="bfex"><button type="button" aria-label="Less exhaustion" onclick="bsExh(-1)">−</button><span>Exhaustion <b>${ex}</b></span><button type="button" aria-label="More exhaustion" onclick="bsExh(1)">+</button></div>
+ <p class="bfadd"><button type="button" onclick="bsRe='neg';fxForm(-1,1)">+ Debuff (Bane, Slow…)</button></p>`}
+function bsPanel(kind){bsOpen=kind;modal(`<div class="bfm ${kind}"><h3 class="bfh">${kind=='pos'?'✨ Buffs':'☠ Debuffs'}</h3><div id="bfmb">${bsPanelBody(kind)}</div><p class="bfc"><button type="button" onclick="closeM()">Close</button></p></div>`,560)}
+function bsConcM(){const v=bS();if(!v.conc){bsConc();return}modal(`<div class="bfm conc"><h3 class="bfh">🔮 Concentration</h3><div class="bfi conc"><div class="bfn">${esc(v.conc.n)}</div><div class="bfr">since round ${v.conc.r}</div><div class="bfd">Took damage? Constitution save, DC 10 or half the damage (whichever is higher). Fail = the spell ends.</div></div><p class="bfc"><button type="button" class="x" onclick="closeM();bsDrop()">Drop it</button> <button type="button" onclick="bsConc()">Change</button> <button type="button" onclick="closeM()">Close</button></p></div>`,520)}
+function bsNoteM(){modal(`<div class="bfm"><h3 class="bfh">📝 Quick note</h3><p class="bfd">Goes to Session Notes, stamped Round ${+dmS().rd||1}.</p><input id="bsnq" aria-label="Quick note" placeholder="What happened?" onkeydown="if(event.key==='Enter'){bsNote();closeM()}"><p class="bfc"><button type="button" onclick="bsNote();closeM()">Add</button> <button type="button" class="x" onclick="closeM()">Cancel</button></p></div>`,460);setTimeout(()=>{const e=$('bsnq');if(e)e.focus()},0)}
+const _closeM36=closeM;closeM=function(){const o=$('mdl'),wasPanel=!!(o&&o.querySelector('.bfm'));_closeM36();if(wasPanel){bsOpen=null;return}if(o&&bsRe){const k=bsRe;bsRe=null;setTimeout(()=>{if(!$('mdl'))bsPanel(k)},0)}};
+bsCard=function(){const v=bS(),d=dmS(),tg=tgtOf(v.tgt),cs=v.cond,ex=+v.exh||0,cast=isCaster(),tgu=usesTarget()||!!v.tgt,buffs=v.fx.filter(f=>!f.neg),debs=v.fx.filter(f=>f.neg);
+ const bn=buffs.map(f=>f.n+(f.r!==''&&f.r!=null?' '+f.r+'r':'')),dn=[...cs,...(ex?['Exhaustion '+ex]:[]),...debs.map(f=>f.n)];
+ const btn=(cls,ic,t,sum,n,on)=>`<button type="button" class="bsfb ${cls}${n?' has':''}" onclick="${on}"><span class="bsfi" aria-hidden="true">${ic}</span><span class="bsft">${t}${n?`<em>${n}</em>`:''}</span><span class="bsfs">${sum}</span></button>`;
+ return `<div class="bsr2" role="group" aria-label="Combat round"><span></span><span class="bsrc"><button type="button" class="bsrb" aria-label="Previous round" onclick="bsRound(-1)">−</button><span class="bsrn"><small>Round</small><b>${+d.rd||1}</b></span><button type="button" class="bsrb" aria-label="Next round" onclick="bsRound(1)">+</button></span><span class="bsrx"><button type="button" class="bsnb" title="Quick note for Session Notes" aria-label="Quick note" onclick="bsNoteM()">📝</button></span></div>
+ <div class="bsfx">${btn('pos','✨','Buffs',bn.length?esc(bn.join(' · ')):'None',bn.length,"bsPanel('pos')")}${btn('neg','☠','Debuffs',dn.length?esc(dn.join(' · ')):'None',dn.length,"bsPanel('neg')")}${cast?btn('conc','🔮','Concentration',v.conc?esc(v.conc.n):'Not concentrating',v.conc?1:0,'bsConcM()'):''}${tgu?btn('tgt','🎯','Target',v.tgt?esc(v.tgt)+(tg&&+tg.mhp>0?` · ${tg.hp??'?'}/${tg.mhp} HP`:''):'No target',v.tgt?1:0,'bsTgt()'):''}</div>`};
+const _battleDraw36=battleDraw;battleDraw=function(){_battleDraw36();const b=$('bfmb'),m=b&&b.closest('.bfm');if(b&&m&&bsOpen){const k=m.classList.contains('neg')?'neg':'pos';b.innerHTML=bsPanelBody(k)}};
+
+/* ---------- class resources: icons + explanations ---------- */
+BM_RES.push({id:'arc',p:'arcane recovery',n:'Arcane Recovery',cls:'Wizard',max:()=>1,rec:'long',unit:'use'},{id:'toc',p:'tides of chaos',n:'Tides of Chaos',cls:'Sorcerer',max:()=>1,rec:'long',unit:'use'});
+const RES_I={loh:['✋','Lay on Hands: a pool of healing. Touch a creature (action) and spend points to restore that many HP, or 5 to cure a disease or poison.'],
+ rage:['😤','Rage (bonus action, 1 minute): extra melee damage, resistance to bludgeoning, piercing and slashing, advantage on Strength checks and saves.'],
+ bi:['🎵','Bardic Inspiration (bonus action): give an ally a die to add to one attack, check or save.'],
+ cd:['✝️','Channel Divinity: your god’s power for a domain or oath effect, like Turn Undead.'],
+ sw:['💨','Second Wind (bonus action): regain 1d10 + fighter level HP.'],
+ as:['⚡','Action Surge: take one extra action on your turn.'],
+ ind:['🛡️','Indomitable: reroll a failed saving throw.'],
+ ki:['🌀','Ki points: Flurry of Blows, Patient Defense, Step of the Wind, Stunning Strike.'],
+ sp:['💠','Sorcery Points: fuel Metamagic, or turn into spell slots (Font of Magic).'],
+ ws:['🐾','Wild Shape (action): turn into a beast you have seen.'],
+ dsn:['👁️','Divine Sense (action): sense celestials, fiends and undead within 60 ft.'],
+ di:['🙏','Divine Intervention: call on your god for help.'],
+ bw:['🐉','Breath Weapon (action): creatures in the area make a save or take the damage, half on a success.'],
+ re:['💪','Relentless Endurance: drop to 1 HP instead of 0, once.'],
+ hh:['🤲','Healing Hands (action): touch to heal HP equal to your level.'],
+ fs:['🗡️','Fury of the Small: extra damage against a creature larger than you.'],
+ se:['🪨','Stone’s Endurance (reaction): reduce damage by 1d12 + Con.'],
+ ar:['🏃','Adrenaline Rush (bonus action): Dash and gain temporary HP.'],
+ sd:['🎲','Superiority Dice: spend on Battle Master maneuvers.'],
+ sl:['🍀','Stroke of Luck: turn a miss into a hit, or a failed check into a 20.'],
+ hx:['🔮','Hexblade’s Curse (bonus action): bonus damage against the target, crit on 19–20.'],
+ hr:['🔥','Hellish Rebuke (reaction): flames hit the creature that hurt you.'],
+ dk:['🌑','Darkness: cast it once per long rest.'],
+ arc:['📖','Arcane Recovery: on a short rest, recover spell slots (once per day).'],
+ toc:['🎰','Tides of Chaos: advantage on one roll.'],
+ gf:['🔫','Grimfire Pistol: one loaded shot. Reload with powder on a short rest.'],
+ eeb:['🧱','Elemental Barrier: a protective wall of earth.'],gck:['😆','Gnoll Cackle: the gnoll’s frightening laugh.'],apx:['🏹','Apex Hunter: the gnoll’s ultimate hunt.'],lst:['🧌','Last Stand: the troll refuses to fall.']};
+const resInfo=d=>{const r=RES_I[d.id];return{i:r?r[0]:'◆',t:(r?r[1]:d.n)+` (${d.max} ${d.unit||''}, ${d.rec==='manual'?'reload by hand':d.rec+' rest'})`}};
+function pcRes(id){return withChar(id,()=>Object.values(bmResDefs()).map(d=>Object.assign({},d,{cur:bmResCur(d)},resInfo(d))))}
+function dmRes(id,rid,val){const ch=chOf(id);if(!ch)return;const d=withChar(id,()=>bmResDefs()[rid]);if(!d)return;ch.v.res=ch.v.res||{};ch.v.res[rid]=Math.max(0,Math.min(d.max,val));save();dmToolsDraw()}
+function dmResPip(id,rid,k){const ch=chOf(id),d=withChar(id,()=>bmResDefs()[rid]);if(!d)return;const cur=withChar(id,()=>bmResCur(d));dmRes(id,rid,k<cur?cur-1:cur+1)}
+function dmSlot(id,l,k){const ch=chOf(id);if(!ch)return;const t=withChar(id,()=>N('st'+l)),used=Math.min(t,withChar(id,()=>N('se'+l))),rem=t-used,nr=k<rem?rem-1:rem+1;pcPush(id,'se'+l,t-nr);if(id==S.cur){try{orbsR()}catch(e){}}dmToolsDraw()}
+const ORD=l=>l+(['st','nd','rd'][l-1]||'th');
+const resChip=(id,r)=>`<span class="prs"><button type="button" class="prsi" data-tip="${esc(r.t)}" aria-label="${esc(r.n)}: ${esc(r.t)}">${r.i}</button>${r.max<=6?`<span class="prp">${Array.from({length:r.max},(_,k)=>`<button type="button" class="pip${k<r.cur?' on':''}" aria-label="${esc(r.n)} ${k+1} of ${r.max}${k<r.cur?', available':', used'}" onclick="dmResPip('${id}','${r.id}',${k})"></button>`).join('')}</span>`:`<span class="prn"><button type="button" aria-label="Spend ${esc(r.n)}" onclick="dmRes('${id}','${r.id}',${r.cur-(r.step||1)})">−</button><b>${r.cur}<small>/${r.max}</small></b><button type="button" aria-label="Recover ${esc(r.n)}" onclick="dmRes('${id}','${r.id}',${r.cur+(r.step||1)})">+</button></span>`}</span>`;
+const slotsHtml=(id,s)=>s.sl.map(([l,t,e])=>`<span class="psl"><small>${ORD(l)}</small>${Array.from({length:t},(_,k)=>`<button type="button" class="gem${k<t-e?' on':''}" aria-label="${ORD(l)} level slot ${k+1} of ${t}${k<t-e?', available':', used'}" onclick="dmSlot('${id}',${l},${k})"></button>`).join('')}</span>`).join('');
+
+/* ---------- DM party: three views, clickable slots, class resources ---------- */
+const pvw=()=>dmS().pv||'grid';
+function dmPv(v){dmS().pv=v;save();dmToolsDraw()}
+const fxChips=s=>s.fx.length||s.cond.length||s.exh||s.conc?`<div class="ptyfx">${s.conc?`<span class="c">🔮 ${esc(s.conc)}</span>`:''}${s.fx.filter(f=>!f.neg).map(f=>`<span class="b">✨ ${esc(f.n)}</span>`).join('')}${s.cond.map(c=>`<span class="d">${esc(c)}</span>`).join('')}${s.fx.filter(f=>f.neg).map(f=>`<span class="d">☠ ${esc(f.n)}</span>`).join('')}${s.exh?`<span class="d">Exh ${s.exh}</span>`:''}</div>`:'';
+const iniCtl=(id,s)=>inInit(id)?`<span class="ptyin">⚔ in</span>`:`<span class="ptyi"><input type="number" inputmode="numeric" id="pin_${id}" placeholder="${sg(s.ini)}" aria-label="Initiative roll"><button type="button" class="ptyadd" title="Add to initiative" onclick="pcToInit('${id}',$('pin_${id}').value)">+ ⚔</button></span>`;
+const hpIn=(id,s)=>`<input type="number" inputmode="numeric" value="${esc(s.hp===''?s.mhp:s.hp)}" aria-label="Current HP" onchange="dmPcSet('${id}','hp',this.value);dmToolsDraw()">`;
+const hpBar=s=>{const m=+s.mhp||0,p=m?Math.max(0,Math.min(100,(+(s.hp===''?m:s.hp)||0)/m*100)):0;return m?`<div class="ptybar ${p<=25?'lo':p<=50?'mid':''}"><i style="width:${p}%"></i></div>`:''};
+pcCardDm=function(id){const s=pcStats(id),v=s.v,rs=pcRes(id),view=pvw();
+ const acts=`<span class="ptyb"><button type="button" class="sm" title="Open the full sheet" aria-label="Open ${esc(v.name||'')}’s sheet" onclick="pcOpen('${id}')">📄</button><button type="button" class="sm x" aria-label="Remove ${esc(v.name||'')} from the party" onclick="ptyDel('${id}')">×</button></span>`;
+ if(view=='list')return `<div class="pty pl${s.conc||s.cond.length?' alert':''}"><div class="pln"><b>${esc(v.name||'Unnamed')}</b><small>${esc(s.who)}</small></div>
+  <span class="plv"><small>AC</small><b>${s.ac}</b></span><span class="plv hpc"><small>HP</small><b>${hpIn(id,s)}<i>/${esc(s.mhp||'—')}</i></b>${s.thp?`<em>+${s.thp}</em>`:''}</span><span class="plv"><small>PP</small><b>${s.pp}</b></span><span class="plv"><small>DC</small><b>${s.dc??'—'}</b></span>
+  <div class="plx">${s.sl.length?`<div class="ptysl">${slotsHtml(id,s)}</div>`:''}${rs.length?`<div class="ptyrs">${rs.map(r=>resChip(id,r)).join('')}</div>`:''}${fxChips(s)}</div>
+  <div class="pla">${iniCtl(id,s)}${acts}</div></div>`;
+ if(view=='mini')return `<div class="pty pm${s.conc||s.cond.length?' alert':''}"><div class="pmh"><b>${esc(v.name||'Unnamed')}</b>${acts}</div><div class="pmv"><span><small>AC</small><b>${s.ac}</b></span><span class="hpc"><small>HP</small><b>${hpIn(id,s)}<i>/${esc(s.mhp||'—')}</i></b></span><span><small>PP</small><b>${s.pp}</b></span></div>${hpBar(s)}${fxChips(s)}</div>`;
+ return `<div class="pty pg${s.conc||s.cond.length?' alert':''}"><div class="ptyh"><div class="pgn"><b>${esc(v.name||'Unnamed')}</b><small>${esc(s.who)}</small></div>${iniCtl(id,s)}</div>
+ <div class="ptys"><span><small>AC</small><b>${s.ac}${s.acb?'<i>*</i>':''}</b></span><span class="hpc"><small>HP</small><b>${hpIn(id,s)}<i>/${esc(s.mhp||'—')}</i></b>${s.thp?`<em>+${s.thp}</em>`:''}</span><span><small>Init</small><b>${sg(s.ini)}</b></span><span><small>PP</small><b>${s.pp}</b></span><span><small>DC</small><b>${s.dc??'—'}</b></span></div>
+ ${hpBar(s)}
+ <div class="ptysv">${s.sv.map(([a,x,pr])=>`<span class="${pr?'pr':''}">${a.toUpperCase()} <b>${sg(x)}</b></span>`).join('')}</div>
+ ${s.sl.length?`<div class="ptysl">${slotsHtml(id,s)}${s.sa?`<span class="ptysa">Atk <b>${s.sa}</b></span>`:''}</div>`:''}
+ ${rs.length?`<div class="ptyrs">${rs.map(r=>resChip(id,r)).join('')}</div>`:''}
+ ${fxChips(s)}
+ <div class="ptya">${v._shared?`<small>From ${esc(v.pl||'player')}’s file · ${snDate(v._shared)}</small>`:'<span></span>'}${acts}</div></div>`};
+function ptyRender(){const el=$('dmparty');if(!el)return;const p=partyIds(),v=pvw();
+ el.innerHTML=`<div class="ptyhd"><h3>Party</h3>${p.length?`<div class="pvw" role="group" aria-label="Party view">${[['grid','▦ Cards'],['list','☰ List'],['mini','▪ Mini']].map(([k,l])=>`<button type="button" class="${v==k?'on':''}" aria-pressed="${v==k}" onclick="dmPv('${k}')">${l}</button>`).join('')}</div>`:''}</div>
+ ${p.length?`<div class="ptyw3 v-${v}">${p.map(pcCardDm).join('')}</div>`:'<div class="sne">No party yet. Add your players’ characters: import their PDF, load the file they send with “Send to DM”, or pick characters already in the app.</div>'}
+ <div class="ptyf"><button type="button" onclick="ptyAddSheet()">+ Add party member</button>${p.length?`<button type="button" class="x" onclick="ptyAllInit()">⚔ Party to initiative</button>`:''}</div>`}
+
+/* ---------- initiative: Reset beside the round, add from party ---------- */
+ptyAllInit=function(){const p=partyIds();if(!p.length){bsToast('No party yet — add players in the Party tab');return}const out=p.filter(id=>!inInit(id));if(!out.length){bsToast('The whole party is already in initiative');return}
+ cbSheet(`<h4>👥 Add from party</h4><p class="ptyhint">Tick who joins and type each roll (empty = just the bonus).</p><div class="adl">${out.map(id=>{const c=chOf(id);return `<div class="adr"><label class="adck"><input type="checkbox" class="ptyc" data-id="${id}" checked><span>${esc(c.v.name||'Unnamed')}</span><small>${sg(chIni(c))}</small></label><input class="ptyr" type="number" inputmode="numeric" data-id="${id}" placeholder="${sg(chIni(c))}" aria-label="Initiative roll for ${esc(c.v.name||'')}"></div>`}).join('')}</div><p class="cbsb"><button type="button" class="x" onclick="ptyAllGo()">Add to initiative</button> <button type="button" onclick="cbSheetClose()">Cancel</button></p>`)};
+ptyAllGo=function(){const d=dmS(),on=new Set([...document.querySelectorAll('#cbsh .ptyc')].filter(e=>e.checked).map(e=>e.dataset.id));let n=0;
+ document.querySelectorAll('#cbsh .ptyr').forEach(e=>{const id=e.dataset.id,ch=chOf(id);if(!on.has(id)||!ch||inInit(id))return;if((ch.v.hp===''||ch.v.hp==null)&&ch.v.mhp)ch.v.hp=+ch.v.mhp;const x={n:'',t:'PC',i:e.value===''?chIni(ch):+e.value,pc:id};cbPull(x);d.cb.push(x);n++});
+ cbSheetClose();cbSort();dmSetTab('init');if(n)bsToast(n+' joined initiative')};
+function rdDecor(){const rb=$('rdbar');if(!rb)return;const rs=rb.querySelector('button[onclick="rdReset()"]'),rl=rb.querySelector('.rdl'),ad=rb.querySelector('.adbar');if(!rs||!rl)return;
+ rb.classList.add('rd36');let L=rb.querySelector('.rdL'),R=rb.querySelector('.rdR');
+ if(!L){rb.querySelectorAll(':scope>span:empty').forEach(e=>e.remove());L=document.createElement('span');L.className='rdL';R=document.createElement('span');R.className='rdR';rb.prepend(L);rb.append(R)}
+ if(rs.parentElement!==L)L.append(rs);if(rl.previousElementSibling!==L)L.after(rl);if(ad&&ad.parentElement!==R)R.prepend(ad);
+ if(!$('rdpty'))R.insertAdjacentHTML('beforeend',`<button type="button" id="rdpty" class="rdpty" onclick="ptyAllInit()">👥 Add from party</button>`)}
+const _cbDraw36=cbDraw;cbDraw=function(){_cbDraw36();rdDecor()};
+const _dtd36=dmToolsDraw;dmToolsDraw=function(){_dtd36();if(!dmS().on)return;const t=dmTab0();if(t=='party')ptyRender();if(t=='init')rdDecor()};
+
+/* ---------- help ---------- */
+{const k=HELP.findIndex(x=>x[1]=='Combat status (Battle Mode)');if(k>=0){HELP[k][2]='Top of Battle Mode. The round counter sits in the middle (+ advances the round and counts down effects; 📝 adds a quick note). Below it, big buttons: ✨ Buffs and ☠ Debuffs each open a panel with large text — your class and spell powers (Rage, Bless…), buffs from others, conditions and exhaustion. 🔮 Concentration and 🎯 Target appear only for characters who use them.';HEN['Combat status (Battle Mode)']='בראש Battle Mode. מונה הסיבובים באמצע (+ מקדם סיבוב וסופר אפקטים; 📝 מוסיף הערה מהירה). מתחתיו כפתורים גדולים: ✨ Buffs ו-☠ Debuffs, כל אחד פותח חלון עם טקסט גדול — הכוחות של הקלאס והלחשים (Rage, Bless…), באפים מאחרים, מצבים ועייפות. 🔮 ריכוז ו-🎯 מטרה מופיעים רק לדמויות שמשתמשות בהם.'}}
+{const k=HELP.findIndex(x=>x[1]=='Equipment & currency');if(k>=0){HELP[k][2]='Equipment list with “+ Add Item” (✎ for notes). Your money is in the coin purse below it: gold on the sack, copper, silver, electrum and platinum beside it.';HEN['Equipment & currency']='רשימת הציוד עם "‎+ Add Item" (‏✎ להערות). הכסף בארנק שמתחת: הזהב על השק, ונחושת, כסף, אלקטרום ופלטינה לידו.'}}
+{const k=HELP.findIndex(x=>x[1]=='DM Mode');if(k>=0){HELP[k][2]+=' Party has three views (Cards, List, Mini). Tap a spell-slot gem or a class-resource pip to mark it used; tap the icon to see what it is.';HEN['DM Mode']+=' ל-Party יש שלוש תצוגות (Cards, List, Mini). לחיצה על יהלום של משבצת או על נקודה של כוח מקצועי מסמנת שימוש; לחיצה על האייקון מסבירה מה זה.'}}
+HELP_LOG.push(['1.36','Sheet: Combat, Hit Points and Equipment are separate panels; gold sack coin purse; gem checkboxes for saves and skills. Battle Mode: round centred, Buffs and Debuffs open big panels, concentration no longer pushes the layout. DM: party views (Cards/List/Mini), clickable spell slots and class resources, Reset beside the round, add from party in Initiative. Help: Hebrew titles with one tap.']);
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+/* page 1 zones */
+#p0 .mcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+#p0 .zone{position:relative;padding-top:0!important;overflow:hidden}
+#p0 .zone>h3.zh{margin:0 -14px 12px;padding:9px 14px 8px;background:linear-gradient(90deg,var(--red),color-mix(in srgb,var(--red) 70%,#000));color:#f7e7c0;border-bottom:2px solid var(--gold);display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.06em;font-size:1rem;text-align:center}
+#p0 .zone>h3.zh::after,#p0 .zone>h3.zh::before{display:none!important}
+#p0 .zone .zi{font-size:1rem;filter:drop-shadow(0 1px 1px #0006)}
+#p0 .zhp .hpb{margin-top:0}
+#p0 .zeq .eqitems{margin-top:0}
+#p0 .zeq h4.zsub{font-family:Cinzel,serif;font-size:.85rem;margin:16px 0 6px;padding-top:12px;border-top:1px dashed var(--line);text-align:center;color:var(--rt)}
+@media (max-width:1024px){#p0 .zone>h3.zh{margin:0 -12px 12px}}
+/* coin purse */
+.purse{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.sack{position:relative;width:150px;height:142px;flex:none;transform-origin:50% 92%}
+.sack svg{width:100%;height:100%;display:block;overflow:visible}
+.sack .sbody{transform-origin:70px 120px;animation:sway 6s ease-in-out infinite}
+.sack .sglint{transform-origin:60px 24px;animation:glint 3.2s ease-in-out infinite}
+.sack input{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:92px;min-height:40px!important;height:40px;text-align:center;font-family:Cinzel,serif;font-weight:700;font-size:1.45rem!important;color:#3b1d02;background:#fff3d299;border:1.5px solid #6e4513;border-radius:10px;padding:0 4px;box-shadow:inset 0 1px 3px #0003;-moz-appearance:textfield}
+.sack input::-webkit-inner-spin-button,.sack input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sack input::placeholder{color:#3b1d0280;opacity:1}
+.sack input:focus{outline:2px solid var(--gold);background:#fff8e6}
+.sackl{position:absolute;left:50%;top:80%;transform:translateX(-50%);font-family:Cinzel,serif;font-size:.78rem;font-weight:700;color:#3b1d02;letter-spacing:.1em;pointer-events:none}
+.sack.up{animation:sackUp .55s ease-out}
+.sack.down{animation:sackDn .45s ease-in-out}
+.sfc{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c2,#e3ad2c 55%,#9a6a10);border:1px solid #8a5a0a;animation:coinDrop .8s cubic-bezier(.4,0,.8,.6) forwards;pointer-events:none;z-index:2}
+@keyframes coinDrop{0%{transform:translateY(-40px) rotateY(0);opacity:0}15%{opacity:1}80%{transform:translateY(30px) rotateY(540deg);opacity:1}100%{transform:translateY(40px) rotateY(720deg);opacity:0}}
+@keyframes sackUp{0%{transform:scale(1)}35%{transform:scale(1.08,.94)}65%{transform:scale(.97,1.04)}100%{transform:scale(1)}}
+@keyframes sackDn{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes glint{0%,70%,100%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1)}90%{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){.sack .sbody,.sack .sglint{animation:none}.sack .sglint{opacity:0}}
+.coins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;flex:0 1 210px}
+.coin{display:flex;align-items:center;gap:6px;margin:0;cursor:text}
+.cdisc{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-size:.62rem;font-weight:700;color:#2b1a0a;border:1.5px solid #0004;box-shadow:inset 0 -2px 0 #0003,inset 0 2px 0 #fff6}
+.coin.cu .cdisc{background:radial-gradient(circle at 35% 35%,#f4b98a,#b8652d 70%)}
+.coin.ag .cdisc{background:radial-gradient(circle at 35% 35%,#ffffff,#a9b0b6 70%)}
+.coin.el .cdisc{background:radial-gradient(circle at 35% 35%,#fdf3c4,#b9a75a 70%)}
+.coin.pt .cdisc{background:radial-gradient(circle at 35% 35%,#ffffff,#c9d6e3 50%,#7f93a8)}
+.coin input{width:100%;min-width:0;text-align:center;font-weight:700}
+/* saves & skills: gem checkboxes and bigger rows */
+#p0 .svr,#p0 .skr{min-height:38px;font-size:1.06rem;margin:0;padding:2px 2px;border-bottom:1px dashed color-mix(in srgb,var(--line) 45%,transparent)}
+#p0 .svr .nm,#p0 .skr .nm{font-weight:700;font-size:1.06rem;color:var(--rt)}
+#p0 .svl{margin-top:6px}
+#p0 .skr .n small{font-size:.78rem;opacity:.7}
+#p0 .skh{min-height:0;font-family:Cinzel,serif;font-size:.62rem;letter-spacing:.06em;opacity:.75;border:0;margin:0 0 2px}
+#p0 .skh span:nth-child(-n+2){width:34px;text-align:center;flex:none}
+#p0 .skr .ckp,#p0 .skr .ckx{width:34px;display:flex;justify-content:center;flex:none}
+#p0 .svr input[type=checkbox],#p0 .skr input[type=checkbox],#p0 .inspw input[type=checkbox]{-webkit-appearance:none;appearance:none;width:20px!important;height:20px!important;min-height:0!important;margin:7px;flex:none;transform:rotate(45deg);border:2px solid var(--gold);border-radius:4px;background:color-mix(in srgb,var(--card) 70%,#fff);box-shadow:inset 0 1px 2px #0003;cursor:pointer;transition:background .15s,box-shadow .15s}
+#p0 .svr input[type=checkbox]:checked,#p0 .skr .ckp input:checked{background:radial-gradient(circle at 32% 32%,#fff9 0 14%,transparent 18%),var(--red);border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent),0 0 8px color-mix(in srgb,var(--red) 60%,transparent)}
+#p0 .skr .ckx input{border-style:double;border-width:4px}
+#p0 .skr .ckx input:checked{background:radial-gradient(circle at 32% 32%,#fffb 0 16%,transparent 20%),linear-gradient(135deg,#ffe28a,#c98b18);border-color:#8a5a0a;box-shadow:0 0 10px #e3ad2c}
+#p0 .inspw input:checked{background:radial-gradient(circle at 32% 32%,#fffb 0 16%,transparent 20%),linear-gradient(135deg,#ffe28a,#c98b18);border-color:#8a5a0a;box-shadow:0 0 10px #e3ad2c}
+#p0 .svr input:focus-visible,#p0 .skr input:focus-visible,#p0 .inspw input:focus-visible{outline:2px solid var(--rt);outline-offset:3px}
+@media (min-width:1025px){#p0 .svr,#p0 .skr{min-height:42px;font-size:1.12rem}#p0 .svr .nm,#p0 .skr .nm{font-size:1.12rem}}
+@media (max-width:767px){#p0 .svr,#p0 .skr{min-height:46px}#p0 .svr input[type=checkbox],#p0 .skr input[type=checkbox],#p0 .inspw input[type=checkbox]{width:22px!important;height:22px!important;margin:9px}}
+/* Battle Mode round + effect buttons */
+.bsr2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:var(--red);border:2px solid var(--gold);box-shadow:0 2px 8px #0004;color:#f5e6c0}
+.bsrc{display:flex;align-items:center;gap:14px}
+.bsrn{display:flex;flex-direction:column;align-items:center;line-height:1;min-width:70px}
+.bsrn small{font-family:Cinzel,serif;font-size:.7rem;letter-spacing:.14em;opacity:.85;text-transform:uppercase}
+.bsrn b{font-family:Cinzel,serif;font-size:2rem;color:#ffe9b0}
+.bsr2 .bsrb{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;font-size:1.3rem;background:#f5e6c0!important;color:var(--red)!important;border:2px solid var(--gold)!important}
+.bsrx{justify-self:end}
+.bsnb{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#0003!important;border:1.5px solid #f5e6c088!important;font-size:1.1rem}
+.bsfx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 12px}
+.bsfb{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i t" "i s";align-items:center;column-gap:10px;text-align:left;min-height:64px;padding:8px 12px;border-radius:12px;border:2px solid var(--gold)!important;background:var(--card)!important;color:var(--ink)!important;font-family:inherit;box-shadow:0 2px 5px #0003}
+.bsfb .bsfi{grid-area:i;font-size:1.5rem}
+.bsfb .bsft{grid-area:t;font-family:Cinzel,serif;font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:6px}
+.bsfb .bsft em{font-style:normal;font-family:inherit;font-size:.72rem;min-width:20px;height:20px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;color:#fff;background:var(--red)}
+.bsfb .bsfs{grid-area:s;font-size:.82rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsfb.pos.has{border-color:#1f7f86!important;background:color-mix(in srgb,#1f7f86 16%,var(--card))!important}.bsfb.pos .bsft em{background:#1f7f86}
+.bsfb.neg.has{border-color:#c0392b!important;background:color-mix(in srgb,#c0392b 14%,var(--card))!important}.bsfb.neg .bsft em{background:#c0392b}
+.bsfb.conc.has{border-color:#5b3fa8!important;background:color-mix(in srgb,#5b3fa8 14%,var(--card))!important}.bsfb.conc .bsft em{display:none}
+.bsfb.tgt.has{border-color:#d18a12!important}.bsfb.tgt .bsft em{display:none}
+/* panels with big text */
+.bfm{text-align:center}
+.bfm .bfh{font-size:1.5rem;margin:0 0 14px;justify-content:center;text-align:center}
+.bfi{border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#ffffff12}
+.bfi.pos{border-color:#1f7f86;background:color-mix(in srgb,#1f7f86 12%,transparent)}
+.bfi.neg{border-color:#c0392b;background:color-mix(in srgb,#c0392b 10%,transparent)}
+.bfi.conc{border-color:#5b3fa8;background:color-mix(in srgb,#5b3fa8 10%,transparent)}
+.bfn{font-family:Cinzel,serif;font-size:1.45rem;font-weight:700;color:var(--rt);line-height:1.2}
+.bfd{font-size:1.12rem;line-height:1.45;margin-top:6px}
+.bfr{font-size:.95rem;opacity:.8;margin-top:4px}
+.bfa{display:flex;gap:8px;justify-content:center;margin-top:10px}.bfa button{min-height:40px;min-width:90px}
+.bfe{font-size:1.1rem;opacity:.75;margin:6px 0 12px}
+.bfs{font-family:Cinzel,serif;font-size:.95rem;margin:16px 0 8px;border-top:1px dashed var(--line);padding-top:12px}
+.bfq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bfq .clbb{border-radius:20px;padding:8px 16px;min-height:44px;font-size:1rem;background:#f5e6c0;color:#1f4f52;border:2px solid #1f7f86;font-family:inherit}
+.bfq .clbb.on{background:#1f7f86;color:#fff}.bfq .clbb small{opacity:.75}
+.bfcn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bfcn .cnd{min-height:40px;padding:6px 12px;font-size:.95rem;border-radius:20px}
+.bfcn .cnd.on{background:#c0392b!important;color:#fff!important;border-color:#7a1a14!important;box-shadow:0 0 8px #c0392b88}
+.bfex{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 0;font-size:1.1rem}.bfex button{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;font-size:1.2rem}
+.bfadd{margin:14px 0 0}.bfadd button{min-height:44px}
+.bfc{margin:16px 0 0;text-align:center}.bfc button{min-height:44px;min-width:100px}
+.bfm>p.bfd{opacity:.8;font-size:1rem}
+.bfm #bsnq{width:100%;box-sizing:border-box;font-size:1.1rem;min-height:48px}
+@media (max-width:767px){.bsfx{grid-template-columns:repeat(2,minmax(0,1fr))}.bsfx>.bsfb:last-child:nth-child(odd){grid-column:1/-1}}
+/* DM party */
+.ptyhd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ptyhd h3{flex:1;margin:0}
+.pvw{display:flex;border:2px solid var(--gold);border-radius:10px;overflow:hidden}
+.pvw button{border:0!important;border-radius:0!important;box-shadow:none!important;min-height:36px;padding:0 12px;background:transparent!important;color:var(--ink)!important;font-size:.85rem}
+.pvw button+button{border-left:1px solid var(--gold)!important}
+.pvw button.on{background:var(--red)!important;color:#f5e6c0!important}
+.ptyw3{margin-top:10px}
+.ptyw3.v-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.ptyw3.v-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ptyw3 .pty{margin:0;padding:8px 10px;min-width:0}
+.pty.pg .ptyh{display:flex;align-items:flex-start;gap:6px;flex-wrap:nowrap}
+.pgn{flex:1;min-width:0}.pgn b,.pln b,.pmh b{display:block;font-family:Cinzel,serif;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgn small,.pln small{display:block;font-size:.72rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pty .ptyi input{width:50px;min-height:32px!important;height:32px;padding:0}
+.pty .ptyadd{min-height:32px!important;padding:0 8px;font-size:.8rem}
+.pty.pg .ptys{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+.pty.pg .ptys>span{padding:2px 1px}
+.pty .ptys b{font-size:1rem}
+.pty .hpc b{display:flex;align-items:baseline;justify-content:center}
+.pty .hpc input{width:36px;min-height:22px!important;height:24px;padding:0;text-align:right;font-size:1rem;font-weight:700;color:var(--red);border:0;background:transparent;font-family:Cinzel,serif}
+.pty .hpc b i{font-style:normal;font-size:.75rem;opacity:.75}
+.pty .ptysv{font-size:.75rem;gap:2px 8px;margin-top:5px}
+.pty .ptysl{gap:4px 10px;margin-top:6px}
+.psl{display:inline-flex;align-items:center;gap:1px}.psl small{font-size:.7rem;opacity:.8;margin-right:3px}
+.gem{width:22px;height:22px;min-height:22px!important;padding:0;margin:0;border:0!important;background:transparent!important;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.gem::before{content:'';width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--gold);border-radius:2px;background:#0001;transition:background .15s}
+.gem.on::before{background:linear-gradient(135deg,#9fe0ff,#2a86c9);border-color:#1d5f9a;box-shadow:0 0 5px #3aa0d8aa}
+.gem:hover::before{transform:rotate(45deg) scale(1.15)}
+.ptysa{font-size:.78rem}
+.ptyrs{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;align-items:center}
+.prs{display:inline-flex;align-items:center;gap:2px}
+.prsi{position:relative;width:28px;height:28px;min-height:28px!important;padding:0;border-radius:50%;background:#0000000f!important;border:1.5px solid var(--gold)!important;box-shadow:none!important;font-size:.9rem;line-height:1;cursor:help}
+.prsi:hover::after,.prsi:focus::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;width:max-content;max-width:230px;padding:7px 9px;border-radius:8px;background:#2b2118;color:#f5e6c0;font-size:.78rem;line-height:1.35;text-align:left;white-space:normal;box-shadow:0 3px 10px #0006;font-family:Georgia,serif;pointer-events:none}
+.prp{display:inline-flex}
+.pip{width:20px;height:22px;min-height:22px!important;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pip::before{content:'';width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);background:#0001}
+.pip.on::before{background:radial-gradient(circle at 35% 35%,#ffd2a8,#c0392b);border-color:#7a1a14;box-shadow:0 0 4px #c0392b99}
+.prn{display:inline-flex;align-items:center;gap:2px}.prn button{width:24px;height:24px;min-height:24px!important;padding:0;border-radius:50%;font-size:.85rem}.prn b{font-size:.9rem;min-width:34px;text-align:center}.prn b small{font-size:.68rem;opacity:.7}
+.ptyb{display:inline-flex;gap:4px}.ptyb button{min-width:34px;min-height:32px;padding:0 6px}
+.pty .ptyfx{margin-top:5px}
+.pty .ptya{margin-top:6px}
+/* list */
+.ptyw3.v-list{display:flex;flex-direction:column;gap:6px}
+.pty.pl{display:grid;grid-template-columns:minmax(150px,1.3fr) 54px 92px 54px 54px minmax(0,2.4fr) auto;align-items:center;gap:8px}
+.plv{text-align:center;border:1px solid var(--gold);border-radius:8px;padding:2px;position:relative;background:#ffffff14}
+.plv small{display:block;font-size:.62rem;opacity:.75}.plv b{display:block;font-family:Cinzel,serif;color:var(--red)}
+.plv em{position:absolute;top:1px;right:3px;font-size:.6rem;color:#3d8fd6;font-style:normal}
+.plx{min-width:0}.plx .ptysl,.plx .ptyrs,.plx .ptyfx{margin-top:0}.plx>*+*{margin-top:4px!important}
+.pla{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+/* mini */
+.pty.pm .pmh{display:flex;align-items:center;gap:6px}.pmh b{flex:1;min-width:0}
+.pmv{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:4px;margin-top:5px;text-align:center}
+.pmv>span{border:1px solid var(--gold);border-radius:8px;padding:1px}.pmv small{display:block;font-size:.6rem;opacity:.75}.pmv b{display:block;font-family:Cinzel,serif;color:var(--red);font-size:.95rem}
+@media (max-width:767px){
+ .ptyhd{flex-direction:column;align-items:stretch}.pvw button{flex:1}
+ .ptyw3.v-grid{grid-template-columns:minmax(0,1fr)}
+ .pty.pg .ptys{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .pty.pl{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"n n n n" "a h p d" "x x x x" "z z z z"}
+ .pty.pl .pln{grid-area:n}.pty.pl .plv:nth-child(2){grid-area:a}.pty.pl .plv:nth-child(3){grid-area:h}.pty.pl .plv:nth-child(4){grid-area:p}.pty.pl .plv:nth-child(5){grid-area:d}.pty.pl .plx{grid-area:x}.pty.pl .pla{grid-area:z;justify-content:space-between}
+ .ptyw3.v-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gem{width:26px;height:28px;min-height:28px!important}.pip{width:24px;height:28px;min-height:28px!important}.prsi{width:32px;height:32px;min-height:32px!important}
+}
+/* initiative bar */
+#rdbar.rd36{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+#rdbar.rd36 .rdL{justify-self:end;display:flex}
+#rdbar.rd36 .rdR{justify-self:start;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#rdbar.rd36 .rdL button,#rdbar.rd36 .rdR button{justify-self:auto;min-height:38px}
+#rdbar.rd36 .adbar{display:inline-flex;gap:6px}
+.rdpty{background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--gold)!important}
+@media (max-width:767px){#rdbar.rd36{grid-template-columns:auto auto;justify-content:center;row-gap:8px}#rdbar.rd36 .rdR{grid-column:1/-1;justify-self:center;justify-content:center}}
+</style>`);
+/* ===== v37: Battle Mode concentration under Actions + centred headings, softer Sorcerer theme, class weapons + dragons, Sands of Doom lore scene + sandstorm ===== */
+
+/* ---------- Battle Mode: concentration as a centred button under Actions ---------- */
+const _bsCard37=bsCard;bsCard=function(){const h=_bsCard37(),t=document.createElement('div');t.innerHTML=h;const c=t.querySelector('.bsfb.conc');if(c)c.remove();return t.innerHTML};
+const _battleDraw37=battleDraw;battleDraw=function(){_battleDraw37();const el=$('battle');if(!el||el.hidden)return;if(!isCaster())return;
+ if((dmS().bt||'atk')!=='atk')return;const v=bS(),secs=[...el.querySelectorAll('.bsec')],act=secs.find(b=>/Actions/.test((b.querySelector('h3')||{}).textContent||'')&&!/Bonus/.test((b.querySelector('h3')||{}).textContent||''));if(!act||el.querySelector('.bsconc'))return;
+ act.insertAdjacentHTML('afterend',`<div class="bsconc"><button type="button" class="bsfb conc${v.conc?' has':''}" onclick="bsConcM()"><span class="bsfi" aria-hidden="true">🔮</span><span class="bsft">Concentration</span><span class="bsfs">${v.conc?esc(v.conc.n)+' · since round '+v.conc.r:'Not concentrating'}</span></button></div>`)};
+
+/* ---------- softer Sorcerer theme ---------- */
+TH.sorcerer=[1,'#120d1a','#2a1d44','#ebe5f3','#6c46b0','#c7a3dc','#1a1526','#7c6b96','#e3cdf3','#2c1d4a','#120d1a','#211a31','#14101d','#101010','#b693cf'];
+document.head.insertAdjacentHTML('beforeend',`<style>body[data-theme=sorcerer]{--bg:#120d1a;--bx:#2a1d44;--ink:#ebe5f3;--red:#6c46b0;--gold:#c7a3dc;--card:#1a1526;--line:#7c6b96;--rt:#e3cdf3;--h1:#2c1d4a;--h2:#120d1a;--c1:#211a31;--c2:#14101d;--glow:#6c46b044;--bd:#b693cf}</style>`);
+try{buildDD()}catch(e){}
+
+/* ---------- class weapons + dragons ---------- */
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="w-sword" viewBox="0 0 120 40"><path d="M2 20 14 15h62v10H14Z"/><path d="M14 19.2h60v1.6H14Z" fill="#fff" opacity=".35"/><rect x="76" y="7" width="6" height="26" rx="2"/><rect x="82" y="16" width="22" height="8" rx="2"/><circle cx="109" cy="20" r="6"/></symbol>
+<symbol id="w-paladin" viewBox="0 0 120 40"><path d="M2 20 14 15h60v10H14Z"/><path d="M14 19.2h58v1.6H14Z" fill="#fff" opacity=".35"/><path d="M74 4c4 4 6 10 6 16s-2 12-6 16l8-2V6Z"/><rect x="82" y="16" width="20" height="8" rx="2"/><circle cx="109" cy="20" r="7"/><circle cx="109" cy="20" r="3" fill="#fff" opacity=".5"/></symbol>
+<symbol id="w-axe" viewBox="0 0 120 40"><rect x="14" y="17" width="104" height="6" rx="3"/><path d="M30 17 34 3Q14 0 4 12q6 5 26 5Z"/><path d="M30 23 34 37Q14 40 4 28q6-5 26-5Z"/><path d="M14 17 4 20l10 3Z"/><rect x="92" y="15" width="3" height="10"/><rect x="99" y="15" width="3" height="10"/></symbol>
+<symbol id="w-mace" viewBox="0 0 120 40"><rect x="26" y="17" width="88" height="6" rx="3"/><circle cx="16" cy="20" r="10"/><path d="M16 4l3 6h-6ZM16 36l3-6h-6ZM0 20l6-3v6ZM5 9l7 4-4 4ZM5 31l7-4-4-4Z"/><rect x="26" y="14" width="5" height="12" rx="1.5"/><circle cx="115" cy="20" r="4"/></symbol>
+<symbol id="w-lute" viewBox="0 0 120 40"><path fill-rule="evenodd" d="M26 4c14 0 24 7 24 16s-10 16-24 16S2 29 2 20 12 4 26 4Zm0 10a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/><rect x="48" y="17" width="54" height="6" rx="2"/><path d="M102 16l14-6 2 4-12 8Z"/><circle cx="108" cy="12" r="1.8"/><circle cx="113" cy="10" r="1.8"/><path d="M14 19.5h88v1H14Z" fill="#fff" opacity=".4"/></symbol>
+<symbol id="w-druid" viewBox="0 0 120 40"><rect x="16" y="18" width="102" height="5" rx="2.5"/><path d="M18 20c-8 0-14-6-12-12 2-5 9-4 10 1 1 4-3 6-5 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M40 18c-2-10 6-16 14-16-2 8-6 14-14 16Z"/><path d="M58 23c2 9-4 14-12 15 1-8 5-13 12-15Z"/><path d="M80 18c0-7 5-11 11-11-1 6-4 10-11 11Z"/></symbol>
+<symbol id="w-staff" viewBox="0 0 120 40"><rect x="4" y="17" width="114" height="6" rx="3"/><rect x="14" y="15" width="6" height="10" rx="1.5"/><rect x="58" y="15" width="6" height="10" rx="1.5"/><rect x="100" y="15" width="6" height="10" rx="1.5"/><path d="M106 23q2 10-4 15M106 23q6 8 2 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="w-bow" viewBox="0 0 120 40"><path d="M70 2q-24 18 0 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M70 2v36" stroke="currentColor" stroke-width="1"/><rect x="12" y="19" width="98" height="2.5"/><path d="M2 20.2 14 14l-2 6.2 2 6.2Z"/><path d="M98 20l10-8h8l-10 8 10 8h-8Z"/></symbol>
+<symbol id="w-dagger" viewBox="0 0 120 40"><path d="M10 20Q24 13 56 15v10Q24 27 10 20Z"/><path d="M16 20h38" stroke="#fff" stroke-width="1" opacity=".4"/><path d="M56 8q6 12 0 24h5V8Z"/><rect x="61" y="16" width="16" height="8" rx="2"/><path d="M77 20l7-5v10Z"/></symbol>
+<symbol id="w-wand" viewBox="0 0 120 40"><path d="M24 18.5 114 16v8l-90-2.5Z"/><rect x="94" y="15" width="4" height="10" rx="1"/><path d="M12 20 15 9l3 11 11 3-11 3-3 11-3-11-11-3Z"/><circle cx="34" cy="10" r="1.6"/><circle cx="40" cy="30" r="1.3"/><circle cx="6" cy="8" r="1.2"/></symbol>
+<symbol id="w-eye" viewBox="0 0 120 40"><rect x="32" y="18" width="86" height="4" rx="2"/><path fill-rule="evenodd" d="M2 20Q16 4 30 20 16 36 2 20Zm14-6a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/><circle cx="16" cy="20" r="2.5"/><path d="M34 12q8 8 0 16M40 10q10 10 0 20" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="w-orb" viewBox="0 0 120 40"><rect x="26" y="17.5" width="92" height="5" rx="2.5"/><path d="M26 20 34 8M26 20l8 12M24 20h12" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 6 24 20 14 34 4 20Z"/><path d="M14 9 20 20H8Z" fill="#fff" opacity=".45"/></symbol>
+<symbol id="snk" viewBox="0 0 120 70"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 52c10-14 22-14 30-2s20 12 28-2 20-16 30-4c5 6 4 14-2 16" stroke-width="7"/><path d="M8 52c10-14 22-14 30-2s20 12 28-2 20-16 30-4" stroke-width="2" stroke="#fff" opacity=".25"/><path d="M94 60c-6 2-12-2-12-8" stroke-width="6"/></g><path d="M78 46c4-6 14-6 16 2-2 5-9 7-16-2Z"/><path d="M80 44l-6-12 8 8-2-12 6 11 1-12 3 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="89" cy="47" r="1.6" fill="#ff3b2a"/><path d="M94 49l6 1-4 2 4 2" fill="none" stroke="#c0392b" stroke-width="1.4"/></symbol>
+</svg>`);
+const WPN={barbarian:'axe',bard:'lute',cleric:'mace',druid:'druid',fighter:'sword',monk:'staff',paladin:'paladin',ranger:'bow',rogue:'dagger',sorcerer:'wand',warlock:'eye',wizard:'orb','earth elemental':'mace',gnoll:'bow',troll:'axe'};
+const curTheme=()=>document.body.getAttribute('data-theme')||(document.body.classList.contains('dark')?'night':'day');
+function wpnFor(){const t=curTheme();if(WPN[t])return WPN[t];const c=String((C()&&C().v.cls)||'').toLowerCase().trim();return WPN[c]||'sword'}
+function decorDv(){const w=wpnFor(),sands=curTheme()=='sands';document.querySelectorAll('.dv').forEach(d=>{if(d.closest('#mdl'))return;const k=w+(sands?'|s':'');if(d.dataset.k===k)return;d.dataset.k=k;
+ d.innerHTML=`<svg class="wpn wl" aria-hidden="true"><use href="#w-${w}"/></svg><svg class="art" aria-hidden="true"><use href="#${sands?'snk':'dr'}"/></svg><svg class="wpn wr" aria-hidden="true"><use href="#w-${w}"/></svg>`})}
+let decorEl=null;
+function decorBg(){const t=curTheme();if(!decorEl){decorEl=document.createElement('div');decorEl.id='fdbg';decorEl.setAttribute('aria-hidden','true');document.body.prepend(decorEl)}
+ const k=t=='sands'?'s':'d';if(decorEl.dataset.k===k)return;decorEl.dataset.k=k;
+ decorEl.innerHTML=k=='s'?'':`<svg class="bgdr a"><use href="#dr"/></svg><svg class="bgdr b"><use href="#dr"/></svg>`}
+const SANDS_SCENE=`<svg class="sscene" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice"><g fill="currentColor">
+<path d="M0 200V150c90-30 170-34 260-10s170 30 250 0 170-50 270-30 200 30 270 10 110-10 150-6V200Z" opacity=".55"/>
+<path d="M330 150 420 62l90 88Z" opacity=".75"/><path d="M420 62l90 88h-24Z" opacity=".25" fill="#000"/><path d="M360 120h120M380 100h80M398 82h44" stroke="currentColor" stroke-width="2" opacity=".5"/>
+<path d="M500 150 548 106l46 44Z" opacity=".6"/>
+<g transform="translate(140 96)"><path d="M0 52c14-22 34-22 44-4s30 18 40-2 30-24 44-6c8 10 6 22-4 26" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M120 34c6-10 22-10 26 2-4 8-14 10-26-2Z"/><path d="M122 30l-10-18 14 12-2-18 10 16 2-18 4 20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g>
+<g transform="translate(860 62)"><path d="M30 0 52 6 56 26 40 30 22 24 18 8Z"/><path d="M14 34 66 30 74 70 58 82H22L8 66Z"/><path d="M8 36 0 64 10 76 16 58Z"/><path d="M72 34 86 60 78 74 70 56Z"/><path d="M22 82 18 106H34L38 84ZM56 84 52 106H68L66 82Z"/><circle cx="31" cy="14" r="2.5" fill="#ffcf6a"/><circle cx="44" cy="14" r="2.5" fill="#ffcf6a"/></g>
+<g transform="translate(1030 120)"><path d="M0 22c10 6 26 6 40 0l20-8c6-2 8 2 4 5L48 30c-10 8-34 10-48 0Z"/><path d="M14 16h20l-4-8h-12Z"/><circle cx="24" cy="6" r="4"/><path d="M60 14q14-10 6-24t8-30" fill="none" stroke="currentColor" stroke-width="3" opacity=".6" stroke-linecap="round"/></g>
+<path d="M700 120c4-14 14-18 18-6m-18 6c-4-12-16-14-18-2m18-4V150" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</g></svg>`;
+function decorFoot(){const m=document.querySelector('main');if(!m)return;let f=$('fdfoot');if(!f){f=document.createElement('div');f.id='fdfoot';f.setAttribute('aria-hidden','true');m.appendChild(f)}
+ const sands=curTheme()=='sands',w=wpnFor(),k=sands?'s':'d|'+w;if(f.dataset.k===k)return;f.dataset.k=k;f.className=sands?'fs':'fc';
+ f.innerHTML=sands?SANDS_SCENE.replace('class="sscene"','class="sscene in"')+'<div class="fdcap">The Silent Snake watches over Al’Kirat</div>':`<div class="crest"><svg class="cw c1"><use href="#w-${w}"/></svg><svg class="cw c2"><use href="#w-${w}"/></svg><svg class="cd"><use href="#dr"/></svg></div>`}
+function decorAll(){try{decorDv();decorBg();decorFoot()}catch(e){}}
+const _applyTheme37=applyTheme;applyTheme=function(t){_applyTheme37(t);decorAll()};
+const _draw37=draw;draw=function(){_draw37();decorAll()};
+const _bmApply37=bmApply;bmApply=function(){_bmApply37();decorAll()};
+
+/* ---------- Sands of Doom: the Rust wind ---------- */
+function sandstorm(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){bsToast('🏜 Wasteland rules on');return}
+ const old=$('sandfx');if(old)old.remove();const c=document.createElement('canvas');c.id='sandfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+ const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),N=Math.min(900,Math.floor(W*H/1400)),cols=['#b8441f','#d0782e','#e3a060','#8a3214','#c9622a'];
+ const P=Array.from({length:N},()=>({x:-Math.random()*W*1.1,y:Math.random()*H,vx:7+Math.random()*11,vy:(Math.random()-.5)*1.6,r:.5+Math.random()*1.9,c:cols[Math.random()*cols.length|0],ph:Math.random()*6}));
+ const T=2900,t0=performance.now();let last=t0;
+ (function f(now){const t=Math.max(0,now-t0),dt=Math.min(40,now-last)/16;last=now;const a=t<350?t/350:t>T-800?Math.max(0,(T-t)/800):1;
+  x.clearRect(0,0,W,H);const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(138,50,20,${.22*a})`);g.addColorStop(Math.max(0,Math.min(1,t/T*1.4)),`rgba(201,98,42,${.16*a})`);g.addColorStop(1,'rgba(201,98,42,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalAlpha=a;P.forEach(p=>{p.x+=p.vx*dt;p.y+=(p.vy+Math.sin(p.ph+t/180)*.8)*dt;if(p.x>W+10){p.x=-10;p.y=Math.random()*H}x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r*2.4,p.r)});x.globalAlpha=1;
+  if(t<T)requestAnimationFrame(f);else c.remove()})(t0);
+ bsToast('🏜 The Rust wind rises — Wasteland rules on')}
+const _sodTog37=sodTog;sodTog=function(){const was=sodWs();_sodTog37();if(!was&&sodWs())sandstorm()};
+
+/* ---------- help ---------- */
+HELP_LOG.push(['1.37','Battle Mode: Concentration is a button under Actions, headings centred. Softer Sorcerer theme. Every theme shows your class weapon beside the dragon, with dragons in the background; Sands of Doom shows the Silent Snake, pyramids, an earth elemental and a genie lamp, and switching Wasteland rules on raises a sandstorm.']);
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+/* battle */
+#battle .bsec h3{text-align:center;justify-content:center}
+.bsconc{display:flex;justify-content:center;margin:0 0 12px}
+.bsconc .bsfb{width:min(100%,420px)}
+/* divider: class weapons beside the dragon */
+.dv{position:relative}
+.dv .wpn{width:96px;height:32px;fill:var(--gold);color:var(--gold);flex:none;opacity:.9;filter:drop-shadow(0 1px 2px #0005)}
+.dv .wpn.wr{transform:scaleX(-1)}
+.dv .art{flex:none}
+body[data-theme=sands] .dv .art{width:90px;height:52px;color:#a8461f;filter:drop-shadow(0 1px 2px #0003)}
+@media (max-width:767px){.dv .wpn{width:70px;height:24px}}
+/* background dragons */
+#fdbg{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#fdbg .bgdr{position:absolute;color:var(--gold);fill:var(--gold);opacity:.07}
+#fdbg .bgdr.a{width:min(70vw,760px);height:min(41vw,440px);right:-6vw;bottom:-4vw;transform:rotate(-8deg)}
+#fdbg .bgdr.b{width:min(34vw,360px);height:min(20vw,210px);left:-3vw;top:18vh;transform:scaleX(-1) rotate(-12deg);opacity:.05}
+body.dark #fdbg .bgdr{opacity:.09}
+#fdbg .sscene{position:absolute;left:0;bottom:0;width:100%;height:clamp(110px,18vw,220px);color:#a8461f;opacity:.16}
+@media print{#fdbg,#sandfx{display:none}}
+/* page foot: crest / Sands scene */
+#fdfoot{margin:22px auto 6px;text-align:center;pointer-events:none}
+#fdfoot.fc .crest{position:relative;width:200px;height:110px;margin:0 auto;opacity:.55}
+#fdfoot .cw{position:absolute;left:40px;top:38px;width:120px;height:40px;fill:var(--gold);color:var(--gold)}
+#fdfoot .c1{transform:rotate(35deg)}#fdfoot .c2{transform:scaleX(-1) rotate(35deg)}
+#fdfoot .cd{position:absolute;left:55px;top:22px;width:90px;height:54px;fill:var(--red);color:var(--red);filter:drop-shadow(0 0 6px var(--gold))}
+#fdfoot.fs .sscene.in{display:block;width:100%;height:clamp(120px,20vw,230px);color:#a8461f;opacity:.5}
+#fdfoot .fdcap{font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.08em;color:#8a3214;opacity:.75;margin-top:4px;font-variant:small-caps}
+/* sandstorm */
+#sandfx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+</style>`);
+decorAll();
+/* ===== v1.38: shared campaign (Supabase), Backup all / Restore ===== */
+const SB_URL='https://mrpdkuyztuxjfnstzdbb.supabase.co',SB_KEY='sb_publishable_CwXQRgo4xTyoxLYUOaKzGg_kaKBkanJ';
+const _save0=save;save=function(){_save0();clDirty()};
+const CL=()=>{if(!S.cloud||typeof S.cloud!=='object')S.cloud={};const c=S.cloud;
+ if(!c.tok)c.tok={};if(!c.push)c.push={};if(!c.known)c.known={};if(!c.ros)c.ros={};
+ if(!Array.isArray(c.notes))c.notes=[];if(!Array.isArray(c.msgs))c.msgs=[];return c};
+const clFmt=s=>String(s||'').slice(0,4)+'-'+String(s||'').slice(4);
+const CL_ERR={'fd:not_found':'Code not found. Check it and try again.','fd:campaign_limit':'The server is full (20 campaigns).','fd:party_full':'The party is full (12 characters).','fd:not_owner':'This character belongs to another device in the campaign.','fd:too_big':'This character is too big to sync.','fd:not_dm':'Only the DM can do that.','fd:bad_value':'The text is empty or too long.','fd:notes_full':'The notes are full.','fd:bad_token':'Bad key. Try again.','fd:try_again':'Try again.'};
+const clMsg=e=>e&&e.fd?(CL_ERR[e.fd]||e.fd):(navigator.onLine===false?'You are offline. Changes sync when you are back online.':'Cannot reach the server right now.');
+async function clRpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const m=(j&&j.message)||('HTTP '+r.status),e=new Error(m);e.fd=/^fd:/.test(m)?m:'';throw e}return j}
+function clTok(){const a=new Uint8Array(24);try{(window.crypto||window.msCrypto).getRandomValues(a)}catch(e){for(let i=0;i<24;i++)a[i]=Math.floor(Math.random()*256)}return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
+let clTab='party',clST='off',clStMsg='',clBusy=false,clFails=0,clTry=0,clPT=0,clTimer=0,clInitLast='',clTK='',clWhen=0;const clLast={};
+const clSum=ch=>{const v=ch.v||{};return{n:v.name||'Unnamed',race:v.race||'',cls:v.cls||'',lvl:v.lvl||'',hp:v.hp,mhp:v.mhp,ac:v.ac}};
+function clPayload(c){const o=JSON.parse(JSON.stringify(c));delete o.cb;delete o.rolls;delete o._cloud;o.v=o.v||{};
+ Object.keys(o.v).forEach(k=>{if(typeof o.v[k]==='string'&&o.v[k].length>30000)delete o.v[k]});return o}
+function clInitState(){const d=dmS();return{on:d.cb.length>0,rd:d.rd||1,turn:d.turn||0,list:d.cb.map(x=>{const o={n:String(x.n||''),t:x.t||'',i:+x.i||0};
+ if(x.pc){const ch=chOf(x.pc);if(ch&&ch._cloud)o.pc=ch._cloud}
+ const hp=x.hp===''||x.hp==null?null:+x.hp,m=x.mhp===''||x.mhp==null?null:+x.mhp;
+ if(x.t==='PC'){if(hp!=null)o.hp=hp;if(m!=null)o.mhp=m}else if(m>0&&hp!=null){if(hp<=0)o.dn=1;else if(hp<=m/2)o.bl=1}return o})}}
+function clDirty(){if(!S.cloud||!S.cloud.code)return;clearTimeout(clPT);clPT=setTimeout(()=>clTick(),2500)}
+function clStat(s,e){clST=s;clStMsg=e?clMsg(e):'';if(s==='ok')clWhen=Date.now();clUI()}
+async function clTick(){const c=CL();if(!c.code||clBusy)return;clBusy=true;clTry=Date.now();clStat('sync');
+ try{for(const id of Object.keys(c.push)){const ch=chOf(id);if(!ch){delete c.push[id];continue}
+   const pl=clPayload(ch),js=JSON.stringify(pl);if(clLast[id]===js)continue;
+   if(!c.tok[id]){c.tok[id]=clTok();_save0()}
+   const r=await clRpc('fd_push_char',{p_code:c.code,p_char_id:id,p_tok:c.tok[id],p_name:ch.v.name||'',p_data:pl});clLast[id]=js;c.known[id]=r.rev}
+  if(c.dm){const st=clInitState(),js=JSON.stringify(st);if(js!==clInitLast){await clRpc('fd_set_init',{p_code:c.code,p_dm_tok:c.dmTok,p_state:st});clInitLast=js}}
+  await clPull();clFails=0;_save0();clStat('ok')}
+ catch(e){clFails++;clStat('err',e)}finally{clBusy=false}}
+function clUpsert(cid,d){const id='cl_'+cid;let ch=chOf(id);const nd=JSON.parse(JSON.stringify(d));nd.id=id;nd._cloud=cid;
+ if(ch){Object.keys(ch).forEach(k=>delete ch[k]);Object.assign(ch,blank(),nd)}else{ch=Object.assign(blank(),nd);S.chars.push(ch)}
+ const p=partyIds();if(!p.includes(id))p.push(id)}
+async function clPull(){const c=CL(),known={};
+ Object.keys(c.known).forEach(id=>{if(c.push[id]||(c.dm?chOf('cl_'+id):c.ros[id]))known[id]=c.known[id]});
+ const r=await clRpc('fd_pull',{p_code:c.code,p_known:known,p_init_rev:c.ir===undefined?-1:c.ir,p_notes_rev:c.nr===undefined?-1:c.nr,p_msg_since:c.mid||0,p_dm_tok:c.dm?c.dmTok:null,p_tok:c.devTok||null});
+ c.name=r.name||c.name;const seen=new Set();let chg=false;
+ (r.chars||[]).forEach(x=>{seen.add(x.id);if(c.push[x.id]){c.known[x.id]=x.rev;return}
+  if(x.data){c.known[x.id]=x.rev;c.ros[x.id]=clSum(x.data);if(c.dm)clUpsert(x.id,x.data);chg=true}});
+ Object.keys(c.ros).forEach(id=>{if(!seen.has(id)){delete c.ros[id];delete c.known[id]}});
+ if(r.init!==undefined){c.init=r.init;c.ir=r.init_rev}
+ if(r.notes!==undefined){c.notes=r.notes;c.nr=r.notes_rev}
+ if((r.msgs||[]).length){const have=new Set(c.msgs.map(m=>m.id));r.msgs.forEach(m=>{if(!have.has(m.id))c.msgs.push(m);if(m.id>(c.mid||0))c.mid=m.id});c.msgs=c.msgs.slice(-200)}
+ if(chg&&c.dm){dmS().cb.forEach(cbPull);if(dmS().on){dmToolsDraw();cbDraw()}}
+ clTurnCheck();clRefresh()}
+function clTurnCheck(){const c=CL(),s=c.init;if(!s||!s.list||!s.list.length||c.dm)return;const e=s.list[s.turn],k=s.rd+':'+s.turn+':'+s.list.length;if(k===clTK)return;clTK=k;
+ if(e&&e.pc&&c.push[e.pc]){bsToast('⚔ It’s your turn, '+(e.n||'hero')+'!');try{navigator.vibrate&&navigator.vibrate(200)}catch(x){}}}
+function clStart(){if(clTimer)return;clTimer=setInterval(()=>{if(document.hidden||!CL().code)return;if(clFails>=3&&Date.now()-clTry<30000)return;clTick()},6000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CL().code)clTick()});
+window.addEventListener('online',()=>{if(CL().code){clFails=0;clTick()}});
+/* ---- UI ---- */
+const clUnread=()=>{const c=CL();return c.notes.filter(n=>!n.mine&&n.id>(c.nSeen||0)).length+c.msgs.filter(m=>!m.mine&&m.id>(c.mSeen||0)).length};
+function clYourTurn(){const c=CL(),s=c.init;if(!s||c.dm||!s.on||!s.list)return false;const e=s.list[s.turn];return !!(e&&e.pc&&c.push[e.pc])}
+function clUI(){const b=$('cldbtn');if(b){const c=CL(),u=clUnread();b.className=(c.code?'on ':'')+(clST==='err'?'er ':'')+(clYourTurn()?'tn':'');b.innerHTML=(clYourTurn()?'⚔ Your turn!':'☁ Campaign')+(u?`<span class="clbd">${u}</span>`:'');b.title=c.code?'Campaign '+clFmt(c.code):'Campaign: share characters with your group'}
+ const s=$('cldst');if(s){const t=clST==='ok'?'● Synced '+new Date(clWhen).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):clST==='sync'?'● Syncing…':clST==='err'?'● Offline — '+clStMsg:'';s.textContent=t;s.className='cldst '+clST}}
+function clErr(m){const e=$('cl_err');if(e)e.textContent=m||''}
+function cloudOpen(t,jc){const c=CL();clTab=c.code?(t&&t!=='land'?t:(clTab==='land'?'party':clTab)):'land';
+ cbSheet(`<div class="cldh"><h4>☁ Campaign</h4><span id="cldst" class="cldst"></span><button type="button" class="x" onclick="cbSheetClose()" aria-label="Close">✕</button></div><div id="cldtabs"></div><div id="cldb"></div>`);
+ clDraw();if(jc){const e=$('cl_code');if(e)e.value=String(jc).toUpperCase()}clUI();if(c.code)clTick()}
+function clDraw(){const c=CL(),tb=$('cldtabs');if(!tb)return;
+ if(!c.code){tb.innerHTML='';clTab='land'}else if(clTab==='land')clTab='party';
+ tb.innerHTML=c.code?[['party','👥','Party'],['init','⚔','Init'],['notes','📜','Notes'],['chat','💬','Chat'],['setup','⚙','Setup']].map(([k,ic,l])=>{const u=k==='notes'?c.notes.filter(n=>!n.mine&&n.id>(c.nSeen||0)).length:k==='chat'?c.msgs.filter(m=>!m.mine&&m.id>(c.mSeen||0)).length:0;return `<button type="button" class="dmtab${clTab==k?' on':''}" onclick="clGo('${k}')"><span class="ti">${ic}</span>${l}${u?`<span class="clbd">${u}</span>`:''}</button>`}).join(''):'';
+ const b=$('cldb');
+ if(clTab==='land')b.innerHTML=clLand();
+ else if(clTab==='party')b.innerHTML=`<div id="cl-party"></div>${c.dm?'<div class="clrow"><button type="button" onclick="clDmParty()">Open in DM Mode → Party</button></div>':''}`;
+ else if(clTab==='init')b.innerHTML=`<div id="cl-init"></div>`;
+ else if(clTab==='notes')b.innerHTML=`<div class="clcomp"><textarea id="cl_nt" rows="3" maxlength="4000" placeholder="Write a note for the whole group…"></textarea><div class="clrow">${c.dm?'<label class="clrc"><input type="checkbox" id="cl_rc"> “Previously on…” recap</label>':''}<button type="button" onclick="clAddNote()">Add note</button></div></div><div id="cl-notes"></div>`;
+ else if(clTab==='chat')b.innerHTML=`<div id="cl-msgs" class="clmsgs"></div><div class="clcomp clsend"><input id="cl_mt" maxlength="500" placeholder="Message to the group…" onkeydown="if(event.key==='Enter')clSend()"><button type="button" onclick="clSend()">Send</button></div>`;
+ else if(clTab==='setup')b.innerHTML=clSetup();
+ b.insertAdjacentHTML('beforeend','<div id="cl_err" class="clerr" role="alert"></div>');
+ clRefresh();clUI()}
+function clGo(t){clTab=t;clDraw()}
+function clDmParty(){cbSheetClose();dmS().on=true;dmS().tab='party';save();dmApply();dmToolsDraw()}
+const clHp=(hp,m)=>{hp=+hp;m=+m;if(!m||isNaN(hp))return'';const p=Math.max(0,Math.min(100,hp/m*100));return `<div class="clhp${p<=30?' lo':''}"><i style="width:${p}%"></i></div>`};
+function clRefresh(){if(!$('cldb'))return;const c=CL(),e=$('cl-party');
+ if(e){const rows=[];Object.keys(c.push).forEach(id=>{const ch=chOf(id);if(ch)rows.push(Object.assign(clSum(ch),{me:1}))});Object.keys(c.ros).forEach(id=>rows.push(c.ros[id]));
+  e.innerHTML=rows.length?rows.map(r=>`<div class="clpc${r.me?' me':''}"><div class="clpt"><b>${esc(r.n)}</b>${r.me?' <small>(you)</small>':''}<span>${esc([r.race,r.cls,r.lvl?'Lv '+r.lvl:''].filter(Boolean).join(' · '))}</span></div>${clHp(r.hp,r.mhp)}<small>${r.mhp?`HP ${esc(r.hp===''||r.hp==null?'?':r.hp)}/${esc(r.mhp)}`:'HP —'}${r.ac?` · AC ${esc(r.ac)}`:''}</small></div>`).join(''):`<div class="sne">${c.dm?'No characters yet. Send your players the code; their characters show up here when they join.':'No characters yet. Open Setup and choose which of your characters to share.'}</div>`}
+ const i=$('cl-init');if(i){const s=c.init;i.innerHTML=s&&s.list&&s.list.length?`<div class="clrd">⚔ Round <b>${esc(s.rd)}</b></div>`+s.list.map((x,k)=>{const mine=x.pc&&c.push[x.pc];return `<div class="clin${k===s.turn?' now':''}${mine?' me':''}"><span class="clpt0">${k===s.turn?'▶':''}</span><b>${esc(x.n||'?')}</b>${mine?' <small>(you)</small>':''}<span class="cli">${esc(x.i)}</span>${x.t==='PC'&&x.mhp?`<small>HP ${esc(x.hp==null?'?':x.hp)}/${esc(x.mhp)}</small>`:x.dn?'<small class="cldn">Down</small>':x.bl?'<small class="clbl">Bloodied</small>':''}</div>`}).join(''):'<div class="sne">No combat right now. When the DM starts one, the order appears here live.</div>'}
+ const n=$('cl-notes');if(n){const rc=c.notes.filter(x=>x.kind==='recap'),ot=c.notes.filter(x=>x.kind!=='recap').slice().reverse(),row=x=>`<div class="clnt${x.kind==='recap'?' rc':''}"><div class="clnh"><b>${x.kind==='recap'?'Previously on…':esc(x.author||'?')}</b><small>${esc(String(x.at||'').slice(0,10))}</small>${x.mine||c.dm?`<button type="button" class="x" onclick="clDelNote(${x.id})" aria-label="Delete">🗑</button>`:''}</div><div class="clnb">${esc(x.body)}</div></div>`;
+  n.innerHTML=(rc.length||ot.length)?rc.slice().reverse().map(row).join('')+ot.map(row).join(''):'<div class="sne">No notes yet.</div>';
+  const mx=Math.max(0,...c.notes.map(x=>x.id));if(mx>(c.nSeen||0)){c.nSeen=mx;_save0();clUI()}}
+ const m=$('cl-msgs');if(m){const atEnd=m.scrollHeight-m.scrollTop-m.clientHeight<40||!m.dataset.d;m.innerHTML=c.msgs.length?c.msgs.map(x=>`<div class="clm${x.mine?' me':''}"><small>${x.mine?'You':esc(x.author||'?')} · ${esc(String(x.at||'').slice(11,16))}</small><div>${esc(x.body)}</div></div>`).join(''):'<div class="sne">No messages yet.</div>';m.dataset.d=1;if(atEnd)m.scrollTop=m.scrollHeight;
+  const mx=Math.max(0,...c.msgs.map(x=>x.id));if(mx>(c.mSeen||0)){c.mSeen=mx;_save0();clUI()}}
+ clUI()}
+function clBkHtml(){const c=CL();return `<div class="clbk"><h4>Backup</h4><div class="clrow"><button type="button" onclick="bkAll()">💾 Backup all</button><button type="button" onclick="$('bkf').click()">⬆ Restore backup</button><input type="file" id="bkf" hidden accept=".json,application/json" onchange="bkRestore(this)"></div><small>${S.bkAt?'Last backup: '+new Date(S.bkAt).toLocaleDateString():'No backup yet.'}${c.dm&&!S.bkAt?' <b class="cldn">The DM key lives only on this device. Back up now.</b>':''}</small>${localStorage.fdDataPrev?'<div class="clrow"><button type="button" class="x" onclick="bkUndo()">↩ Undo last restore</button></div>':''}</div>`}
+function clLand(){return `<div class="clcard"><h4>I’m the DM</h4><input id="cl_name" maxlength="60" placeholder="Campaign name (e.g. Sands of Doom)"><button type="button" onclick="clCreate()">Create campaign</button></div><div class="clcard"><h4>Join a campaign</h4><input id="cl_code" maxlength="9" autocapitalize="characters" autocomplete="off" placeholder="Campaign code" style="text-transform:uppercase;letter-spacing:.12em"><input id="cl_me" maxlength="40" placeholder="Your name" value="${esc(CL().me||'')}"><button type="button" onclick="clJoin()">Join</button></div>${clBkHtml()}`}
+function clSetup(){const c=CL(),own=S.chars.filter(x=>!String(x.id).startsWith('cl_'));
+ return `<div class="clcard"><h4>${esc(c.name||'Campaign')}</h4><div class="clcode" aria-label="Campaign code">${clFmt(c.code)}</div><div class="clrow"><button type="button" onclick="clCopy()">Copy code</button><button type="button" onclick="clShare()">Share invite</button></div><small>You are ${c.dm?'the <b>DM</b>':'a <b>player</b>'}${!c.dm&&c.me?' · '+esc(c.me):''}</small></div>`+
+ (c.dm&&!own.length?'':`<div class="clcard"><h4>My characters in this campaign</h4>${own.map(x=>`<label class="clck"><input type="checkbox" ${c.push[x.id]?'checked':''} onchange="clTogChar('${x.id}',this.checked)"><span>${esc(x.v.name||'Unnamed')}</span></label>`).join('')}<small>Checked characters sync to the group. Only you can change them.</small></div>`)+
+ clBkHtml()+`<div class="clrow"><button type="button" class="x" onclick="clLeave()">Leave campaign</button></div>`}
+function clCopy(){const c=CL();try{navigator.clipboard.writeText(clFmt(c.code));bsToast('Code copied')}catch(e){prompt('Campaign code',clFmt(c.code))}}
+async function clShare(){const c=CL(),u=location.href.split('#')[0].split('?')[0]+'?join='+c.code,t='Join my D&D campaign “'+c.name+'” — code '+clFmt(c.code)+'\n'+u;
+ try{if(navigator.share){await navigator.share({title:c.name,text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);bsToast('Invite copied')}catch(e){prompt('Copy the invite:',t)}}
+function clTogChar(id,on){const c=CL();if(on)c.push[id]=1;else{delete c.push[id];delete clLast[id]}_save0();if(on)clTick();clRefresh()}
+function clReset(){const c=CL();c.known={};c.ros={};c.notes=[];c.msgs=[];c.init=null;c.ir=-1;c.nr=-1;c.mid=0;c.nSeen=0;c.mSeen=0;c.push={};c.tok={};Object.keys(clLast).forEach(k=>delete clLast[k]);clInitLast='';clTK=''}
+async function clCreate(){const nm=($('cl_name').value||'').trim()||'Campaign',tok=clTok();clErr('');
+ try{const r=await clRpc('fd_create_campaign',{p_name:nm,p_dm_tok:tok}),c=CL();clReset();c.code=r.code;c.name=r.name;c.dm=true;c.dmTok=tok;c.devTok=clTok();c.me=c.me||'DM';_save0();clTab='setup';clDraw();clStart();clTick();bsToast('Campaign created. Back up now!')}
+ catch(e){clErr(clMsg(e))}}
+async function clJoin(){const code=($('cl_code').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),me=($('cl_me').value||'').trim();clErr('');
+ if(code.length!==8){clErr('The code has 8 letters and numbers.');return}if(!me){clErr('Enter your name.');return}
+ try{const r=await clRpc('fd_join',{p_code:code,p_dm_tok:null}),c=CL();clReset();c.code=r.code;c.name=r.name;c.dm=false;delete c.dmTok;c.devTok=clTok();c.me=me;
+  const cur=C();if(cur&&!String(cur.id).startsWith('cl_'))c.push[cur.id]=1;_save0();clTab='setup';clDraw();clStart();clTick();bsToast('Joined '+r.name)}
+ catch(e){clErr(clMsg(e))}}
+function clLeave(){const c=CL();if(!confirm(c.dm?'You are the DM. Without a backup you cannot get this campaign back. Leave anyway?':'Leave this campaign? Your characters stay on this device.'))return;
+ ['code','name','dm','dmTok','devTok','init','ir','nr','mid'].forEach(k=>delete c[k]);c.known={};c.ros={};c.notes=[];c.msgs=[];c.push={};c.tok={};_save0();clTab='land';clUI();clDraw()}
+async function clAddNote(){const c=CL(),t=($('cl_nt').value||'').trim();if(!t)return;clErr('');
+ try{await clRpc('fd_add_note',{p_code:c.code,p_tok:c.dm?c.dmTok:c.devTok,p_author:c.me||'',p_kind:$('cl_rc')&&$('cl_rc').checked?'recap':'note',p_body:t});$('cl_nt').value='';c.nr=-1;await clPull()}catch(e){clErr(clMsg(e))}}
+async function clDelNote(id){const c=CL();try{await clRpc('fd_del_note',{p_code:c.code,p_tok:c.dm?c.dmTok:c.devTok,p_id:id});c.nr=-1;await clPull()}catch(e){clErr(clMsg(e))}}
+async function clSend(){const c=CL(),el=$('cl_mt'),t=(el.value||'').trim();if(!t)return;clErr('');
+ try{await clRpc('fd_send_msg',{p_code:c.code,p_tok:c.dm?c.dmTok:c.devTok,p_author:c.me||'',p_body:t});el.value='';await clPull()}catch(e){clErr(clMsg(e))}}
+/* ---- Backup all / Restore ---- */
+const BK_KEYS=['fdDB','fdTheme','fdDark','fdHelpHe'];
+async function bkAll(){S.bkAt=Date.now();_save0();const o={fdBackup:1,app:APP_VER,at:new Date().toISOString(),data:JSON.stringify(S)};BK_KEYS.forEach(k=>{try{if(localStorage[k]!=null)o[k]=localStorage[k]}catch(e){}});
+ const fn='friends-and-dragons-backup-'+new Date().toISOString().slice(0,10)+'.json',blob=new Blob([JSON.stringify(o)],{type:'application/json'});
+ try{const f=new File([blob],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Friends & Dragons backup'});clDraw();return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();bsToast('Saved '+fn);clDraw()}
+function bkRestore(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{let d,s;try{d=JSON.parse(r.result);s=JSON.parse(d.data)}catch(e){}
+  if(!d||!d.fdBackup||!s||!Array.isArray(s.chars)){alert('This is not a valid Friends & Dragons backup file.');return}
+  if(!confirm('Replace everything on this device with the backup from '+String(d.at||'').slice(0,10)+' ('+s.chars.length+' characters)? Your current data is kept as a safety copy.'))return;
+  try{localStorage.fdDataPrev=localStorage.fdData||''}catch(e){}
+  localStorage.fdData=d.data;BK_KEYS.forEach(k=>{if(d[k]!=null)localStorage[k]=d[k]});window.__fdRestoring=1;location.reload()};
+ r.readAsText(f);inp.value=''}
+function bkUndo(){if(!localStorage.fdDataPrev||!confirm('Go back to the data you had before the last restore?'))return;const p=localStorage.fdDataPrev;localStorage.fdDataPrev='';delete localStorage.fdDataPrev;localStorage.fdData=p;window.__fdRestoring=1;location.reload()}
+/* ---- styles + header button ---- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cldbtn{position:relative;white-space:nowrap}
+#cldbtn.on{box-shadow:0 0 0 2px var(--red)}#cldbtn.er{opacity:.75;border-style:dashed}
+#cldbtn.tn{background:var(--red);color:#fff;animation:cltn 1s ease-in-out infinite alternate}
+@keyframes cltn{to{box-shadow:0 0 0 4px #c8372a55}}@media (prefers-reduced-motion:reduce){#cldbtn.tn{animation:none}}
+.clbd{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:.7rem;line-height:18px;text-align:center}
+#cbsh .cldh{display:flex;align-items:center;gap:8px}#cbsh .cldh h4{margin:0;flex:none}#cbsh .cldh .cldst{flex:1;min-width:0;font-size:.75rem;opacity:.85;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cldst.ok{color:#2e7d32}.cldst.err{color:#b26a00}
+#cldtabs{display:flex;gap:5px;margin:10px 0}#cldtabs:empty{display:none}
+#cldtabs .dmtab{flex:1 1 0;min-width:0;min-height:50px;padding:2px 2px;font-size:.7rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;line-height:1.15}
+#cldtabs .dmtab .ti{font-size:1.05rem}#cldtabs .dmtab .clbd{position:absolute;top:-6px;right:-3px;margin:0}
+#cldb .clcard{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px;background:var(--bg2)}
+#cldb .clcard h4,#cldb .clbk h4{margin:0;text-align:center}
+#cldb .clcard input[type=text],#cldb .clcard input:not([type]),#cldb .clcomp input,#cldb .clcomp textarea{width:100%;box-sizing:border-box;min-height:42px}
+#cldb .clcode{font-family:Cinzel,serif;font-size:2rem;letter-spacing:.14em;text-align:center;padding:6px;border:2px dashed var(--gold);border-radius:10px;user-select:all}
+#cldb .clrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0}
+#cldb .clrow button,#cldb .clcard>button{min-height:44px;padding:0 14px}
+#cldb .clbk{margin:12px 0;text-align:center;display:flex;flex-direction:column;gap:4px}
+#cldb .clerr{color:var(--red);text-align:center;font-size:.85rem;min-height:1.2em;margin-top:6px}
+#cldb .clck{display:flex;gap:10px;align-items:center;min-height:40px}
+#cldb .clpc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg2)}
+#cldb .clpc.me{border-color:var(--gold)}#cldb .clpt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}#cldb .clpt span{opacity:.8;font-size:.82rem}
+#cldb .clhp{height:8px;border-radius:5px;background:#0002;margin:6px 0;overflow:hidden}#cldb .clhp i{display:block;height:100%;background:#3a8a3a}#cldb .clhp.lo i{background:var(--red)}
+#cldb .clrd{text-align:center;font-family:Cinzel,serif;font-size:1.1rem;margin:6px 0 10px}
+#cldb .clin{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;background:var(--bg2)}
+#cldb .clin.now{border:2px solid var(--red);background:var(--card,var(--bg2));font-weight:600}#cldb .clin.me b{color:var(--red)}
+#cldb .clin .clpt0{width:14px;color:var(--red)}#cldb .clin b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#cldb .clin .cli{opacity:.7;font-size:.85rem}
+#cldb .cldn{color:var(--red)}#cldb .clbl{color:#b26a00}
+#cldb .clcomp{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}#cldb .clsend{flex-direction:row;margin:10px 0 0}#cldb .clsend input{flex:1}
+#cldb .clnt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg2)}#cldb .clnt.rc{border:2px solid var(--gold)}
+#cldb .clnh{display:flex;gap:8px;align-items:center}#cldb .clnh b{flex:1}#cldb .clnh small{opacity:.7}#cldb .clnh button{padding:2px 8px;min-height:32px}
+#cldb .clnb{white-space:pre-wrap;word-break:break-word;margin-top:4px}
+#cldb .clmsgs{max-height:44vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+#cldb .clm{max-width:86%;padding:6px 10px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);align-self:flex-start;word-break:break-word}
+#cldb .clm.me{align-self:flex-end;border-color:var(--gold)}#cldb .clm small{opacity:.7;display:block}
+
+</style>`);
+{const hr=document.querySelector('header#nav .hr');if(hr&&!$('cldbtn'))hr.insertAdjacentHTML('afterbegin','<button type="button" id="cldbtn" onclick="cloudOpen()">☁ Campaign</button>')}
+clUI();
+{const jp=new URLSearchParams(location.search).get('join');if(jp&&!CL().code){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>cloudOpen('land',jp),500)}}
+if(CL().code){clStart();setTimeout(()=>clTick(),1500)}
+HELP_LOG.push(['1.38','New ☁ Campaign button: the DM creates a campaign and shares its code; players join with it. Characters you choose sync to the group, the DM sees them live in DM Mode → Party, the initiative order is live for everyone (you get a “your turn” alert), and there are shared session notes, “Previously on…” recaps and group chat. Backup all / Restore backup saves every character to one file. Needs the one-time Supabase setup (SQL file).']);
 
 applyDB({});draw();loadDB();
 
