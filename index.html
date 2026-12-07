@@ -1593,6 +1593,164 @@ body[data-theme=sands] #cbsh .cbsp,body[data-theme=sandsnight] #cbsh .cbsp{backg
 .clseg button{border:0!important;border-radius:0!important;min-height:38px;padding:0 12px;font-size:.82rem;background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
 .clseg button.on{background:var(--red)!important;color:#f7e7c0!important}
 .clar.tot .clam{visibility:hidden}
+
+/* ===== v49: DM view · round bar · order bar · popups · favorites · NPCs ===== */
+body.dmon header#nav .hl{visibility:hidden}
+header#nav select#sel.isdm{letter-spacing:2px}
+/* round bar: Reset + Round, then one row of tools */
+#rdbar.rd36.rd49{display:flex!important;align-items:center;gap:10px;flex-wrap:nowrap;padding:8px 10px}
+#rdbar.rd49 .rdL{display:flex;gap:6px;align-items:center;flex:none;justify-self:auto}
+#rdbar.rd49 .rdl{flex:none;white-space:nowrap;margin:0}
+#rdbar.rd49 .rdR{display:flex;flex:1;justify-content:flex-end;flex-wrap:nowrap;gap:6px;min-width:0;justify-self:auto}
+#rdbar.rd49 .adbar{display:contents}
+#rdbar.rd49 .rdR button{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-height:38px;padding:6px 10px;margin:0;font-size:.85rem}
+#rdbar.rd49 .rdR button i{font-style:normal}
+#rdbar.rd49 .sh{display:none}
+#rdbar.rd49 #clask.wait{background:var(--card)!important;color:var(--ink)!important;border:2px dashed var(--gold)!important}
+#rdbar.rd49 #clstart{background:var(--red)!important;color:#f5e6c0!important}
+#rdbar.rd49 #clstart.go{box-shadow:0 0 0 2px #ff9a1f88,0 0 14px 3px #ffb300aa}
+@media (max-width:1100px){
+ #rdbar.rd36.rd49{display:grid!important;grid-template-columns:1fr 1fr;justify-content:stretch;row-gap:8px}
+ #rdbar.rd49 .rdL{justify-self:end}#rdbar.rd49 .rdl{justify-self:start}
+ #rdbar.rd49 .rdR{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;width:100%}
+ #rdbar.rd49 .lg{display:none}#rdbar.rd49 .sh{display:inline}
+}
+@media (max-width:700px){
+ #rdbar.rd49 .rdR{gap:4px}
+ #rdbar.rd49 .rdR button{flex-direction:column;gap:1px;padding:5px 1px;min-height:50px;font-size:.66rem;line-height:1.1}
+ #rdbar.rd49 .rdR button i{font-size:1.05rem}
+ #rdbar.rd49 .sh{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+/* players: initiative order pinned under the header */
+.clob{position:sticky;top:0;z-index:45;display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--red);color:#f5e6c0;border-bottom:2px solid var(--gold);box-shadow:0 3px 10px #0004}
+.clobh{flex:none;font-size:1.05rem}
+.clobl{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+.clobl::-webkit-scrollbar{display:none}
+.clobl i{font-style:normal;opacity:.6}
+.clobc{flex:none;white-space:nowrap;padding:3px 10px;border-radius:999px;font-family:Cinzel,serif;font-size:.85rem;font-weight:700;border:1px solid transparent}
+.clobc.me{border-color:#f5e6c0aa}
+.clobc.now{background:#f5e6c0;color:var(--red);border-color:var(--gold)}
+/* popups: battle started · your turn */
+.clpopw{position:fixed;inset:0;z-index:130;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px}
+.clpopc{background:var(--card);color:var(--ink);border:3px solid var(--gold);border-radius:16px;padding:22px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px #000a}
+.clpopc h3{margin:4px 0 8px;font-family:Cinzel,serif;color:var(--rt)}
+.clpopc p{margin:0 0 6px}
+.clpopi{font-size:2.2rem;line-height:1}
+.clpopb{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.clpopb button{min-width:110px;min-height:46px}
+/* monsters: favorites + window */
+.monst{flex:none;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;font-size:1.15rem;line-height:1;background:transparent!important;color:var(--gold)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.monst.on{color:#d99a00!important;border-color:var(--gold)!important;background:color-mix(in srgb,var(--gold) 18%,transparent)!important}
+.monfv.on{border-color:var(--gold)!important}
+.mp h3,.npv h3{margin-top:0;text-align:center}
+.mp>input{width:100%;min-height:44px;box-sizing:border-box}
+.mpcats{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+.mpc{flex:none;white-space:nowrap;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--card)!important;color:var(--ink)!important;border:2px solid var(--line)!important;font-size:.85rem}
+.mpc.on{background:var(--red)!important;color:#f5e6c0!important;border-color:var(--red)!important}
+.mpl{max-height:55vh;overflow-y:auto;border-top:1px solid var(--line)}
+.mpf{display:flex;gap:8px;justify-content:center;margin:12px 0 0}
+/* NPCs */
+.npdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle;background:#c9a227}
+.npdot.a-friendly,.npatt.a-friendly{background:#3f8f4f}
+.npdot.a-hostile,.npatt.a-hostile{background:#b3362b}
+.npatt{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;color:#fff;font-size:.75rem;background:#a17d1a;vertical-align:middle}
+.npvs{text-align:center;opacity:.85;margin-bottom:10px}
+.npvp{display:grid;gap:6px;margin:0 0 12px}
+.npvr{display:grid;grid-template-columns:120px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.npvr b{font-family:Cinzel,serif;font-size:.8rem;color:var(--rt)}
+.npvr span{white-space:pre-wrap}
+.npe h4{margin:10px 0 0;font-family:Cinzel,serif;color:var(--rt);border-bottom:1px solid var(--line)}
+.npi{display:flex;gap:6px;align-items:stretch}
+.npi input,.npi textarea{flex:1;min-width:0}
+.npd{flex:none;width:40px;min-width:40px;padding:0;font-size:1.05rem}
+@media (max-width:600px){.npvr{grid-template-columns:1fr;gap:2px}}
+.npd{align-self:flex-start;height:40px;min-height:40px}
+@media (max-width:600px){.mfe.npe{grid-template-columns:1fr!important}.mfe.npe .mfab{grid-template-columns:repeat(3,1fr)!important}}
+
+/* ===== v50: my campaigns · test campaign bar ===== */
+.cmp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--card)}
+.cmp.act{border:2px solid var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 25%,transparent)}
+.cmph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cmph b{font-family:Cinzel,serif;font-size:1rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp>small{display:block;opacity:.75;margin:2px 0 0}
+.cmpr{flex:none;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.cmpr.dm{background:var(--red);color:#f5e6c0}
+.cmpr.pl{background:color-mix(in srgb,var(--gold) 35%,transparent);color:var(--ink)}
+.cmpb{display:flex;gap:6px;margin-top:8px;flex-wrap:nowrap}
+.cmpb button{flex:1;min-width:0;min-height:40px;padding:4px 6px;font-size:.85rem;white-space:nowrap}
+.cmpb .cmpmb{flex:none;width:44px;font-size:1.1rem}
+.cmpm{display:flex;gap:6px;margin-top:6px;flex-wrap:nowrap}
+.cmpm[hidden]{display:none}
+.cmpm button{flex:1;min-width:0;min-height:38px;font-size:.8rem;padding:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmpnew{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.cmpnew button{min-height:46px;font-size:.95rem}
+.cllb{display:block;font-size:.75rem;margin:6px 0 2px}
+#cl_ch{width:100%;min-height:42px}
+.tstbar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:6px 10px;background:#f2c94c;color:#3a2a00;border-bottom:2px solid #b8860b;font-size:.85rem;font-weight:700}
+.tstl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tstl .sh{display:none}
+.tstseg{display:inline-flex;border:2px solid #3a2a00;border-radius:999px;overflow:hidden;flex:none}
+.tstseg button{min-height:32px;padding:2px 12px;border:0!important;border-radius:0;background:transparent!important;color:#3a2a00!important;box-shadow:none!important;font-weight:700}
+.tstseg button.on{background:#3a2a00!important;color:#f2c94c!important}
+.tstb{flex:none;min-height:34px;padding:2px 10px;white-space:nowrap}
+@media (max-width:600px){.tstl .lg,.tstb .lg{display:none}.tstl .sh{display:inline}.tstbar{gap:6px;padding:6px 8px}}
+
+/* ===== v51 ===== */
+.clob{z-index:30}
+.uim{margin:0 0 4px;line-height:1.5}
+.uicp,.uitx{width:100%;box-sizing:border-box;margin-top:8px;min-height:42px}
+.tstpw{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin:8px 0}
+.tstpw label{grid-column:1/-1;font-weight:700}
+.tstpw .dmpe{grid-column:1/-1;margin:0}
+.snch3{padding-top:0}
+.snch3 .snc{font-size:.72rem}
+#snab{max-width:110px;min-width:0}
+.snab{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:700;opacity:.85}
+.snshr{margin-top:4px;font-size:.72rem;min-height:28px;padding:2px 8px}
+body.snpage>*:not(#sndr):not(.clpopw){display:none!important}
+body.snpage #sndr{position:fixed;inset:0;width:auto;max-width:none;height:auto;border:0;border-radius:0;display:flex!important}
+body.snpage #sndr .snpop{display:none}
+.atcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.atcol>.atkb{container:atk/inline-size;min-width:0}
+.vowb h3{text-align:center}
+.vowr{display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-bottom:1px dashed var(--line)}
+.vowi{flex:none;color:var(--gold);padding-top:8px}
+.vowr textarea{flex:1;min-width:0;min-height:36px;resize:none;overflow:hidden;font-style:italic}
+.vowx{flex:none;width:36px;min-width:36px;min-height:36px;padding:0}
+.vowe{text-align:center;opacity:.7;font-style:italic;padding:6px 0}
+.vowb>button{display:block;margin:8px auto 0}
+
+/* ===== v52 ===== */
+.ico{display:inline-block;vertical-align:middle;flex:none}
+.clpopi .ico{width:40px;height:40px;color:var(--rt)}
+.cndwho{font-size:.85rem;opacity:.8}
+.cndtx{text-align:left;line-height:1.5;background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:8px;padding:8px 10px}
+.bfdm{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--red);color:#f5e6c0;font-size:.68rem;font-weight:700;vertical-align:middle}
+.vowr{align-items:center}
+.vowt{flex:none;width:58px;min-width:58px;min-height:46px;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:0;background:transparent!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--rt)!important}
+.vowt small{font-size:.6rem;font-family:Cinzel,serif;font-weight:700;letter-spacing:.03em}
+.vowr.v-oath .vowt{color:#1f5f8b!important}.vowr.v-taboo .vowt{color:#a32d2d!important}.vowr.v-fear .vowt{color:#6b4a8a!important}.vowr.v-belief .vowt{color:#b26a00!important}
+.vowb2{flex:none;width:36px;min-width:36px;min-height:36px;padding:0;background:transparent!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)!important;opacity:.55}
+.vowb2.on{opacity:1;color:#a32d2d!important;border-color:#a32d2d!important}
+.vowr.br textarea{text-decoration:line-through;opacity:.6}
+.vowr .vowi{display:none}
+.bsvow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}
+.bsv{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 10px 3px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.8rem;font-style:italic}
+.bsv .ico{width:18px;height:18px}
+.bsv span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bsv.v-oath .ico{color:#1f5f8b}.bsv.v-taboo .ico{color:#a32d2d}
+.bsv.br{opacity:.55}.bsv.br span{text-decoration:line-through}.bsv em{font-size:.68rem;color:#a32d2d;font-style:normal;font-weight:700}
+.pcvow{display:flex;gap:6px;align-items:center;margin-top:6px;padding:4px 8px;border-radius:8px;background:color-mix(in srgb,#a32d2d 14%,transparent);color:#a32d2d;font-size:.78rem;font-weight:700}
+.pcvow .ico{width:16px;height:16px}
+
+/* ===== v53: subclass ===== */
+.subcmb select{width:100%;min-width:0}
+.subw{display:flex;gap:6px;align-items:stretch}
+.subw select{flex:1;min-width:0}
+.subed{flex:none;width:40px;min-width:40px;padding:0}
+.subcmb select:disabled,.mcsub select:disabled{opacity:.6;font-style:italic}
+.mcsub{grid-column:1/-1;margin-top:4px}
+.mcsub label{display:block;font-size:.72rem}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="dr" viewBox="0 0 120 70"><path d="M58 40L14 4l14 22L4 20l22 16L2 40l34 6zM56 44C60 30 70 24 82 24l14-6-4 10 16 3-14 6c-2 10-16 16-30 16l-24 10 12-14zM82 24L76 8l14 14z"/><circle cx="95" cy="28" r="2.2" fill="#ff3b2a"/></symbol></svg><div class="brand"><svg class="art" style="color:var(--gold)"><use href="#dr"/></svg><h1>Friends &amp; Dragons</h1><span class="ver" id="appver" title="File version"></span></div>
 <header id="nav"><div class="hl"><label class="sw" title="Battle Mode: streamlined Attack / Defense view of the open character"><input type="checkbox" id="bmt" onchange="battleMode()"><span class="tg"></span> Battle Mode</label></div><div class="hc"><select id="sel" title="Character name" aria-label="Character name"></select><button onclick="newC()">New</button><button class="x" onclick="delChar()" title="Delete this character">Delete</button><button onclick="imp.click()" title="Import a character sheet PDF">Import</button><input type="file" id="imp" hidden accept=".pdf,.json" onchange="impF(this)"><button onclick="exportPDF()" title="Download the filled official character sheet PDF">Export</button><div class="dd"><button onclick="ddT()">Design ▾</button><div id="ddm" class="ddm"></div></div></div><div class="hr"><label class="sw"><input type="checkbox" id="dmt" onchange="dmMode()"><span class="tg"></span> DM Mode</label></div></header>
@@ -1615,7 +1773,7 @@ const blank=()=>({id:uid(),v:{},atk:[],inv:[],items:[],spells:[],rolls:[],cb:[],
 let S;try{S=JSON.parse(localStorage.fdData)}catch(e){}
 if(!S||!S.chars||!S.chars.length){const c=blank();c.v.name='New Hero';S={cur:c.id,chars:[c]}}
 
-const APP_VER='1.48';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
+const APP_VER='1.53';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
 const SN_COL={NPC:'#2f5d8a',Loot:'#8a5a14',Quest:'#7a1a14',Clue:'#3d6b3a',Rule:'#5b4a7a'},SN_TAGS=Object.keys(SN_COL);
 let snOpen=false,snTab='notes',snFil='All',snTag='Quest',snView=null;
 const $=id=>document.getElementById(id);
@@ -1639,9 +1797,9 @@ let persShow=false,persId=null,spFil=null,spLv=null;
 const persBox=()=>`<div class="wide pers"><button type="button" class="ptog" id="ptog" aria-expanded="${persShow}" aria-controls="pbody" onclick="persTog()">${persShow?'Hide':'Show'} Personality &amp; Proficiencies</button><div class="box" id="pbody" ${persShow?'':'hidden'}><h3>Personality &amp; Proficiencies</h3>${tb('pers','Personality Traits')}${tb('ideals','Ideals')}${tb('bonds','Bonds')}${tb('flaws','Flaws')}${tb('prof','Other Proficiencies & Languages')}</div></div>`;
 function persTog(){persShow=!persShow;const b=$('pbody'),t=$('ptog');if(!b||!t)return;b.hidden=!persShow;t.setAttribute('aria-expanded',persShow);t.innerHTML=(persShow?'Hide':'Show')+' Personality &amp; Proficiencies';if(persShow)growAll()}
 function draw(){abMig();const c=C();if(persId!==c.id){persId=c.id;persShow=false;spFil=null;spLv=null}
-$('sel').innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${x.v.name||'Unnamed'}</option>`).join('');
+$('sel').innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${x.v.name||'Unnamed'}</option>`).join('');selDM();
 
-$('p0').innerHTML=`<div class="box"><div class="f hdrf">${inp('name','Character Name')}${cbx('cls','Class','dl-cls')}<div class="cmb"><label>Level (1–99)</label>${cmbH('cmlvl',V('lvl',1),'lvl','Lv','inputmode="numeric" maxlength="2"')}</div><div class="cmb"><label>Background</label>${cmbH('cmbg',V('bg'),'bg','Pick or type…')}</div>${inp('pl','Player Name')}${cbx('race','Race','dl-rc')}${inp('al','Alignment')}</div>${mcBox()}</div><div class="dv"><svg class="art"><use href="#dr"/></svg></div>
+$('p0').innerHTML=`<div class="box"><div class="f hdrf">${inp('name','Character Name')}${cbx('cls','Class','dl-cls')}${subBox()}<div class="cmb"><label>Level (1–99)</label>${cmbH('cmlvl',V('lvl',1),'lvl','Lv','inputmode="numeric" maxlength="2"')}</div><div class="cmb"><label>Background</label>${cmbH('cmbg',V('bg'),'bg','Pick or type…')}</div>${inp('pl','Player Name')}${cbx('race','Race','dl-rc')}${inp('al','Alignment')}</div>${mcBox()}</div><div class="dv"><svg class="art"><use href="#dr"/></svg></div>
 <div class="grid"><div class="box"><h3>Abilities</h3><div class="ab" style="font-size:.7rem;font-family:Cinzel"><span style="width:42px"></span><span style="flex:1">Ability <small>(racial bonuses are added automatically)</small></span><span style="width:60px;text-align:center">Base</span></div>${AB.map(a=>`<div class="ab"><div class="mod" id="m_${a}"></div><div style="flex:1"><label>${AN[a]}</label><br><small id="rb_${a}" style="color:var(--gold)"></small></div>${inp(a,'','number')}</div>`).join('')}
 <h3 class="sh">Proficiency & Saves</h3><div class="f">${inp('pb','Prof. Bonus','number')}<div class="inspw"><label>Inspiration</label><br>${chk('insp')}</div></div>
 <div class="svl">${AB.map(a=>`<div class="row svr">${chk('sp_'+a)}<span class="nm" id="s_${a}"></span><span class="n">${AN[a]} Save</span></div>`).join('')}</div></div>
@@ -1651,7 +1809,7 @@ $('p0').innerHTML=`<div class="box"><div class="f hdrf">${inp('name','Character 
 <div class="dhr"><div class="dhd"><h4 class="subh">Death Saves</h4><div class="dsv"><div class="dsr"><span>Success</span><span class="dsb">${[0,1,2].map(i=>chk('ds'+i)).join('')}</span></div><div class="dsr"><span>Failure${sodPds()?'<small class="dsp">persists</small>':''}</span><span class="dsb">${[0,1,2].map(i=>chk('df'+i)).join('')}</span></div></div></div><div class="hdd"><h4 class="subh">Hit Dice</h4>${hdSel()}</div></div></div></div>
 <div class="box zone zeq"><h3 class="zh"><span class="zi" aria-hidden="true">🎒</span>Equipment</h3><div class="eqb eqs ctr"><div class="eqitems"><div id="eql"></div></div>${ta('equip','Other gear &amp; notes')}<button type="button" class="eqadd" onclick="addItem()">+ Add Item</button></div><h4 class="zsub">💰 Coin purse</h4>${purse()}</div></div>
 <div class="box skb"><h3>Skills</h3><div class="row skh" aria-hidden="true"><span>Prof</span><span>Exp</span></div>${SK.map((s,i)=>`<div class="row skr"><span class="ckp">${chk('pr_'+i)}</span><span class="ckx">${chk('ex_'+i)}</span><span class="nm" id="k_${i}"></span><span class="n">${s[0]} <small>(${s[1]})</small></span></div>`).join('')}</div>
-<div class="row3"><div class="box atkb"><h3>Attacks & Spellcasting</h3><div id="atk"></div><div id="satk"></div><button onclick="addR('atk')">+ Attack</button></div>
+<div class="row3"><div class="atcol"><div class="box atkb"><h3>Attacks & Spellcasting</h3><div id="atk"></div><div id="satk"></div><button onclick="addR('atk')">+ Attack</button></div><div class="box vowb"><h3>Vows &amp; Beliefs</h3><div id="vowl"></div><button type="button" onclick="vowAdd()">+ Add</button></div></div>
 <div class="box featb ctr"><h3>Features &amp; Traits <small>(click any item for its rules)</small></h3><div id="fl"></div><label>Feats &amp; extra notes (one per line — each becomes clickable)</label><textarea style="min-height:140px" oninput="set('feat',this.value);renderFeat()">${esc(V('feat'))}</textarea><div id="ml"></div></div></div>${persBox()}</div>`;
 $('p1').innerHTML=`<div class="grid"><div class="box"><h3>Appearance</h3><div class="f">${['Age','Height','Weight','Eyes','Skin','Hair'].map(x=>inp('ap'+x,x)).join('')}</div></div>
 <div class="box"><h3>Portrait</h3>${V('img')?`<img class="pt" src="${V('img')}">`:''}<input type="file" accept="image/*" onchange="upImg(this)"><input placeholder="…or paste image URL" onchange="set('img',this.value);draw();tab(1)"><button class="x sm" onclick="set('img','');draw();tab(1)">Remove</button></div>
@@ -1687,14 +1845,14 @@ function tab(i){T=i;[0,1,2].forEach(n=>{$('p'+n).hidden=n!=i;document.querySelec
  {ttl41()}}
 function newC(){const c=blank();c.v.name='New Hero';S.chars.push(c);S.cur=c.id;save();draw()}
 function dup(){const c=JSON.parse(JSON.stringify(C()));c.id=uid();c.v.name=(c.v.name||'')+' (copy)';S.chars.push(c);S.cur=c.id;save();draw()}
-$('sel').onchange=e=>{S.cur=e.target.value;save();draw()};
+$('sel').onchange=e=>{const v=e.target.value;if(v==='__dm')return;const d=dmS();if(d.on){d.on=false;save();dmApply()}S.cur=v;save();draw()};
 function dl(o,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=n;a.click()}
 function impPlace(c){const cur=C();if(cur&&String(cur.v.name||'').trim().toLowerCase()==='new hero'){const i=S.chars.indexOf(cur);c.id=cur.id;if(i>=0)S.chars[i]=c;else S.chars.push(c)}else S.chars.push(c);S.cur=c.id;spFil=null;spLv=null}
-function impF(el){const f=el.files[0];if(!f)return;if(/\.pdf$/i.test(f.name)){importPDF(f);el.value='';return}const r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(d.chars)d=d.chars.find(x=>x.id==d.cur)||d.chars[0];if(!d||!d.v)throw 0;persShow=false;const c=blank();c.v=d.v;['atk','inv','items','spells','cb'].forEach(k=>c[k]=d[k]||[]);c.rd=d.rd||1;c.turn=d.turn||0;impPlace(c);save();draw()}catch(e){alert('Invalid character file')}};r.readAsText(f);el.value=''}
+function impF(el){const f=el.files[0];if(!f)return;if(/\.pdf$/i.test(f.name)){importPDF(f);el.value='';return}const r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(d.chars)d=d.chars.find(x=>x.id==d.cur)||d.chars[0];if(!d||!d.v)throw 0;persShow=false;const c=blank();c.v=d.v;['atk','inv','items','spells','cb'].forEach(k=>c[k]=d[k]||[]);c.rd=d.rd||1;c.turn=d.turn||0;impPlace(c);save();draw()}catch(e){bsToast('Invalid character file')}};r.readAsText(f);el.value=''}
 function dmS(){if(!S.dm||typeof S.dm!=='object'||!Array.isArray(S.dm.cb)){const s0=S.chars.find(x=>x.cb&&x.cb.length)||{};S.dm={cb:s0.cb||[],rd:s0.rd||1,turn:s0.turn||0,on:false}}return S.dm}
 dmS();
-function dmApply(){const on=!!dmS().on,e=$('dmt');e.checked=on;e.parentElement.classList.toggle('on',on);$('dm').classList.toggle('on',on)}
-function dmMode(){dmS().on=$('dmt').checked;save();dmApply()}
+function dmApply(){const on=!!dmS().on,e=$('dmt');e.checked=on;e.parentElement.classList.toggle('on',on);$('dm').classList.toggle('on',on);selDM()}
+function dmMode(){const d=dmS();d.on=$('dmt').checked;if(d.on&&d.bm){d.bm=false;bmApply()}save();dmApply()}
 function battleMode(){const d=dmS();d.bm=$('bmt').checked;save();bmApply()}
 function bmApply(){const on=!!dmS().bm,b=$('bmt');b.checked=on;b.parentElement.classList.toggle('on',on);document.body.classList.toggle('battle',on);const bt=$('battle');if(bt){bt.hidden=!on;if(on)battleDraw()}
  {decorAll()}}
@@ -1713,7 +1871,7 @@ dmS().cb.push(x);['cn','ci'].forEach(id=>$(id).value='');GM=GM.map(()=>({hp:'',m
 function cbSort(){const d=dmS(),cur=d.cb[d.turn];d.cb.sort((a,b)=>b.i-a.i);if(cur)d.turn=Math.max(0,d.cb.indexOf(cur));save();cbDraw()}
 function rdReset(){const s=dmS();if((+s.rd||1)>1&&!confirm('Reset to Round 1?'))return;s.rd=1;s.turn=0;save();cbDraw()}
 function turn(dir){if(rdLocked())return;const d=dmS(),n=d.cb.length;if(!n)return;d.turn+=dir;if(d.turn>=n){d.turn=0;d.rd++}if(d.turn<0){d.turn=n-1;d.rd=Math.max(1,d.rd-1)}save();cbDraw()}
-function endCb(){const d=dmS();if(confirm('End combat and clear?')){d.cb=[];d.rd=1;d.turn=0;save();cbDraw()}}
+function endCb(){const d=dmS();if(cfm('End combat and clear the tracker?',()=>endCb(),'End')){d.cb=[];d.rd=1;d.turn=0;d.ask=0;d.bs=0;save();cbDraw()}}
 /* ---- linked player characters ---- */
 const chOf=id=>S.chars.find(c=>c.id==id);
 const chIni=ch=>{const v=ch.v;return v.iniO!==undefined&&v.iniO!==''?(+v.iniO||0):Math.floor(((+v.dex||10)-10)/2)};
@@ -1746,8 +1904,8 @@ function cbDraw(){const d=dmS();dmApply();bmApply();d.cb.forEach(cbPull);$('rdn'
 const hpB=(i,j,t)=>`<span class="hpb2"><input class="hpn" type="number" id="cbh${i}_${j}" value="${t.hp??''}" placeholder="HP" title="Current HP" oninput="cbCur(${i},${j},this.value)" onchange="cbFix(${i},${j})"><span>/</span><input class="hpn" type="number" min="0" id="cbm${i}_${j}" value="${t.mhp??''}" placeholder="Max" title="Max HP — Current HP fills in automatically until you edit it" oninput="cbMax(${i},${j},this.value)"></span>`;
 const bar=(i,j,t)=>`<div class="hpbar"><i id="cbb${i}_${j}" class="${cbPct(t)<=25?'lo':''}" style="width:${cbPct(t)}%"></i></div>`;
 $('cbl').innerHTML=!d.cb.length?'<div class="empty"><svg class="art"><use href="#dr"/></svg><br>No combatants yet — summon your monsters.</div>':d.cb.map((x,i)=>{const cur=i==d.turn?'cur':'';
-if(x.g)return `<div class="cbi grp ${cur}"><div class="row"><b>${cur?'▶':''}</b><input value="${esc(x.n)}" oninput="dmS().cb[${i}].n=this.value;save()"><span>${esc(x.t)}</span><small class="cbs" id="cbs${i}">${cbSum(x)}</small><input class="nm" type="number" value="${x.i}" title="Initiative" onchange="dmS().cb[${i}].i=+this.value;cbSort()"><button class="sm" title="Add a member to this group" onclick="cbAddMem(${i})">＋</button><button class="sm x" title="Remove the whole group" onclick="cbDel(${i})">×</button></div><div class="mems">${x.g.map((m,j)=>`<div class="mem"><div class="row ${cbDown(m)?'down':''}" id="cbr${i}_${j}"><input value="${esc(m.n)}" oninput="cbMN(${i},${j},this.value)">${hpB(i,j,m)}<button class="sm x" title="Remove this member" onclick="cbDelMem(${i},${j})">×</button></div>${bar(i,j,m)}</div>`).join('')}</div></div>`;
-return `<div class="cbi ${cur}"><div class="row ${cbDown(x)?'down':''}" id="cbr${i}_-1"><b>${cur?'▶':''}</b><input id="cbn${i}" value="${esc(x.n)}" ${x.pc?'readonly title="Linked to the character sheet"':`oninput="dmS().cb[${i}].n=this.value;save()"`}><span>${x.pc?'🔗 ':''}${esc(x.t)}</span><input class="nm" type="number" value="${x.i}" title="Initiative" onchange="dmS().cb[${i}].i=+this.value;cbSort()">${hpB(i,-1,x)}<button class="sm x" onclick="cbDel(${i})">×</button></div>${bar(i,-1,x)}</div>`}).join('');
+if(x.g)return `<div class="cbi grp ${cur}"><div class="row"><b>${cur?'▶':''}</b><input value="${esc(x.n)}" oninput="dmS().cb[${i}].n=this.value;save()"><span>${esc(x.t)}</span><small class="cbs" id="cbs${i}">${cbSum(x)}</small><input class="nm" type="number" value="${x.i}" title="Initiative" onchange="dmS().cb[${i}].i=+this.value;dmS().cb[${i}].ia=dmS().ask||0;cbSort()"><button class="sm" title="Add a member to this group" onclick="cbAddMem(${i})">＋</button><button class="sm x" title="Remove the whole group" onclick="cbDel(${i})">×</button></div><div class="mems">${x.g.map((m,j)=>`<div class="mem"><div class="row ${cbDown(m)?'down':''}" id="cbr${i}_${j}"><input value="${esc(m.n)}" oninput="cbMN(${i},${j},this.value)">${hpB(i,j,m)}<button class="sm x" title="Remove this member" onclick="cbDelMem(${i},${j})">×</button></div>${bar(i,j,m)}</div>`).join('')}</div></div>`;
+return `<div class="cbi ${cur}"><div class="row ${cbDown(x)?'down':''}" id="cbr${i}_-1"><b>${cur?'▶':''}</b><input id="cbn${i}" value="${esc(x.n)}" ${x.pc?'readonly title="Linked to the character sheet"':`oninput="dmS().cb[${i}].n=this.value;save()"`}><span>${x.pc?'🔗 ':''}${esc(x.t)}</span><input class="nm" type="number" value="${x.i}" title="Initiative" onchange="dmS().cb[${i}].i=+this.value;dmS().cb[${i}].ia=dmS().ask||0;cbSort()">${hpB(i,-1,x)}<button class="sm x" onclick="cbDel(${i})">×</button></div>${bar(i,-1,x)}</div>`}).join('');
 dmTabsDraw()}
 /* ===== Battle Mode: Attack / Defense ===== */
 const bmN=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -2433,7 +2591,7 @@ function renderFeats(){const el=$('ml');if(!el)return;const a=C().v.feats||[];
 el.innerHTML=a.map((f,i)=>{const d=f.d||FD[String(f.n||'').toLowerCase()]||'';return `<details class="ftd"><summary>${esc(f.n)}</summary><div class="ftb">${d?esc(d):'<i>No description yet — use Edit to add one.</i>'}</div><div class="fta"><button type="button" class="sm" onclick="featForm(${i})">✏ Edit</button><button type="button" class="sm x" onclick="featDel(${i})">Delete</button></div></details>`}).join('')+`<button type="button" class="featadd" onclick="featForm(-1)" title="Add a feat" aria-label="Add feat">+ Add Feat</button>`}
 function featForm(i){const f=i>=0?(C().v.feats||[])[i]:null;modal(`<h3>${f?'Edit Feat':'Add Feat'}</h3><div style="text-align:left"><label for="ftn">Feat name</label><input id="ftn" value="${esc(f?f.n:'')}" placeholder="e.g. Sentinel" onkeydown="if(event.key==='Enter')$('ftx').focus()"><label for="ftx" style="display:block;margin-top:12px">Description</label><textarea id="ftx" style="min-height:130px" placeholder="What does this feat do?">${esc(f?f.d:'')}</textarea></div><p style="text-align:center"><button type="button" onclick="featSave(${i})">Save</button> <button type="button" class="x" onclick="closeM()">Cancel</button></p>`,460);setTimeout(()=>{const e=$('ftn');if(e)e.focus()},0)}
 function featSave(i){const n=($('ftn').value||'').trim(),d=($('ftx').value||'').trim();if(!n){$('ftn').focus();return}const v=C().v;v.feats=v.feats||[];if(i>=0&&v.feats[i])v.feats[i]={n,d};else v.feats.push({n,d});save();closeM();renderFeats();battleDraw()}
-function featDel(i){const v=C().v;if(!(v.feats||[])[i])return;if(!confirm('Delete the feat “'+v.feats[i].n+'”?'))return;v.feats.splice(i,1);save();renderFeats();battleDraw()}
+function featDel(i){const v=C().v;if(!(v.feats||[])[i])return;if(!cfm('Delete the feat “'+v.feats[i].n+'”?',()=>featDel(i),'Delete'))return;v.feats.splice(i,1);save();renderFeats();battleDraw()}
 async function featInfo(raw,man){const key=raw.replace(/\s*\(.*$/,'').split(':')[0].trim(),k=key.toLowerCase(),extra=raw!==key?'\n\nDetails: '+raw:'';
 const show=d=>modal(`<h3>${esc(key)}</h3><div style="white-space:pre-wrap">${esc(d)}</div><p style="text-align:center"><button onclick="closeM()">Close</button></p>`,520);
 if(man){const b=(V('feat')||'').split(/\n(?=\s*[*•-]\s)/).find(b=>b.replace(/^\s*[*•-]\s*/,'').toLowerCase().startsWith(k));if(b&&b.trim().split('\n').length>1){show(b.replace(/^\s*[*•-]\s*/,'').trim());return}}
@@ -2476,13 +2634,13 @@ const abbr=k=>({Bludgeoning:'bldg',Slashing:'slsh',Piercing:'prcg'}[k]||k);
 const pdfDmg=o=>{const x=+o.x||0;if(x<1)return'';const m=+o.m||0;return x+(o.y||'d6')+(m?(m>0?'+':'-')+Math.abs(m):'')+(o.k&&o.k!=TY[0]?' '+abbr(o.k):'')};
 const parseDmg=t=>{const m=String(t).match(/(\d+)\s*d\s*(\d+)\s*(?:([+\-−])\s*(\d+))?/i),o={};if(m){o.x=+m[1];if(DT.includes('d'+m[2]))o.y='d'+m[2];if(m[4])o.m=(m[3]=='+'?1:-1)*+m[4]}
 for(const x of(String(t).match(/[A-Za-z]+/g)||[]).map(x=>x.toLowerCase()).filter(x=>x!='d')){const f=ABR[x]||TY.slice(1).find(ty=>x.length>=4&&ty.toLowerCase().startsWith(x.slice(0,4)));if(f){o.k=f;break}}return o};
-async function exportPDF(){if(!window.PDFLib){alert('pdf-lib could not be loaded. Check your internet connection and reload the page.');return}
+async function exportPDF(){if(!window.PDFLib){uiInfo('The PDF tool could not be loaded. Check your internet connection and reload the page.');return}
 try{const doc=await PDFLib.PDFDocument.load(Uint8Array.from(atob($('tpl').textContent.trim()),ch=>ch.charCodeAt(0))),form=doc.getForm(),FM={};
 form.getFields().forEach(f=>FM[f.getName().trim()]=f);
 const c=C(),v=c.v,n=k=>+v[k]||0,m=a=>Math.floor((n(a)-10)/2),p=n('pb')||2,q=x=>(x>=0?'+':'')+x,
 T=(k,x)=>{try{FM[k].setText(san(x))}catch(e){}},K=(k,on)=>{try{on?FM[k].check():FM[k].uncheck()}catch(e){}},ps=Math.max(0,...[0]);
 [['CharacterName','name'],['CharacterName 2','name'],['Background','bg'],['PlayerName','pl'],['Race','race'],['Alignment','al'],['XP','xp'],['AC','ac'],['Speed','spd'],['PersonalityTraits','pers'],['Ideals','ideals'],['Bonds','bonds'],['Flaws','flaws'],['HPMax','mhp'],['HPCurrent','hp'],['HPTemp','thp'],['HD','hd'],['ProficienciesLang','prof'],['Equipment','equip'],['CP','cp'],['SP','sp'],['EP','ep'],['GP','gp'],['PP','pp2'],['Age','apAge'],['Height','apHeight'],['Weight','apWeight'],['Eyes','apEyes'],['Skin','apSkin'],['Hair','apHair'],['Allies','allies'],['Backstory','story'],['Feat+Traits','addf'],['Treasure','treas'],['Spellcasting Class 2','scls']].forEach(a=>T(a[0],v[a[1]]));
-T('Equipment',[v.equip||''].concat((c.items||[]).filter(it=>it.n).map(it=>(it.q!==''&&it.q!=null?it.q+'× ':'')+it.n+(it.d?' — '+it.d:''))).filter(Boolean).join('\n'));T('ClassLevel',(v.cls||'')+(v.lvl?' '+v.lvl:'')+mcList().map(e=>' / '+e.ck+' '+e.l).join(''));T('ProfBonus',q(p));T('Inspiration',v.insp?'1':'');T('HDTotal',parseInt(v.hd)||'');
+T('Equipment',[v.equip||''].concat((c.items||[]).filter(it=>it.n).map(it=>(it.q!==''&&it.q!=null?it.q+'× ':'')+it.n+(it.d?' — '+it.d:''))).filter(Boolean).join('\n'));T('ClassLevel',(v.cls||'')+(v.sub?' ('+v.sub+')':'')+(v.lvl?' '+v.lvl:'')+mcArr().filter(m=>ciKey(m.c)).map(m=>' / '+ciKey(m.c)+(m.sub?' ('+m.sub+')':'')+' '+Math.max(1,+m.l||1)).join(''));T('ProfBonus',q(p));T('Inspiration',v.insp?'1':'');T('HDTotal',parseInt(v.hd)||'');
 T('Initiative',q(v.iniO!==undefined&&v.iniO!==''?+v.iniO:m('dex')));T('Passive',v.ppO!==undefined&&v.ppO!==''?+v.ppO:10+m('wis')+(v.pr_11?p:0)+(v.ex_11?p:0));
 const featTxt=(v.auto||'').replace(/══ (.*?) ══/g,'$1')+(v.auto&&v.feat?'\n\n':'')+(v.feat||'')+((v.feats||[]).length?'\n\n'+v.feats.map(f=>f.n+(f.d?': '+f.d:'')).join('\n'):'');T('Features and Traits',featTxt);
 ABK.forEach((a,i)=>{T(a[1],q(m(a[0])));T(a[2],n(a[0]));K(SVB[i],v['sp_'+a[0]]);T(SVT[i],q(m(a[0])+(v['sp_'+a[0]]?p:0)))});
@@ -2496,7 +2654,7 @@ for(let L=1;L<=9;L++){T('SlotsTotal '+(18+L),n('st'+L)||'');T('SlotsRemaining '+
 for(let L=0;L<=9;L++){const sp=c.spells.filter(s=>s.l==L);PM.s[L].forEach((nm,i)=>{const s=sp[i];let t='';if(s){const pt=[pdfDmg(spD(s)),s.sv?AN[s.sv].slice(0,3)+' save':'',(s.t||'').split('\n')[0]].filter(Boolean).join(', ');t=(s.n||'')+(pt?': '+pt:'');t=t.slice(0,90)}T(nm,t);if(PM.c[L][i])K(PM.c[L][i],s&&s.p)})}
 if(v.img){try{const bytes=await(await fetch(v.img)).arrayBuffer(),im=/png/.test(v.img.slice(0,20))?await doc.embedPng(bytes):await doc.embedJpg(bytes);FM['CHARACTER IMAGE'].setImage(im)}catch(e){}}
 const out=await doc.save(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));a.download=(v.name||'character')+'.pdf';a.click()}
-catch(e){alert('PDF export failed: '+e.message)}}
+catch(e){uiInfo('PDF export failed: '+e.message)}}
 const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const WG=[["ClassLevel","T",0,270.0,728.2,375.9,743.8],["Background","T",0,384.1,728.2,470.2,743.8],["PlayerName","T",0,480.3,728.2,570.3,743.8],["CharacterName","T",0,47.6,709.8,220.7,730.7],["Race ","T",0,269.0,702.1,375.9,717.8],["Alignment","T",0,383.5,702.1,473.5,717.8],["XP","T",0,480.3,702.1,570.3,717.8],["Inspiration","T",0,96.9,644.0,118.1,660.5],["STR","T",0,36.8,612.3,77.8,637.8],["ProfBonus","T",0,96.8,606.3,118.1,622.9],["AC","T",0,234.0,625.6,261.4,651.5],["Initiative","T",0,285.9,618.4,321.9,651.5],["Speed","T",0,344.2,618.4,380.2,651.5],["PersonalityTraits ","T",0,418.7,602.9,571.5,651.5],["STRmod","T",0,46.5,592.5,67.7,605.3],["ST Strength","T",0,112.7,576.8,127.1,585.4],["DEX","T",0,36.8,540.3,77.8,565.8],["Ideals","T",0,418.7,547.8,571.5,582.4],["DEXmod ","T",0,46.5,520.5,67.7,533.3],["Bonds","T",0,418.7,492.4,571.5,526.9],["CON","T",0,36.8,469.0,77.8,494.5],["HDTotal","T",0,247.0,464.5,295.2,473.6],["Check Box 12","B",0,345.9,459.0,355.2,471.2],["Check Box 13","B",0,358.7,459.0,368.0,471.2],["Check Box 14","B",0,371.7,459.0,381.0,471.2],["CONmod","T",0,46.5,449.2,67.7,462.0],["Check Box 15","B",0,345.9,443.9,355.1,456.1],["Check Box 16","B",0,358.8,443.9,368.0,456.1],["Check Box 17","B",0,371.7,443.9,380.9,456.1],["HD","T",0,231.9,439.8,295.2,460.7],["Flaws","T",0,418.7,437.6,571.5,472.2],["INT","T",0,36.8,397.0,77.8,422.5],["ST Dexterity","T",0,112.7,563.3,127.1,571.9],["ST Constitution","T",0,112.7,549.8,127.1,558.5],["ST Intelligence","T",0,112.7,536.3,127.1,544.9],["ST Wisdom","T",0,112.7,522.8,127.1,531.4],["ST Charisma","T",0,112.7,509.4,127.1,518.0],["Acrobatics","T",0,112.0,461.7,126.4,470.3],["Animal","T",0,112.0,448.1,126.4,456.8],["Athletics","T",0,112.0,421.1,126.4,429.8],["Deception ","T",0,112.0,407.6,126.4,416.2],["History ","T",0,112.0,394.1,126.4,402.7],["Wpn Name","T",0,224.0,384.7,285.5,398.8],["Wpn1 AtkBonus","T",0,292.0,384.7,321.9,398.8],["Wpn1 Damage","T",0,328.0,384.7,388.8,398.8],["Insight","T",0,112.0,380.6,126.4,389.2],["Intimidation","T",0,112.0,367.1,126.4,375.8],["Wpn Name 2","T",0,224.0,364.6,285.5,378.6],["Wpn2 AtkBonus ","T",0,292.0,364.6,321.9,378.6],["Wpn Name 3","T",0,224.0,343.7,285.5,357.7],["Wpn3 AtkBonus  ","T",0,292.0,343.7,321.9,357.7],["Check Box 11","B",0,101.3,576.2,107.4,584.9],["Check Box 18","B",0,101.3,562.9,107.4,571.6],["Check Box 19","B",0,101.3,549.2,107.4,557.9],["Check Box 20","B",0,101.3,535.7,107.4,544.4],["Check Box 21","B",0,101.3,522.3,107.4,531.0],["Check Box 22","B",0,101.3,508.8,107.4,517.4],["INTmod","T",0,46.5,377.2,67.7,390.0],["Wpn2 Damage ","T",0,328.0,364.6,388.8,378.6],["Investigation ","T",0,112.0,353.5,126.4,362.2],["WIS","T",0,36.8,325.7,77.8,351.2],["Arcana","T",0,112.0,434.6,126.4,443.2],["Perception ","T",0,112.0,313.1,126.4,321.7],["WISmod","T",0,46.5,305.9,67.7,318.7],["CHA","T",0,36.8,254.4,77.8,280.0],["Nature","T",0,112.0,326.5,126.4,335.2],["Performance","T",0,112.0,299.6,126.4,308.2],["Medicine","T",0,112.0,340.1,126.4,348.8],["Religion","T",0,112.0,272.6,126.4,281.2],["Stealth ","T",0,112.0,245.5,126.4,254.2],["Check Box 23","B",0,101.3,461.1,107.4,469.8],["Check Box 24","B",0,101.3,447.5,107.4,456.2],["Check Box 25","B",0,101.3,434.0,107.4,442.7],["Check Box 26","B",0,101.3,420.6,107.4,429.3],["Check Box 27","B",0,101.3,407.3,107.4,416.0],["Check Box 28","B",0,101.3,393.8,107.4,402.5],["Check Box 29","B",0,101.3,380.0,107.4,388.7],["Check Box 30","B",0,101.3,366.8,107.4,375.5],["Check Box 31","B",0,101.3,353.3,107.4,362.0],["Check Box 32","B",0,101.3,339.8,107.4,348.5],["Check Box 33","B",0,101.3,326.1,107.4,334.8],["Check Box 34","B",0,101.3,312.6,107.4,321.2],["Check Box 35","B",0,101.3,299.0,107.4,307.7],["Check Box 36","B",0,101.3,285.5,107.4,294.2],["Check Box 37","B",0,101.3,272.0,107.4,280.7],["Check Box 38","B",0,101.3,258.5,107.4,267.2],["Check Box 39","B",0,101.3,245.0,107.4,253.7],["Check Box 40","B",0,101.3,231.5,107.4,240.2],["Persuasion","T",0,112.0,286.1,126.4,294.7],["HPMax","T",0,290.9,584.5,380.2,595.3],["HPCurrent","T",0,231.2,549.2,380.2,579.5],["HPTemp","T",0,231.2,497.4,380.2,527.6],["Wpn3 Damage ","T",0,328.0,343.7,388.8,357.7],["SleightofHand","T",0,112.0,259.1,126.4,267.8],["CHamod","T",0,46.5,234.6,67.7,247.4],["Survival","T",0,112.0,232.1,126.4,240.7],["AttacksSpellcasting","T",0,223.2,224.5,388.8,338.3],["Passive","T",0,32.3,184.3,53.5,200.8],["CP","T",0,229.7,175.4,258.9,193.0],["ProficienciesLang","T",0,34.2,35.9,199.8,164.8],["SP","T",0,229.7,149.4,258.9,167.0],["EP","T",0,229.7,123.5,258.9,141.1],["GP","T",0,229.7,97.5,258.9,115.1],["PP","T",0,229.7,71.6,258.9,89.2],["Equipment","T",0,269.0,35.9,388.8,198.6],["Features and Traits","T",0,412.4,35.9,577.5,405.5],["CharacterName 2","T",1,47.5,705.9,256.0,726.8],["Age","T",1,266.0,725.3,371.8,741.0],["Height","T",1,379.2,725.3,465.2,741.0],["Weight","T",1,475.2,725.3,572.8,741.0],["Eyes","T",1,265.0,699.2,371.8,714.9],["Skin","T",1,378.5,699.2,468.5,714.9],["Hair","T",1,475.2,699.2,572.8,714.9],["CHARACTER IMAGE","B",1,36.5,443.4,199.2,661.5],["Faction Symbol Image","B",1,424.0,508.5,561.1,618.0],["Allies","T",1,225.0,442.1,400.6,660.8],["FactionName","T",1,423.2,622.7,561.2,638.5],["Backstory","T",1,34.8,36.7,199.2,406.8],["Feat+Traits","T",1,223.8,212.4,577.4,416.9],["Treasure","T",1,223.8,36.7,577.4,189.0],["CHARACTER IMAGE","B",1,36.5,443.4,199.2,661.5],["CHARACTER IMAGE","B",1,36.5,443.4,199.2,661.5],["Spellcasting Class 2","T",2,47.5,705.9,256.0,726.8],["SpellcastingAbility 2","T",2,283.8,711.4,348.6,735.8],["SpellSaveDC  2","T",2,384.5,711.4,449.3,735.8],["SpellAtkBonus 2","T",2,488.3,711.4,553.1,735.8],["SlotsTotal 19","T",2,51.9,457.5,91.1,478.3],["SlotsRemaining 19","T",2,103.0,457.5,195.8,478.3],["Spells 1014","T",2,40.3,607.5,198.7,619.6],["Spells 1015","T",2,40.8,422.4,198.7,432.3],["Spells 1016","T",2,40.3,593.5,198.7,605.6],["Spells 1017","T",2,40.3,579.6,198.7,591.7],["Spells 1018","T",2,40.3,565.6,198.7,577.7],["Spells 1019","T",2,40.3,551.7,198.7,563.8],["Spells 1020","T",2,40.3,537.6,198.7,549.7],["Spells 1021","T",2,40.3,523.5,198.7,535.6],["Spells 1022","T",2,40.3,509.5,198.7,521.6],["Check Box 314","B",2,221.4,591.1,227.3,599.5],["Check Box 3031","B",2,221.4,577.1,227.3,585.5],["Check Box 3032","B",2,221.4,563.1,227.3,571.5],["Check Box 3033","B",2,221.4,549.1,227.3,557.5],["Check Box 3034","B",2,221.4,535.1,227.3,543.5],["Check Box 3035","B",2,221.4,521.1,227.3,529.5],["Check Box 3036","B",2,221.4,507.1,227.3,515.5],["Check Box 3037","B",2,221.4,493.1,227.3,501.5],["Check Box 3038","B",2,221.4,479.1,227.3,487.5],["Check Box 3039","B",2,221.4,465.1,227.3,473.5],["Check Box 3040","B",2,221.4,451.1,227.3,459.5],["Check Box 321","B",2,408.5,605.2,414.4,613.6],["Check Box 320","B",2,408.5,591.2,414.4,599.6],["Check Box 3060","B",2,408.5,577.1,414.4,585.6],["Check Box 3061","B",2,408.5,563.1,414.4,571.6],["Check Box 3062","B",2,408.5,549.1,414.4,557.6],["Check Box 3063","B",2,408.5,535.1,414.4,543.5],["Check Box 3064","B",2,408.5,521.1,414.4,529.6],["Check Box 3065","B",2,408.5,507.1,414.4,515.6],["Check Box 3066","B",2,408.5,493.1,414.4,501.6],["Check Box 315","B",2,221.4,605.1,227.3,613.5],["Check Box 3041","B",2,221.4,437.1,227.3,445.6],["Spells 1023","T",2,40.8,408.4,198.7,418.3],["Check Box 251","B",2,32.4,421.3,38.3,429.8],["Check Box 309","B",2,32.4,407.3,38.3,415.8],["Check Box 3010","B",2,32.4,393.3,38.3,401.8],["Check Box 3011","B",2,32.4,379.3,38.3,387.8],["Check Box 3012","B",2,32.4,365.4,38.3,373.8],["Check Box 3013","B",2,32.4,351.4,38.3,359.8],["Check Box 3014","B",2,32.4,337.4,38.3,345.9],["Check Box 3015","B",2,32.4,323.4,38.3,331.9],["Check Box 3016","B",2,32.4,309.4,38.3,317.9],["Check Box 3017","B",2,32.4,295.4,38.3,303.9],["Check Box 3018","B",2,32.4,281.4,38.3,289.9],["Check Box 3019","B",2,32.4,267.5,38.3,275.9],["Spells 1024","T",2,40.8,394.4,198.7,404.4],["Spells 1025","T",2,40.8,380.4,198.7,390.3],["Spells 1026","T",2,40.8,366.4,198.7,376.3],["Spells 1027","T",2,40.8,352.4,198.7,362.3],["Spells 1028","T",2,40.8,338.4,198.7,348.3],["Spells 1029","T",2,40.8,324.4,198.7,334.3],["Spells 1030","T",2,40.8,310.4,198.7,320.3],["Spells 1031","T",2,40.8,296.4,198.7,306.4],["Spells 1032","T",2,40.8,282.4,198.7,292.3],["Spells 1033","T",2,40.8,268.4,198.7,278.4],["SlotsTotal 20","T",2,51.9,228.9,91.1,249.8],["SlotsRemaining 20","T",2,103.0,228.9,195.8,249.8],["Spells 1034","T",2,40.8,195.7,198.7,205.7],["Spells 1035","T",2,40.8,181.8,198.7,191.7],["Spells 1036","T",2,40.8,167.8,198.7,177.7],["Spells 1037","T",2,40.8,153.8,198.7,163.7],["Spells 1038","T",2,40.8,139.8,198.7,149.8],["Spells 1039","T",2,40.8,125.9,198.7,135.8],["Spells 1040","T",2,40.8,111.8,198.7,121.8],["Spells 1041","T",2,40.8,97.8,198.7,107.8],["Spells 1042","T",2,40.8,83.8,198.7,93.7],["Spells 1043","T",2,40.8,69.8,198.7,79.7],["Spells 1044","T",2,40.8,55.8,198.7,65.8],["Spells 1045","T",2,40.8,41.8,198.7,51.8],["Spells 1046","T",2,40.8,209.8,198.7,219.7],["SlotsTotal 21","T",2,240.8,625.2,280.1,646.1],["SlotsRemaining 21","T",2,292.0,625.2,384.8,646.1],["Spells 1047","T",2,229.8,592.0,387.7,602.0],["Spells 1048","T",2,229.8,606.1,387.7,616.0],["Spells 1049","T",2,229.8,578.1,387.7,588.0],["Spells 1050","T",2,229.8,564.1,387.7,574.0],["Spells 1051","T",2,229.8,550.1,387.7,560.0],["Spells 1052","T",2,229.8,536.1,387.7,546.1],["Spells 1053","T",2,229.8,522.2,387.7,532.1],["Spells 1054","T",2,229.8,508.1,387.7,518.1],["Spells 1055","T",2,229.8,494.2,387.7,504.1],["Spells 1056","T",2,229.8,480.1,387.7,490.1],["Spells 1057","T",2,229.8,466.1,387.7,476.0],["Spells 1058","T",2,229.8,452.1,387.7,462.1],["Spells 1059","T",2,229.8,438.1,387.7,448.1],["SlotsTotal 22","T",2,240.8,399.6,280.1,420.5],["SlotsRemaining 22","T",2,292.0,399.6,384.8,420.5],["Spells 1060","T",2,229.8,366.5,387.7,376.4],["Spells 1061","T",2,229.8,380.5,387.7,390.5],["Spells 1062","T",2,229.8,352.5,387.7,362.4],["Spells 1063","T",2,229.8,338.5,387.7,348.5],["Spells 1064","T",2,229.8,324.5,387.7,334.5],["Check Box 323","B",2,408.5,435.4,414.4,443.9],["Check Box 322","B",2,408.5,421.4,414.4,429.9],["Check Box 3067","B",2,408.5,407.4,414.4,415.9],["Check Box 3068","B",2,408.5,393.4,414.4,401.9],["Check Box 3069","B",2,408.5,379.4,414.4,387.9],["Check Box 3070","B",2,408.5,365.4,414.4,373.9],["Check Box 3071","B",2,408.5,351.4,414.4,359.9],["Check Box 3072","B",2,408.5,337.4,414.4,345.9],["Check Box 3073","B",2,408.5,323.4,414.4,331.9],["Spells 1065","T",2,229.8,310.6,387.7,320.5],["Spells 1066","T",2,229.8,296.6,387.7,306.5],["Spells 1067","T",2,229.8,282.5,387.7,292.5],["Spells 1068","T",2,229.8,268.6,387.7,278.5],["Spells 1069","T",2,229.8,254.5,387.7,264.5],["Spells 1070","T",2,229.8,240.5,387.7,250.5],["Spells 1071","T",2,229.8,226.5,387.7,236.5],["Check Box 317","B",2,221.4,379.5,227.3,388.0],["Spells 1072","T",2,229.8,212.6,387.7,222.5],["SlotsTotal 23","T",2,240.8,173.0,280.1,193.9],["SlotsRemaining 23","T",2,292.0,173.0,384.8,193.9],["Spells 1073","T",2,229.8,139.9,387.7,149.8],["Spells 1074","T",2,229.8,154.0,387.7,163.9],["Spells 1075","T",2,229.8,125.9,387.7,135.8],["Spells 1076","T",2,229.8,111.9,387.7,121.9],["Spells 1077","T",2,229.8,97.9,387.7,107.9],["Spells 1078","T",2,229.8,84.0,387.7,93.9],["Spells 1079","T",2,229.8,70.0,387.7,79.9],["Spells 1080","T",2,229.8,56.0,387.7,65.9],["Spells 1081","T",2,229.8,41.8,387.7,51.8],["SlotsTotal 24","T",2,428.0,625.2,467.2,646.1],["SlotsRemaining 24","T",2,479.1,625.2,572.0,646.1],["Spells 1082","T",2,416.9,592.1,574.8,602.1],["Spells 1083","T",2,416.9,606.1,574.8,616.0],["Spells 1084","T",2,416.9,578.1,574.8,588.0],["Spells 1085","T",2,416.9,564.1,574.8,574.0],["Spells 1086","T",2,416.9,550.1,574.8,560.0],["Spells 1087","T",2,416.9,536.1,574.8,546.1],["Spells 1088","T",2,416.9,522.1,574.8,532.1],["Spells 1089","T",2,416.9,508.1,574.8,518.1],["Spells 1090","T",2,416.9,494.1,574.8,504.1],["SlotsTotal 25","T",2,428.0,455.4,467.2,476.3],["SlotsRemaining 25","T",2,479.1,455.4,572.0,476.3],["Spells 1091","T",2,416.9,422.4,574.8,432.3],["Spells 1092","T",2,416.9,436.3,574.8,446.3],["Spells 1093","T",2,416.9,408.3,574.8,418.2],["Spells 1094","T",2,416.9,394.3,574.8,404.3],["Spells 1095","T",2,416.9,380.3,574.8,390.3],["Spells 1096","T",2,416.9,366.4,574.8,376.3],["Spells 1097","T",2,416.9,352.4,574.8,362.3],["Spells 1098","T",2,416.9,338.3,574.8,348.3],["Spells 1099","T",2,416.9,324.4,574.8,334.3],["SlotsTotal 26","T",2,428.0,285.6,467.2,306.5],["SlotsRemaining 26","T",2,479.1,285.6,572.0,306.5],["Spells 10100","T",2,416.9,252.6,574.8,262.5],["Spells 10101","T",2,416.9,266.6,574.8,276.5],["Spells 10102","T",2,416.9,238.5,574.8,248.5],["Spells 10103","T",2,416.9,224.6,574.8,234.5],["Check Box 316","B",2,221.4,365.5,227.3,374.0],["Check Box 3042","B",2,221.4,351.5,227.3,360.0],["Check Box 3043","B",2,221.4,337.5,227.3,346.0],["Check Box 3044","B",2,221.4,323.5,227.3,332.0],["Check Box 3045","B",2,221.4,309.5,227.3,318.0],["Check Box 3046","B",2,221.4,295.5,227.3,304.0],["Check Box 3047","B",2,221.4,281.5,227.3,290.0],["Check Box 3048","B",2,221.4,267.5,227.3,276.0],["Check Box 3049","B",2,221.4,253.5,227.3,262.0],["Check Box 3050","B",2,221.4,239.5,227.3,248.0],["Check Box 3051","B",2,221.4,225.5,227.3,234.0],["Check Box 3052","B",2,221.4,211.5,227.3,220.0],["Spells 10104","T",2,416.9,210.5,574.8,220.5],["Check Box 325","B",2,408.5,265.6,414.4,274.1],["Check Box 324","B",2,408.5,251.6,414.4,260.1],["Check Box 3074","B",2,408.5,237.6,414.4,246.1],["Check Box 3075","B",2,408.5,223.6,414.4,232.0],["Check Box 3076","B",2,408.5,209.6,414.4,218.0],["Check Box 3077","B",2,408.5,195.5,414.4,204.0],["Spells 10105","T",2,416.9,196.6,574.8,206.5],["Spells 10106","T",2,416.9,182.6,574.8,192.5],["Check Box 3078","B",2,408.5,181.5,414.4,190.0],["SlotsTotal 27","T",2,428.0,144.9,467.2,165.7],["SlotsRemaining 27","T",2,479.1,144.9,572.0,165.7],["Check Box 313","B",2,32.4,208.7,38.3,217.2],["Check Box 310","B",2,32.4,194.7,38.3,203.2],["Check Box 3020","B",2,32.4,180.8,38.3,189.2],["Check Box 3021","B",2,32.4,166.8,38.3,175.2],["Check Box 3022","B",2,32.4,152.8,38.3,161.2],["Check Box 3023","B",2,32.4,138.8,38.3,147.2],["Check Box 3024","B",2,32.4,124.8,38.3,133.2],["Check Box 3025","B",2,32.4,110.8,38.3,119.2],["Check Box 3026","B",2,32.4,96.8,38.3,105.2],["Check Box 3027","B",2,32.4,82.8,38.3,91.2],["Check Box 3028","B",2,32.4,68.8,38.3,77.2],["Check Box 3029","B",2,32.4,54.8,38.3,63.2],["Check Box 3030","B",2,32.4,40.8,38.3,49.2],["Spells 10107","T",2,416.9,111.8,574.8,121.8],["Spells 10108","T",2,416.9,125.8,574.8,135.7],["Spells 10109","T",2,416.9,97.8,574.8,107.7],["Spells 101010","T",2,416.9,83.8,574.8,93.7],["Spells 101011","T",2,416.9,69.8,574.8,79.7],["Spells 101012","T",2,416.9,55.8,574.8,65.8],["Check Box 319","B",2,221.4,152.9,227.3,161.4],["Check Box 318","B",2,221.4,138.9,227.3,147.4],["Check Box 3053","B",2,221.4,124.9,227.3,133.4],["Check Box 3054","B",2,221.4,110.9,227.3,119.4],["Check Box 3055","B",2,221.4,96.9,227.3,105.4],["Check Box 3056","B",2,221.4,82.9,227.3,91.4],["Check Box 3057","B",2,221.4,68.9,227.3,77.4],["Check Box 3058","B",2,221.4,54.9,227.3,63.4],["Check Box 3059","B",2,221.4,40.9,227.3,49.4],["Check Box 327","B",2,408.5,124.9,414.4,133.4],["Check Box 326","B",2,408.5,110.9,414.4,119.4],["Check Box 3079","B",2,408.5,96.9,414.4,105.3],["Check Box 3080","B",2,408.5,82.8,414.4,91.3],["Check Box 3081","B",2,408.5,68.8,414.4,77.3],["Check Box 3082","B",2,408.5,54.8,414.4,63.3],["Spells 101013","T",2,416.9,41.8,574.8,51.8],["Check Box 3083","B",2,408.5,40.8,414.4,49.2]];
 
@@ -2556,7 +2714,7 @@ put('addf',tx(['feattraits','additionalfeaturestraits','additionalfeatures']));p
 put('scls',tx(['spellcastingclass','spellcastingclass2'],['spellcastingclass'],1));
 const cl=tx(['classlevel','classandlevel','class','classlevels','classlvl'],['classlevel','classandlevel']),cm=cl.match(/^(.*?)[\s,]*(\d+)\b[\s,\/-]*(.*)$/),lf=num(tx(['level','charlevel','totallevel','characterlevel'],[],1));
 let subc='';if(cm){let cn=cm[1].trim(),sb=cm[3].trim();if(/^(level|lvl)$/i.test(cn)){cn=sb;sb=''}v.cls=cn;v.lvl=+cm[2];if(sb&&!/\d/.test(sb))subc=sb}else{v.cls=cl;v.lvl=lf||1}v.lvl=Math.max(1,Math.min(99,v.lvl||1));
-if(subc&&!(v.feat||'').toLowerCase().includes(subc.toLowerCase()))v.feat='Subclass: '+subc+(v.feat?'\n\n'+v.feat:'');
+if(subc){v.sub=subc;v.subImp=1}
 const nm=t=>String(t).toLowerCase().replace(/[^a-z]/g,''),canon=(list,t)=>{const x=nm(t);if(!x)return t;return list.find(o=>nm(o)==x)||list.find(o=>x.includes(nm(o)))||t};
 v.cls=canon(Object.keys(CI),v.cls||'');v.race=canon(RC.map(r=>r[0]).concat(DB.rc),v.race||'');
 if(!RC.some(r=>r[0]==v.race)){const txt=((v.feat||'')+' '+(v.addf||'')).toLowerCase();let best=null,bs=0;RC.forEach(r=>{const sc=r[2].split(';').map(t=>t.replace(/\(.*$/,'').split(':')[0].trim().toLowerCase()).filter(t=>t&&t!='ability score increase'&&t!='extra language'&&txt.includes(t)).length;if(sc>bs){bs=sc;best=r[0]}});if(bs>=2)v.race=best}
@@ -2611,7 +2769,7 @@ const has=a=>a.some(x=>(x.t&&x.t.trim())||x.c);
 if(!has(FL)){console.info('PDF import: no filled form fields found — reading the page text instead (flattened sheet).');try{FL=await flatFL(buf)}catch(e){console.warn('PDF import: text recovery failed:',e)}}
 if(!has(FL)){modal('<h3>Nothing to import</h3><p>No filled form fields or readable sheet text were found in this PDF. (Flattened PDFs need an internet connection the first time, to load the PDF text reader.)</p><button onclick="closeM()">OK</button>');return}
 importFromFL(FL)}
-catch(e){console.warn('PDF import failed:',e);alert('Could not read this PDF: '+e.message)}}
+catch(e){console.warn('PDF import failed:',e);uiInfo('Could not read this PDF: '+e.message)}}
 applyTheme(localStorage.fdTheme||(localStorage.fdDark==='1'?'night':'day'));buildDD();
 const CATN={dmg:'Attack / Damage',heal:'Healing',sum:'Summoning',oth:'Utility / Other'};
 function grow(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'}
@@ -2951,7 +3109,7 @@ function mcLv(){const v=C().v,o={},p=bmCls();if(p)o[p]=Math.max(1,+v.lvl||1);mcL
 const mcTot=()=>Math.max(1,+C().v.lvl||1)+mcList().reduce((a,e)=>a+e.l,0);
 function mcBox(){const a=mcArr();return `<div class="mcb">${a.map((m,i)=>`<div class="mcr"><div class="cmb"><label>Class ${i+2}</label>${cmbH('cmmc'+i,m.c||'','mc','Pick or type…')}</div><div class="mcl"><label>Level</label><input type="number" inputmode="numeric" min="1" max="20" value="${esc(m.l||1)}" aria-label="Class ${i+2} level" onchange="mcSetL(${i},this.value)"></div><button type="button" class="sm x" aria-label="Remove class ${i+2}" onclick="mcDel(${i})">×</button></div>`).join('')}<div class="mcf">${a.length?`<span class="mct">Total level ${mcTot()}</span>`:''}<button type="button" class="sm" onclick="mcAdd()">+ Multiclass</button></div></div>`}
 function mcAdd(){mcArr().push({c:'',l:1});save();draw();setTimeout(()=>{const e=$('cmmc'+(mcArr().length-1));if(e)e.focus()},0)}
-function mcDel(i){const a=mcArr();if(!a[i])return;if(a[i].c&&!confirm('Remove '+a[i].c+' from this character?'))return;a.splice(i,1);save();autoFill()}
+function mcDel(i){const a=mcArr();if(!a[i])return;if(a[i].c&&!cfm('Remove '+a[i].c+' from this character?',()=>mcDel(i),'Remove'))return;a.splice(i,1);save();autoFill()}
 function mcSetL(i,v){const m=mcArr()[i];if(!m)return;m.l=Math.max(1,Math.min(20,+v||1));save();autoFill()}
 CMO.mc=()=>DB.cl||[];
 CMT.mc=(id,v)=>{const m=mcArr()[+id.slice(4)];if(m){m.c=v;save()}};
@@ -3048,7 +3206,7 @@ function snSend(id){const n=snD().n.find(x=>x.id===id),m=n&&SN_SEND[n.g];if(!m||
  n.sent=1;save();draw();snDraw()}
 function snSearch(v){snQ=v;snDraw();const e=$('snsq');if(e){e.focus();e.setSelectionRange(v.length,v.length)}}
 function snRecapTog(){snRecap=!snRecap;snDraw()}
-const snItem=(n,showS)=>{const m=SN_SEND[n.g];return `<div class="snn${n.pin?' pin':''}${n.done?' done':''}"><span class="snt">${showS?'S'+snSessNo(n.s)+'<br>':''}${snTime(n.t)}</span><div class="snb"><span class="sng" style="background:${SN_COL[n.g]||'#5b4a7a'}">${esc(n.g)}</span><div class="snx2">${esc(n.x)}</div>${m?(n.sent?`<span class="snok">✓ Added to ${m[1]}</span>`:`<button type="button" class="snsend" onclick="snSend(${n.id})">→ Add to ${m[1]}</button>`):''}</div><button type="button" class="snpin${n.pin?' on':''}" title="${n.pin?'Unpin':'Pin to the top'}" aria-label="${n.pin?'Unpin note':'Pin note'}" aria-pressed="${!!n.pin}" onclick="snPin(${n.id})">📌</button><button type="button" class="snd" title="Delete note" aria-label="Delete note" onclick="snDel(${n.id})">×</button></div>`};
+const snItem=(n,showS)=>{const m=SN_SEND[n.g];return `<div class="snn${n.pin?' pin':''}${n.done?' done':''}"><span class="snt">${showS?'S'+snSessNo(n.s)+'<br>':''}${snTime(n.t)}</span><div class="snb"><span class="sng" style="background:${SN_COL[n.g]||'#5b4a7a'}">${esc(n.g)}</span>${n.ab?'<span class="snab">→ '+esc(n.ab)+'</span>':''}<div class="snx2">${esc(n.x)}</div>${m?(n.sent?`<span class="snok">✓ Added to ${m[1]}</span>`:`<button type="button" class="snsend" onclick="snSend(${n.id})">→ Add to ${m[1]}</button>`):''}${CL().code&&!CL().test||CL().test?(n.shr?'<span class="snok snshd">✓ Shared</span>':`<button type="button" class="snshr" title="Share with the group" onclick="snShare(${n.id})">👥 Share</button>`):''}</div><button type="button" class="snpin${n.pin?' on':''}" title="${n.pin?'Unpin':'Pin to the top'}" aria-label="${n.pin?'Unpin note':'Pin note'}" aria-pressed="${!!n.pin}" onclick="snPin(${n.id})">📌</button><button type="button" class="snd" title="Delete note" aria-label="Delete note" onclick="snDel(${n.id})">×</button></div>`};
 function snRecapHtml(){const d=snD(),cur=snCur(),ix=d.s.findIndex(x=>x.id===cur),prev=ix>0?d.s[ix-1]:null;
  const open=d.n.filter(n=>n.g==='Quest'&&!n.done&&snSessNo(n.s)<=ix);
  if(!prev)return `<div class="snrc"><b>📜 Previously…</b><p>This is your first session — nothing came before it.</p></div>`;
@@ -3160,7 +3318,7 @@ const FXK=[['hit','To hit'],['dmg','Damage'],['ac','AC'],['sv','Saves'],['spd','
 const bS=()=>{const v=C().v;if(!Array.isArray(v.cond))v.cond=[];if(!Array.isArray(v.fx))v.fx=[];return v};
 function bsTog(){const d=dmS();d.bsc=d.bsc?0:1;save();battleDraw()}
 /* in a shared campaign only the DM moves turns and rounds */
-const rdLocked=()=>{try{const c=CL();return !!(c&&c.code&&!c.dm)&&!dmOk()}catch(e){return false}};
+const rdLocked=()=>{try{const c=CL();return !!(c&&c.code&&!c.dm)}catch(e){return false}};
 function bsRound(dl){if(rdLocked())return;const d=dmS(),o=+d.rd||1;d.rd=Math.max(1,o+dl);if(d.rd>o)fxTick(d.rd-o);save();battleDraw();try{cbDraw()}catch(e){}}
 function fxTick(n){const gone=[];S.chars.forEach(ch=>{const a=ch.v.fx;if(!Array.isArray(a))return;ch.v.fx=a.filter(f=>{if(f.r===''||f.r==null)return true;f.r=Math.max(0,+f.r-n);if(f.r>0)return true;if(ch.id==S.cur)gone.push(f.n);return false})});if(gone.length)bsToast('Ended: '+gone.join(', '));
  {cnTick(n)}}
@@ -3432,7 +3590,7 @@ function pcCardDm(id){const s=pcStats(id),v=s.v,rs=pcRes(id),view=pvw();
  ${fxChips(s)}
  <div class="ptya">${v._shared?`<small>From ${esc(v.pl||'player')}’s file · ${snDate(v._shared)}</small>`:'<span></span>'}${acts}</div></div>`}
 function pcOpen(id){S.cur=id;dmS().on=false;save();dmApply();draw();window.scrollTo(0,0);bsToast('Showing '+(chOf(id).v.name||'the sheet')+' — turn DM Mode on to go back')}
-function ptyDel(id){const p=partyIds(),i=p.indexOf(id);if(i<0)return;const n=chOf(id).v.name||'this character';if(!confirm('Remove '+n+' from the party? The sheet stays in the app.'))return;p.splice(i,1);save();dmToolsDraw()}
+function ptyDel(id){const p=partyIds(),i=p.indexOf(id);if(i<0)return;const n=chOf(id).v.name||'this character';if(!cfm('Remove '+n+' from the party? The sheet stays in the app.',()=>ptyDel(id),'Remove'))return;p.splice(i,1);save();dmToolsDraw()}
 let ptyImp=false;
 function ptyAddSheet(){const p=partyIds(),others=S.chars.filter(c=>!p.includes(c.id));
  cbSheet(`<h4>👥 Add party members</h4>
@@ -3453,7 +3611,7 @@ async function sendToDM(){const c=JSON.parse(JSON.stringify(C()));c.v._shared=Da
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();bsToast('Saved '+fn+' — send it to the DM')}
 const _impF=impF;impF=function(el){const f=el.files&&el.files[0];if(!f)return;const toParty=ptyImp||!!dmS().on;ptyImp=false;
  if(/\.pdf$/i.test(f.name)){el.value='';const before=new Set(S.chars.map(c=>c.id)),old=S.cur,oname=(C().v.name||'');importPDF(f).then(()=>{if(!toParty)return;const id=S.cur,p=partyIds();if((!before.has(id)||id!==old||(C().v.name||'')!==oname)&&!p.includes(id)){p.push(id);save()}cbSheetClose();if(dmS().on)dmSetTab('party')});return}
- const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(e){alert('Invalid character file');return}
+ const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(e){bsToast('Invalid character file');return}
   if(d&&d.fdShare&&d.char&&d.char.v){const src=d.char,nm=String(src.v.name||'').trim().toLowerCase(),p=partyIds();let ch=S.chars.find(c=>p.includes(c.id)&&String(c.v.name||'').trim().toLowerCase()===nm)||S.chars.find(c=>String(c.v.name||'').trim().toLowerCase()===nm&&c.v._shared)||(nm?S.chars.find(c=>String(c.v.name||'').trim().toLowerCase()===nm):null);
    if(ch){const id=ch.id;Object.keys(ch).forEach(k=>{if(k!=='id')delete ch[k]});Object.assign(ch,src,{id});bsToast('Updated '+(src.v.name||'character')+' from the file')}
    else{ch=Object.assign(blank(),src,{id:uid()});S.chars.push(ch);bsToast('Added '+(src.v.name||'character'))}
@@ -3482,19 +3640,21 @@ function monSearch(q){monQ=q;clearTimeout(monT);const t=q.trim();if(t.length<2){
  monT=setTimeout(async()=>{try{const j=await(await fetch('https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=25&search='+encodeURIComponent(t))).json();if(monQ.trim()!==t)return;monR=(j.results||[]).map(o5map)}catch(e){monR=null}monBusy=false;monList()},350)}
 const monAll=()=>{const mine=monS(),q=monQ.trim().toLowerCase(),hit=m=>!q||m.n.toLowerCase().includes(q);const base=mine.filter(hit);const ids=new Set(base.map(m=>m.n.toLowerCase()));const built=MON0.filter(m=>hit(m)&&!ids.has(m.n.toLowerCase()));const net=(monR||[]).filter(m=>!ids.has(m.n.toLowerCase())&&!built.some(b=>b.n.toLowerCase()==m.n.toLowerCase()));return{base,built,net}};
 let monCache={};
-const monRow=m=>{monCache[m.id]=m;return `<div class="mon"><button type="button" class="monb" onclick="monView('${m.id}')"><b>${esc(m.n)}</b><small>${m.src=='custom'?'yours':'SRD'}${m.cr?' · CR '+esc(m.cr):''} · AC ${m.ac} · HP ${m.hp}</small></button><span class="monq"><input type="number" min="1" max="20" value="1" id="mq_${m.id}" aria-label="How many ${esc(m.n)}"><button type="button" class="ptyadd" title="Add to initiative" onclick="monToInit('${m.id}')">+ ⚔</button></span></div>`};
-function monList(){const el=$('monl');if(!el)return;const {base,built,net}=monAll();let h='';
- if(base.length)h+=`<div class="monsec">Your library</div>`+base.map(monRow).join('');
+const monRow=m=>{monCache[m.id]=m;return `<div class="mon">${monStar(m.id)}<button type="button" class="monb" onclick="monView('${m.id}')"><b>${esc(m.n)}</b><small>${m.src=='custom'?'yours':'SRD'}${m.cr?' · CR '+esc(m.cr):''} · AC ${m.ac} · HP ${m.hp}</small></button><span class="monq"><input type="number" min="1" max="20" value="1" id="mq_${m.id}" aria-label="How many ${esc(m.n)}"><button type="button" class="ptyadd" title="Add to initiative" onclick="monToInit('${m.id}')">+ ⚔</button></span></div>`};
+function monList(){const el=$('monl');if(!el)return;const q=monQ.trim().toLowerCase(),hit=m=>!q||m.n.toLowerCase().includes(q),seen=new Set(),take=a=>a.filter(m=>{const k=m.n.toLowerCase();if(!hit(m)||seen.has(k))return false;seen.add(k);return true});
+ const fav=take(monFavs()),mine=take(monS().filter(m=>m.fav===false)),built=take(MON0),net=take(monR||[]);let h='';
+ if(fav.length)h+=`<div class="monsec">★ Favorites</div>`+fav.map(monRow).join('');
+ if(mine.length)h+=`<div class="monsec">Your monsters</div>`+mine.map(monRow).join('');
  if(built.length)h+=`<div class="monsec">Starter monsters</div>`+built.map(monRow).join('');
- if(monQ.trim().length>=2)h+=`<div class="monsec">SRD search ${monBusy?'<span class="spin">…</span>':''}</div>`+(monR===null?'<div class="sne">The monster database couldn’t be reached. Check the internet connection — your own monsters still work.</div>':net.map(monRow).join('')||(!monBusy?'<div class="sne">No SRD matches.</div>':''));
+ if(q.length>=2)h+=`<div class="monsec">SRD search ${monBusy?'<span class="spin">…</span>':''}</div>`+(monR===null?'<div class="sne">The monster database couldn’t be reached. Check the internet connection — your own monsters still work.</div>':net.map(monRow).join('')||(!monBusy?'<div class="sne">No SRD matches.</div>':''));
  el.innerHTML=h||'<div class="sne">Search the SRD (about 300 monsters) or add your own.</div>'}
-const monGet=id=>monS().find(m=>m.id==id)||monCache[id]||MON0.find(m=>m.id==id);
+const monGet=id=>monS().find(m=>m.id==id)||monCache[id]||MON0.find(m=>m.id==id)||monFavS()[id]||npcAsMon(id);
 function monToInit(id,cnt,ini){const m=monGet(id);if(!m)return;const q=Math.max(1,Math.min(20,+((cnt??(($('mq_'+id)||{}).value))||1)));
  cbSheet(`<h4>⚔ ${esc(m.n)}${q>1?' ×'+q:''} to initiative</h4><div class="adt"><label for="mini">Initiative roll</label><input id="mini" type="number" inputmode="numeric" placeholder="${sg(mAbM(m.ab[1]))}"><small>DEX ${sg(mAbM(m.ab[1]))}</small></div><div class="adt"><label for="mhpv">HP each</label><input id="mhpv" type="number" inputmode="numeric" value="${m.hp}"><small>${esc(m.hpd||'')}</small></div><p class="cbsb"><button type="button" class="x" onclick="monInitGo('${id}',${q})">Add</button> <button type="button" onclick="cbSheetClose()">Cancel</button></p>`);
  setTimeout(()=>{const e=$('mini');if(e)e.focus()},0)}
 function monInitGo(id,q){const m=monGet(id);if(!m)return;const iv=$('mini').value,i=iv===''?mAbM(m.ab[1]):+iv,hp=Math.max(1,+$('mhpv').value||m.hp),d=dmS();monCache[id]=m;
  const same=d.cb.filter(x=>x.mid===id).length,nm=m.n+(same?' '+String.fromCharCode(65+same):'');
- const x=q>1?{n:nm,t:'Monster',i,mid:id,g:Array.from({length:q},(_,j)=>({n:nm+' '+(j+1),hp,mhp:hp}))}:{n:nm,t:'Monster',i,mid:id,hp,mhp:hp};
+ const x=q>1?{n:nm,t:m.isNpc?'NPC':'Monster',i,mid:id,g:Array.from({length:q},(_,j)=>({n:nm+' '+(j+1),hp,mhp:hp}))}:{n:nm,t:m.isNpc?'NPC':'Monster',i,mid:id,hp,mhp:hp};
  if(!monS().some(x=>x.id==id))x.mblk=m;d.cb.push(x);cbSheetClose();cbSort();bsToast(nm+(q>1?' ×'+q:'')+' joined initiative ('+i+')')}
 function monBlock(m){const ab=m.ab||[10,10,10,10,10,10],ln=(l,t)=>t?`<div class="mbl"><b>${l}</b> ${esc(t)}</div>`:'',para=t=>String(t||'').split('\n').filter(x=>x.trim()).map(p=>{const k=p.indexOf('. ');return k>0&&k<60?`<p><b><i>${esc(p.slice(0,k+1))}</i></b>${esc(p.slice(k+1))}</p>`:`<p>${esc(p)}</p>`}).join(''),sec=(t,x)=>x&&String(x).trim()?`<h5>${t}</h5>${para(x)}`:'';
  return `<div class="mblk"><h4>${esc(m.n)}</h4><div class="mbm">${esc(m.meta||'')}</div><hr>
@@ -3502,11 +3662,11 @@ function monBlock(m){const ab=m.ab||[10,10,10,10,10,10],ln=(l,t)=>t?`<div class=
  <div class="mbab">${AB.map((a,i)=>`<span><small>${a.toUpperCase()}</small><b>${ab[i]}</b><em>${sg(mAbM(ab[i]))}</em></span>`).join('')}</div><hr>
  ${ln('Saving Throws',m.saves)}${ln('Skills',m.skills)}${ln('Damage Vulnerabilities',m.vul)}${ln('Damage Resistances',m.res)}${ln('Damage Immunities',m.imm)}${ln('Condition Immunities',m.cimm)}${ln('Senses',m.senses)}${ln('Languages',m.lang)}${ln('Challenge',m.cr)}
  ${m.traits?'<hr>'+para(m.traits):''}${sec('Actions',m.actions)}${sec('Bonus Actions',m.bonus)}${sec('Reactions',m.reactions)}${sec('Legendary Actions',m.legendary)}${m.notes?'<h5>Notes</h5>'+para(m.notes):''}</div>`}
-function monView(id){const m=monGet(id);if(!m)return;const mine=monS().some(x=>x.id==id);
- modal(monBlock(m)+`<p class="monact"><button type="button" class="x" onclick="closeM();monToInit('${id}',1)">+ ⚔ Initiative</button>${mine?`<button type="button" onclick="monEdit('${id}')">✏ Edit</button><button type="button" onclick="monDup('${id}')">⧉ Copy</button><button type="button" class="x" onclick="monDel('${id}')">Delete</button>`:`<button type="button" onclick="monSave('${id}')">★ Save to my library</button><button type="button" onclick="monSave('${id}',1)">✏ Copy &amp; edit</button>`}<button type="button" onclick="closeM()">Close</button></p>`,560)}
+function monView(id){const m=monGet(id);if(!m)return;if(m.isNpc)return npcView(id);const mine=monS().some(x=>x.id==id);
+ modal(monBlock(m)+`<p class="monact"><button type="button" class="x" onclick="closeM();monToInit('${id}',1)">+ ⚔ Initiative</button>${monFavBtn(id)}${mine?`<button type="button" onclick="monEdit('${id}')">✏ Edit</button><button type="button" onclick="monDup('${id}')">⧉ Copy</button><button type="button" class="x" onclick="monDel('${id}')">Delete</button>`:`<button type="button" onclick="monSave('${id}')">📚 Save to my monsters</button><button type="button" onclick="monSave('${id}',1)">✏ Copy &amp; edit</button>`}<button type="button" onclick="closeM()">Close</button></p>`,560)}
 function monSave(id,edit){const m=monGet(id);if(!m)return;const c=Object.assign(JSON.parse(JSON.stringify(m)),{id:'m'+uid(),src:'custom'});monS().push(c);save();closeM();monList();bsToast(m.n+' saved to your library');if(edit)monEdit(c.id)}
 function monDup(id){const m=monGet(id);if(!m)return;const c=Object.assign(JSON.parse(JSON.stringify(m)),{id:'m'+uid(),src:'custom',n:m.n+' (copy)'});monS().push(c);save();monEdit(c.id)}
-function monDel(id){const a=monS(),i=a.findIndex(x=>x.id==id);if(i<0)return;if(!confirm('Delete '+a[i].n+' from your library?'))return;a.splice(i,1);save();closeM();monList()}
+function monDel(id){const a=monS(),i=a.findIndex(x=>x.id==id);if(i<0)return;if(!cfm('Delete '+a[i].n+' from your monsters?',()=>monDel(id),'Delete'))return;a.splice(i,1);save();closeM();monList()}
 const MF=[['n','Name'],['meta','Size, type, alignment'],['cr','Challenge (CR)'],['ac','Armor Class','n'],['acn','Armor notes'],['hp','Hit Points','n'],['hpd','Hit Dice (e.g. 2d6)'],['spd','Speed'],['saves','Saving Throws'],['skills','Skills'],['vul','Damage Vulnerabilities'],['res','Damage Resistances'],['imm','Damage Immunities'],['cimm','Condition Immunities'],['senses','Senses'],['lang','Languages'],['traits','Traits (one per line: “Name. text”)','t'],['actions','Actions','t'],['bonus','Bonus Actions','t'],['reactions','Reactions','t'],['legendary','Legendary Actions','t'],['notes','DM notes','t']];
 function monEdit(id){const nw=!id,m=nw?{n:'',ab:[10,10,10,10,10,10],ac:10,hp:1}:monGet(id);if(!m)return;
  modal(`<h3>${nw?'New monster':'Edit '+esc(m.n)}</h3><div class="mfe">${MF.slice(0,8).map(f=>`<div class="${f[0]=='n'||f[0]=='meta'?'w':''}"><label for="mf_${f[0]}">${f[1]}</label><input id="mf_${f[0]}" ${f[2]=='n'?'type="number" inputmode="numeric"':''} value="${esc(m[f[0]]??'')}"></div>`).join('')}
@@ -3518,11 +3678,12 @@ function monEditSave(id){const n=($('mf_n').value||'').trim();if(!n){$('mf_n').f
 
 /* ---------- render the toolkit ---------- */
 function dmToolsDraw(){const dm=$('dm');if(!dm)return;let bar=$('dmtb');
- if(!bar){dm.insertAdjacentHTML('afterbegin',`<div class="dmtb" id="dmtb" role="tablist"></div><div id="dmparty" class="box"></div><div id="dmmon" class="box"></div>`);bar=$('dmtb')}
- const t=dmTab0(),p=partyIds();bar.innerHTML=[['init','⚔ Initiative'],['party','👥 Party'+(p.length?' ('+p.length+')':'')],['mon','🐉 Monsters']].map(([k,l])=>`<button type="button" class="dmtab${t==k?' on':''}" role="tab" aria-selected="${t==k}" onclick="dmSetTab('${k}')">${l}</button>`).join('');
- $('dmi').hidden=t!='init';const dc=$('dmc');if(dc)dc.hidden=true;$('dmparty').hidden=t!='party';$('dmmon').hidden=t!='mon';
+ if(!bar){dm.insertAdjacentHTML('afterbegin',`<div class="dmtb" id="dmtb" role="tablist"></div><div id="dmparty" class="box"></div><div id="dmmon" class="box"></div><div id="dmnpc" class="box"></div>`);bar=$('dmtb')}
+ const t=dmTab0(),p=partyIds();bar.innerHTML=[['init','⚔ Initiative'],['party','👥 Party'+(p.length?' ('+p.length+')':'')],['mon','🐉 Monsters'],['npc','🧙 NPCs']].map(([k,l])=>`<button type="button" class="dmtab${t==k?' on':''}" role="tab" aria-selected="${t==k}" onclick="dmSetTab('${k}')">${l}</button>`).join('');
+ $('dmi').hidden=t!='init';const dc=$('dmc');if(dc)dc.hidden=true;$('dmparty').hidden=t!='party';$('dmmon').hidden=t!='mon';$('dmnpc').hidden=t!='npc';
  if(t=='party'){$('dmparty').innerHTML=`<h3>Party</h3>${p.length?p.map(pcCardDm).join(''):'<div class="sne">No party yet. Add your players’ characters: import their PDF, load the file they send with “Send to DM”, or pick characters already in the app.</div>'}<div class="ptyf"><button type="button" onclick="ptyAddSheet()">+ Add party member</button>${p.length?`<button type="button" class="x" onclick="ptyAllInit()">⚔ Party to initiative</button>`:''}</div>`}
- if(t=='mon'){if(!$('monl'))$('dmmon').innerHTML=`<h3>Monsters</h3><div class="monh"><input id="monq" type="search" placeholder="🔍 Search (goblin, skeleton, harpy…)" aria-label="Search monsters" value="${esc(monQ)}" oninput="monSearch(this.value)"><button type="button" onclick="monEdit()">+ New</button></div><div id="monl"></div>`;monList()}}
+ if(t=='mon'){if(!$('monl'))$('dmmon').innerHTML=`<h3>Monsters</h3><div class="monh"><input id="monq" type="search" placeholder="🔍 Search (goblin, skeleton, harpy…)" aria-label="Search monsters" value="${esc(monQ)}" oninput="monSearch(this.value)"><button type="button" onclick="monEdit()">+ New</button></div><div id="monl"></div>`;monList()}
+ if(t=='npc')npcTab()}
 const _dmApply=dmApply;dmApply=function(){_dmApply();const on=!!dmS().on;document.body.classList.toggle('dmon',on);if(on)dmToolsDraw()};
 function cbMon(i){const x=dmS().cb[i];if(!x)return;const m=monGet(x.mid)||x.mblk;if(!m){bsToast('Stat block not found');return}monCache[x.mid]=m;monView(x.mid)}
 function cbPc(id){modal(`<div class="ptyone">${pcCardDm(id)}</div><p style="text-align:center"><button type="button" onclick="closeM()">Close</button></p>`,520)}
@@ -3569,7 +3730,7 @@ function bsPanelBody(kind){const v=bS(),fx=v.fx.map((f,i)=>[f,i]);
   ${quick.length?`<h4 class="bfs">Your powers</h4><div class="bfq">${quick.map(([b,i])=>{const on=v.fx.some(x=>x.n===b.n),rd=b.res&&bmResDefs()[b.res];return `<button type="button" class="clbb${on?' on':''}" aria-pressed="${on}" onclick="clbUse(${i})">${esc(b.n)}${rd?` <small>${bmResCur(rd)}/${rd.max}</small>`:''}</button>`}).join('')}</div>`:''}
   <p class="bfadd"><button type="button" onclick="bsRe='pos';fxForm(-1,0)">+ Buff from someone else</button></p>`}
  const act=fx.filter(x=>x[0].neg),cs=v.cond,ex=+v.exh||0;
- return `${cs.map(c=>`<div class="bfi neg"><div class="bfn">${esc(c)}</div><div class="bfd">${esc((COND.find(x=>x[0]==c)||['',''])[1])}</div><div class="bfa"><button type="button" class="sm x" onclick="bsCond('${c}')">Remove</button></div></div>`).join('')}
+ return `${cs.map(c=>`<div class="bfi neg"><div class="bfn">${esc(c)}${dmTag(c)}</div><div class="bfd">${esc((COND.find(x=>x[0]==c)||['',''])[1])}</div><div class="bfa"><button type="button" class="sm x" onclick="bsCond('${c}')">Remove</button></div></div>`).join('')}
  ${ex?`<div class="bfi neg"><div class="bfn">Exhaustion ${ex}</div><div class="bfd">${EXH.slice(1,ex+1).join(' · ')}</div></div>`:''}
  ${act.map(([f,i])=>bsItem(f,i,'neg')).join('')}
  ${!cs.length&&!ex&&!act.length?'<p class="bfe">No debuffs on you right now.</p>':''}
@@ -3736,7 +3897,7 @@ const CL=()=>{if(!S.cloud||typeof S.cloud!=='object')S.cloud={};const c=S.cloud;
 const clFmt=s=>String(s||'').slice(0,4)+'-'+String(s||'').slice(4);
 const CL_ERR={'fd:not_found':'Code not found. Check it and try again.','fd:campaign_limit':'The server is full (20 campaigns).','fd:party_full':'The party is full (12 characters).','fd:not_owner':'This character belongs to another device in the campaign.','fd:too_big':'This character is too big to sync.','fd:not_dm':'Only the DM can do that.','fd:bad_value':'The text is empty or too long.','fd:notes_full':'The notes are full.','fd:bad_token':'Bad key. Try again.','fd:try_again':'Try again.'};
 const clMsg=e=>e&&e.fd?(CL_ERR[e.fd]||e.fd):(navigator.onLine===false?'You are offline. Changes sync when you are back online.':'Cannot reach the server right now.');
-async function clRpc(fn,args){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
+async function clRpc(fn,args){if(S.cloud&&S.cloud.test)return testRpc(fn,args);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
  try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args),signal:ac.signal});
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok){const m=(j&&j.message)||('HTTP '+r.status),e=new Error(m);e.fd=/^fd:/.test(m)?m:'';throw e}return j}
@@ -3752,7 +3913,7 @@ function clInitState(){const d=dmS();return{on:d.cb.length>0,rd:d.rd||1,turn:d.t
  if(x.t==='PC'){if(hp!=null)o.hp=hp;if(m!=null)o.mhp=m}else if(m>0&&hp!=null){if(hp<=0)o.dn=1;else if(hp<=m/2)o.bl=1}return o})}}
 function clDirty(){if(!S.cloud||!S.cloud.code)return;clearTimeout(clPT);clPT=setTimeout(()=>clTick(),2500)}
 function clStat(s,e){clST=s;clStMsg=e?clMsg(e):'';if(s==='ok')clWhen=Date.now();clUI()}
-async function clTick(){const c=CL();if(!c.code||clBusy)return;clBusy=true;clTry=Date.now();clStat('sync');
+async function clTick(){const c=CL();if(window.__snOnly||!c.code||clBusy)return;if(c.test){testSync();return}clBusy=true;clTry=Date.now();clStat('sync');
  try{for(const id of Object.keys(c.push)){const ch=chOf(id);if(!ch){delete c.push[id];continue}
    const pl=clPayload(ch),js=JSON.stringify(pl);if(clLast[id]===js)continue;
    if(!c.tok[id]){c.tok[id]=clTok();_save0()}
@@ -3763,7 +3924,7 @@ async function clTick(){const c=CL();if(!c.code||clBusy)return;clBusy=true;clTry
 function clUpsert(cid,d){const id='cl_'+cid;let ch=chOf(id);const nd=JSON.parse(JSON.stringify(d));nd.id=id;nd._cloud=cid;
  if(ch){Object.keys(ch).forEach(k=>delete ch[k]);Object.assign(ch,blank(),nd)}else{ch=Object.assign(blank(),nd);S.chars.push(ch)}
  const p=partyIds();if(!p.includes(id))p.push(id)}
-async function clPull(){const c=CL(),known={};
+async function clPull(){const c=CL(),known={};if(c.test){testSync();try{clRefresh();clChDraw()}catch(e){}return}
  Object.keys(c.known).forEach(id=>{if(c.push[id]||(c.dm?chOf('cl_'+id):c.ros[id]))known[id]=c.known[id]});
  const r=await clRpc('fd_pull',{p_code:c.code,p_known:known,p_init_rev:c.ir===undefined?-1:c.ir,p_notes_rev:c.nr===undefined?-1:c.nr,p_msg_since:c.mid||0,p_dm_tok:c.dm?c.dmTok:null,p_tok:c.devTok||null,p_ctoks:Object.keys(c.push).map(id=>c.tok[id]).filter(Boolean)});
  c.name=r.name||c.name;const seen=new Set();let chg=false;
@@ -3777,15 +3938,15 @@ async function clPull(){const c=CL(),known={};
  clTurnCheck();clRefresh();clChDraw();if(r.init!==undefined)clBattleRefresh()}
 function clTurnCheck(){const c=CL(),s=c.init;if(!s||!s.list||!s.list.length||c.dm)return;
  if(rdLocked()){const d=dmS(),o=+d.rd||1,r=+s.rd||1;if(r!==o){if(r>o)fxTick(r-o);d.rd=r;d.turn=+s.turn||0;save();battleDraw()}}
-const e=s.list[s.turn],k=s.rd+':'+s.turn+':'+s.list.length;if(k===clTK)return;clTK=k;
- if(e&&e.pc&&c.push[e.pc]){bsToast('⚔ It’s your turn, '+(e.n||'hero')+'!');try{navigator.vibrate&&navigator.vibrate(200)}catch(x){}}}
+const e=s.list[s.turn],k=s.rd+':'+s.turn+':'+s.list.length+':'+(+s.bs||0);if(k===clTK)return;clTK=k;
+ if(e&&e.pc&&c.push[e.pc]&&!(+s.ask&&!(+s.bs>=+s.ask))){clTurnPop(e.n);try{navigator.vibrate&&navigator.vibrate(200)}catch(x){}}}
 function clStart(){if(clTimer)return;clTimer=setInterval(()=>{if(document.hidden||!CL().code)return;if(clBusy&&Date.now()-clTry>30000)clBusy=false;if(clFails>=3&&Date.now()-clTry<30000)return;clTick()},6000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CL().code)clTick()});
 window.addEventListener('online',()=>{if(CL().code){clFails=0;clTick()}});
 window.addEventListener('focus',()=>{if(CL().code)clTick()});window.addEventListener('pageshow',()=>{if(CL().code){clBusy=false;clTick()}});
 /* ---- UI ---- */
 const clUnread=()=>{const c=CL();return c.notes.filter(n=>!n.mine&&n.id>(c.nSeen||0)).length+c.msgs.filter(m=>!m.mine&&m.id>(c.mSeen||0)).length};
-function clYourTurn(){const c=CL(),s=c.init;if(!s||c.dm||!s.on||!s.list)return false;const e=s.list[s.turn];return !!(e&&e.pc&&c.push[e.pc])}
+function clYourTurn(){const c=CL(),s=c.init;if(!s||c.dm||!s.on||!s.list)return false;if(+s.ask&&!(+s.bs>=+s.ask))return false;const e=s.list[s.turn];return !!(e&&e.pc&&c.push[e.pc])}
 function clUI(){const b=$('cldbtn'),c=CL();
  if(b){const u=c.notes.filter(n=>!n.mine&&n.id>(c.nSeen||0)).length,t=clYourTurn();b.className=(c.code?'on ':'')+(clST==='err'?'er ':'')+(t?'tn':'');
   b.innerHTML=`<span class="clic">${t?'⚔':'☁'}</span><span class="cltx"> ${t?'Your turn!':'Campaign'}</span>`+(u?`<span class="clbd">${u}</span>`:'');
@@ -3793,14 +3954,14 @@ function clUI(){const b=$('cldbtn'),c=CL();
  const s=$('cldst');if(s){const t=clST==='ok'?'● Synced '+new Date(clWhen).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):clST==='sync'?'● Syncing…':clST==='err'?'● Offline — '+clStMsg+' (tap to retry)':'';s.textContent=t;s.className='cldst '+clST}
  clChUI()}
 function clErr(m){const e=$('cl_err');if(e)e.textContent=m||''}
-function cloudOpen(t,jc){const c=CL();clTab=c.code?(t&&t!=='land'?t:(clTab==='land'?'party':clTab)):'land';
+function cloudOpen(t,jc){const c=CL();clTab=t==='land'?'camps':(t||'camps');if(jc)clForm='join';
  cbSheet(`<div class="cldh"><h4>☁ Campaign</h4><span id="cldst" class="cldst" onclick="clFails=0;clTick()" role="button" title="Tap to sync now"></span><button type="button" class="x" onclick="cbSheetClose()" aria-label="Close">✕</button></div><div id="cldtabs"></div><div id="cldb"></div>`);
  clDraw();if(jc){const e=$('cl_code');if(e)e.value=String(jc).toUpperCase()}clUI();if(c.code)clTick()}
 function clDraw(){const c=CL(),tb=$('cldtabs');if(!tb)return;
- if(!c.code)clTab='land';else if(clTab==='land'||(clTab!=='party'&&clTab!=='setup'))clTab='party';
- tb.innerHTML=c.code?[['party','👥','Party'],['setup','⚙','Setup']].map(([k,ic,l])=>`<button type="button" class="dmtab${clTab==k?' on':''}" onclick="clGo('${k}')"><span class="ti">${ic}</span>${l}</button>`).join(''):'';
+ if(!['camps','party','setup'].includes(clTab)||(!c.code&&clTab!=='camps'))clTab='camps';
+ tb.innerHTML=[['camps','📜','Campaigns']].concat(c.code?[['party','👥','Party'],['setup','⚙','Setup']]:[]).map(([k,ic,l])=>`<button type="button" class="dmtab${clTab==k?' on':''}" onclick="clGo('${k}')"><span class="ti">${ic}</span>${l}</button>`).join('');
  const b=$('cldb');
- if(clTab==='land')b.innerHTML=clLand();
+ if(clTab==='camps')b.innerHTML=campHtml();
  else if(clTab==='party')b.innerHTML=`<div id="cl-party"></div>${c.dm?'<div class="clrow"><button type="button" onclick="clDmParty()">Open in DM Mode → Party</button></div>':''}`;
  else b.innerHTML=clSetup();
  b.insertAdjacentHTML('beforeend','<div id="cl_err" class="clerr" role="alert"></div>');
@@ -3820,23 +3981,23 @@ function clLand(){return `<div class="clcard"><h4>I’m the DM</h4><input id="cl
 function clSetup(){const c=CL(),own=S.chars.filter(x=>!String(x.id).startsWith('cl_'));
  return `<div class="clcard"><h4>${esc(c.name||'Campaign')}</h4><div class="clcode" aria-label="Campaign code">${clFmt(c.code)}</div><div class="clrow"><button type="button" onclick="clCopy()">Copy code</button><button type="button" onclick="clShare()">Share invite</button></div><small>You are ${c.dm?'the <b>DM</b>':'a <b>player</b>'}${!c.dm&&c.me?' · '+esc(c.me):''}</small></div>`+
  (c.dm&&!own.length?'':`<div class="clcard"><h4>My characters in this campaign</h4>${own.map(x=>`<label class="clck"><input type="checkbox" ${c.push[x.id]?'checked':''} onchange="clTogChar('${x.id}',this.checked)"><span>${esc(x.v.name||'Unnamed')}</span></label>`).join('')}<small>Checked characters sync to the group. Only you can change them.</small></div>`)+
- clBkHtml()+`<div class="clrow"><button type="button" class="x" onclick="clLeave()">Leave campaign</button></div>`}
+ clBkHtml()}
 function clCopy(){const c=CL();try{navigator.clipboard.writeText(clFmt(c.code));bsToast('Code copied')}catch(e){prompt('Campaign code',clFmt(c.code))}}
-async function clShare(){const c=CL(),u=location.href.split('#')[0].split('?')[0]+'?join='+c.code,t='Join my D&D campaign “'+c.name+'” — code '+clFmt(c.code)+'\n'+u;
+async function clShare(){if(!CL().dm)return;const c=CL(),u=location.href.split('#')[0].split('?')[0]+'?join='+c.code,t='Join my D&D campaign “'+c.name+'” — code '+clFmt(c.code)+'\n'+u;
  try{if(navigator.share){await navigator.share({title:c.name,text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(t);bsToast('Invite copied')}catch(e){prompt('Copy the invite:',t)}}
+ try{await navigator.clipboard.writeText(t);bsToast('Invite copied')}catch(e){uiCopy(t)}}
 function clTogChar(id,on){const c=CL();if(on)c.push[id]=1;else{delete c.push[id];delete clLast[id]}_save0();if(on)clTick();clRefresh()}
 function clReset(){const c=CL();c.known={};c.ros={};c.notes=[];c.msgs=[];c.init=null;c.ir=-1;c.nr=-1;c.mid=0;c.nSeen=0;c.mSeen=0;c.push={};c.tok={};Object.keys(clLast).forEach(k=>delete clLast[k]);clInitLast='';clTK=''}
 async function clCreate(){const nm=($('cl_name').value||'').trim()||'Campaign',tok=clTok();clErr('');
- try{const r=await clRpc('fd_create_campaign',{p_name:nm,p_dm_tok:tok}),c=CL();clReset();c.code=r.code;c.name=r.name;c.dm=true;c.dmTok=tok;c.devTok=clTok();c.me=c.me||'DM';_save0();clTab='setup';clDraw();clStart();clTick();bsToast('Campaign created. Back up now!')}
+ try{const r=await clRpc('fd_create_campaign',{p_name:nm,p_dm_tok:tok});campNew();const c=CL();clReset();c.last=Date.now();c.code=r.code;c.name=r.name;c.dm=true;c.dmTok=tok;c.devTok=clTok();c.me=c.me||'DM';_save0();{const d=dmS();d.on=true;d.bm=false;save();bmApply();dmApply()}clForm='';campAll();save();clTab='camps';clDraw();clStart();clTick();bsToast('Campaign created. Back up now!')}
  catch(e){clErr(clMsg(e))}}
 async function clJoin(){const code=($('cl_code').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),me=($('cl_me').value||'').trim();clErr('');
  if(code.length!==8){clErr('The code has 8 letters and numbers.');return}if(!me){clErr('Enter your name.');return}
- try{const r=await clRpc('fd_join',{p_code:code,p_dm_tok:null}),c=CL();clReset();c.code=r.code;c.name=r.name;c.dm=false;delete c.dmTok;c.devTok=clTok();c.me=me;
-  const cur=C();if(cur&&!String(cur.id).startsWith('cl_'))c.push[cur.id]=1;_save0();clTab='setup';clDraw();clStart();clTick();bsToast('Joined '+r.name)}
+ if(campS().some(x=>x.code===code)||CL().code===code){clForm='';campOpen(code);clDraw();return}
+ try{const r=await clRpc('fd_join',{p_code:code,p_dm_tok:null});campNew();const c=CL();clReset();c.code=r.code;c.name=r.name;c.dm=false;delete c.dmTok;c.devTok=clTok();c.me=me;
+  const cur=chOf(($('cl_ch')||{}).value)||C();if(cur&&!String(cur.id).startsWith('cl_')){c.push[cur.id]=1;S.cur=cur.id}S.meName=me;c.last=Date.now();clForm='';campAll();save();draw();bmApply();dmApply();clTab='camps';clDraw();clStart();clTick();bsToast('Joined '+r.name)}
  catch(e){clErr(clMsg(e))}}
-function clLeave(){const c=CL();if(!confirm(c.dm?'You are the DM. Without a backup you cannot get this campaign back. Leave anyway?':'Leave this campaign? Your characters stay on this device.'))return;
- ['code','name','dm','dmTok','devTok','init','ir','nr','mid'].forEach(k=>delete c[k]);c.known={};c.ros={};c.notes=[];c.msgs=[];c.push={};c.tok={};_save0();clTab='land';clUI();clDraw()}
+function clLeave(){const c=CL();if(c.code)campLeave(c.code)}
 async function clAddNote(){const c=CL(),t=($('cl_nt').value||'').trim();if(!t)return;clErr('');
  try{await clRpc('fd_add_note',{p_code:c.code,p_tok:c.dm?c.dmTok:c.devTok,p_author:c.me||'',p_kind:$('cl_rc')&&$('cl_rc').checked?'recap':'note',p_body:t});$('cl_nt').value='';c.nr=-1;await clPull()}catch(e){clErr(clMsg(e))}}
 async function clDelNote(id){const c=CL();try{await clRpc('fd_del_note',{p_code:c.code,p_tok:c.dm?c.dmTok:c.devTok,p_id:id});c.nr=-1;await clPull()}catch(e){clErr(clMsg(e))}}
@@ -3851,10 +4012,10 @@ async function bkAll(){S.bkAt=Date.now();_save0();const o={fdBackup:1,app:APP_VE
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();bsToast('Saved '+fn);clDraw()}
 function bkRestore(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{let d,s;try{d=JSON.parse(r.result);s=JSON.parse(d.data)}catch(e){}
-  if(!d||!d.fdBackup||!s||!Array.isArray(s.chars)){alert('This is not a valid Friends & Dragons backup file.');return}
-  if(!confirm('Replace everything on this device with the backup from '+String(d.at||'').slice(0,10)+' ('+s.chars.length+' characters)? Your current data is kept as a safety copy.'))return;
-  try{localStorage.fdDataPrev=localStorage.fdData||''}catch(e){}
-  localStorage.fdData=d.data;BK_KEYS.forEach(k=>{if(d[k]!=null)localStorage[k]=d[k]});window.__fdRestoring=1;location.reload()};
+  if(!d||!d.fdBackup||!s||!Array.isArray(s.chars)){uiInfo('This is not a valid Friends & Dragons backup file.');return}
+  uiAsk('Replace everything on this device with the backup from '+String(d.at||'').slice(0,10)+' ('+s.chars.length+' characters)?\n\nYour current data is kept as a safety copy.',()=>{
+   try{localStorage.fdDataPrev=localStorage.fdData||''}catch(e){}
+   localStorage.fdData=d.data;BK_KEYS.forEach(k=>{if(d[k]!=null)localStorage[k]=d[k]});window.__fdRestoring=1;location.reload()},'Restore')};
  r.readAsText(f);inp.value=''}
 function bkUndo(){if(!localStorage.fdDataPrev||!confirm('Go back to the data you had before the last restore?'))return;const p=localStorage.fdDataPrev;localStorage.fdDataPrev='';delete localStorage.fdDataPrev;localStorage.fdData=p;window.__fdRestoring=1;location.reload()}
 /* ---- chat drawer (bottom-left), group notes in the notes drawer, initiative strip in Battle Mode ---- */
@@ -3883,9 +4044,6 @@ const _snDraw39=snDraw;snDraw=function(){_snDraw39();const c=CL(),dr=$('sndr');i
   tb.insertAdjacentHTML('afterend',`<div class="clg"><div class="clcomp"><textarea id="cl_nt" rows="2" maxlength="4000" placeholder="A note everyone in “${esc(c.name||'the campaign')}” can read…"></textarea><div class="clrow">${c.dm?'<label class="clrc"><input type="checkbox" id="cl_rc"> “Previously on…” recap</label>':''}<button type="button" onclick="clAddNote()">Add to group</button></div><div id="cl_err" class="clerr" role="alert"></div></div><div id="cl-notes" class="clnl"></div></div>`);clRefresh()}}
 /* initiative strip inside Battle Mode (players): same order the DM writes */
 function clBattleRefresh(){try{if(dmS().bm&&typeof battleDraw==='function')battleDraw()}catch(e){}}
-function clBiHtml(){const c=CL(),s=c.init;if(!c.code||c.dm||!s||!s.on||!s.list||!s.list.length)return'';
- return `<div class="clbi" role="group" aria-label="Initiative order"><div class="clbih">⚔ Initiative · Round ${esc(s.rd)}</div><div class="clbis">${s.list.map((x,k)=>{const me=x.pc&&c.push[x.pc];return `<span class="clbc${k===s.turn?' now':''}${me?' me':''}${x.dn?' dn':''}"><b>${esc(x.n||'?')}</b>${me?' <small>you</small>':''}${x.bl?' <small class="clbl">bloodied</small>':''}${x.dn?' <small class="cldn">down</small>':''}</span>`}).join('')}</div></div>`}
-const _bsCard39=bsCard;bsCard=function(){const h=_bsCard39(),bi=clBiHtml();if(!bi)return h;const t=document.createElement('div');t.innerHTML=h;const r=t.querySelector('.bsr2');if(!r)return h;r.insertAdjacentHTML('afterend',bi);return t.innerHTML};
 
 {const hc=document.querySelector('header#nav .hc'),dd=hc&&hc.querySelector('.dd');
  if(dd&&!$('cldbtn'))dd.insertAdjacentHTML('afterend','<button type="button" id="cldbtn" onclick="cloudOpen()"></button>');
@@ -3907,8 +4065,8 @@ function dmGate(){const ok=dmOk(),hr=document.querySelector('header#nav .hr');if
  const d=dmS();if(!ok&&d.on){d.on=false;const t=$('dmt');if(t)t.checked=false;save();dmApply()}
  const k=$('dmlk');if(k){k.textContent=ok?'🔓':'🔒';k.classList.toggle('on',ok)}}
 function dmLockUI(){const camp=dmCamp41(),ok=dmOk();
- modal(`<div class="dml"><h3>DM access</h3>${camp?'<p>You created this campaign, so DM Mode is open for you.</p><p class="dmbt"><button type="button" onclick="closeM()">OK</button></p>'
- :ok?'<p>DM Mode is unlocked on this device.</p><p class="dmbt"><button type="button" onclick="dmRelock()">Lock again</button><button type="button" onclick="closeM()">Close</button></p>'
+ modal(`<div class="dml"><h3>DM access</h3>${camp?'<p>You created this campaign, so DM Mode is open for you.</p>'+testBtn()+'<p class="dmbt"><button type="button" onclick="closeM()">OK</button></p>'
+ :ok?'<p>DM Mode is unlocked on this device.</p>'+testBtn()+'<p class="dmbt"><button type="button" onclick="dmRelock()">Lock again</button><button type="button" onclick="closeM()">Close</button></p>'
  :'<p>DM Mode is for the person who runs the campaign. Enter the password to open it here.</p><input id="dmpw" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password" onkeydown="if(event.key===\'Enter\')dmTry()"><p id="dmpe" class="dmpe" role="alert"></p><p class="dmbt"><button type="button" onclick="dmTry()">Unlock</button><button type="button" class="x" onclick="closeM()">Cancel</button></p>'}</div>`,360);
  setTimeout(()=>{const e=$('dmpw');if(e)e.focus()},60)}
 function dmTry(){const e=$('dmpw');if(!e)return;if(hs41(e.value.trim())===DM41H){try{localStorage[DM41K]='1'}catch(x){}closeM();dmGate()}else{$('dmpe').textContent='Wrong password.';e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');e.select()}}
@@ -3989,16 +4147,16 @@ function clHpGo(id,s){const ch=chOf(id),n=Math.round(+($('clhpv')||{}).value||0)
  bsToast((s<0?'💥 ':'✚ ')+(ch.v.name||'')+' '+sgn44(s*n)+' HP');clTick()}
 
 /* ---------- shared initiative ---------- */
-const _clInit44=clInitState;clInitState=function(){const o=_clInit44();o.ask=dmS().ask||0;return o};
-function clAskInit(){const d=dmS(),c=CL();if(!c.code||!c.dm)return;d.ask=Date.now();save();clTick();bsToast('🎲 Players were asked for initiative')}
+const _clInit44=clInitState;clInitState=function(){const o=_clInit44();const d=dmS();o.ask=d.ask||0;o.bs=d.bs||0;o.sess=d.sess||0;(o.list||[]).forEach((e,k)=>{const x=d.cb[k];if(x&&x.t==='PC'&&Array.isArray(x.cn)&&x.cn.length){const L=x.cn.filter(c=>!c.ex).map(c=>c.r!==''&&c.r!=null?{n:c.n,r:+c.r}:{n:c.n});if(L.length)e.cn=L}});(o.list||[]).forEach((e,k)=>{const x=d.cb[k];if(x&&+x.ia&&+x.ia===+o.ask)e.ia=1});return o};
+function clAskInit(){const d=dmS(),c=CL();if(!c.code||!c.dm)return;d.ask=Date.now();d.bs=0;save();cbDraw();clTick();bsToast('🎲 Players were asked for initiative')}
 function clRollIn(x,ch){const c=CL(),d=dmS(),r=x.data&&x.data.initRoll;if(!r||!d.ask||+r.a!==+d.ask)return false;
  if(!c.irSeen)c.irSeen={};const k=r.a+':'+r.n;if(c.irSeen[x.id]===k)return false;c.irSeen[x.id]=k;
- const id='cl_'+x.id,e=d.cb.find(z=>z.pc==id),n=+r.n||0;if(e)e.i=n;else{const z={n:'',t:'PC',i:n,pc:id};cbPull(z);d.cb.push(z)}
+ const id='cl_'+x.id,e=d.cb.find(z=>z.pc==id),n=+r.n||0;if(e){e.i=n;e.ia=d.ask}else{const z={n:'',t:'PC',i:n,pc:id,ia:d.ask};cbPull(z);d.cb.push(z)}
  try{cbSort()}catch(er){}bsToast('🎲 '+(ch.v.name||'Player')+': '+n);return true}
 const _cbDraw44=cbDraw;cbDraw=function(){_cbDraw44.apply(this,arguments);const b=$('rdbar'),c=CL();if(!b)return;let a=$('clask');
  if(c.code&&c.dm){if(!a){b.insertAdjacentHTML('beforeend','<button type="button" id="clask" onclick="clAskInit()">🎲 Ask for initiative</button>');a=$('clask')}}else if(a)a.remove()};
 let clAskShown=0;
-function clAskCheck(){const c=CL(),s=c.init,ask=s&&+s.ask||0;if(c.dm||!ask||ask===c.askDone||ask===clAskShown)return;clAskShown=ask;clAskOpen()}
+function clAskCheck(){const c=CL(),s=c.init,ask=s&&+s.ask||0;if(c.dm||!ask||ask===c.askDone||ask===clAskShown)return;clAskShown=ask;if(+s.bs>=ask){c.askDone=ask;return}clAskOpen();clFlow()}
 function clAskOpen(){nowClose();const c=CL(),ids=Object.keys(c.push).filter(id=>chOf(id));let p=$('clap');if(p)p.remove();
  const row=id=>{const ch=chOf(id),m=chIni(ch);return `<div class="clar" data-id="${id}"><b>${esc(ch.v.name||'Unnamed')}</b><label>d20<input type="number" inputmode="numeric" min="1" max="30" oninput="clAskSum(this)" aria-label="d20 roll for ${esc(ch.v.name||'')}"></label><span class="clam">${sg(m)}</span><span class="clat" aria-live="polite">= –</span></div>`};
  document.body.insertAdjacentHTML('beforeend',`<div id="clap" class="clpanel" role="dialog" aria-label="Initiative"><div class="clph"><b>🎲 Roll initiative</b><button type="button" class="clpx" onclick="clAskClose()" aria-label="Close">✕</button></div><div class="clpb">${ids.length?`<p class="clpt">Roll a d20 and type the number. Your bonus is added for you.</p>${ids.map(row).join('')}<div class="clpf"><button type="button" onclick="clAskSend()">Send to DM</button></div>`:'<p class="clpt">Share a character first: Campaign → Setup.</p>'}</div></div>`);
@@ -4031,12 +4189,11 @@ function nowOpen(fresh){clAskClose();const k=fresh||'';if(k!==nowKey){nowKey=k;n
  ${sec('m','👣','Movement',[],`<p class="clnv"><b>${D.spd} ft</b> <small>standing up from prone costs half</small></p>`)}
  ${sec('a','⚔','Action',L.a.concat(L.x))}
  ${sec('b','⚡','Bonus action',L.b)}
- ${sec('r','🛡','Reaction',L.r,'<p class="clne">You can use it until your next turn.</p>')}
  ${D.slots.length?`<p class="clsl">Spell slots left: ${D.slots.map(([l,n])=>`<span class="${n?'':'z'}">${ORD(l)} ${n}</span>`).join(' ')}</p>`:''}
  <div class="clpf"><button type="button" onclick="nowClose()">Done</button></div></div></div>`)}
 function nowTog(id){nowUsed[id]=!nowUsed[id];const s=$('clnow');if(!s)return;const b=s.querySelector(`.clnu[onclick="nowTog('${id}')"]`),box=b&&b.closest('.clns');if(!b)return;b.setAttribute('aria-pressed',nowUsed[id]);b.textContent=nowUsed[id]?'Used ✓':'Mark used';box.classList.toggle('used',nowUsed[id])}
 function nowClose(){const p=$('clnow');if(p)p.remove()}
-const _clTurn44=clTurnCheck;clTurnCheck=function(){const before=clTK;_clTurn44();if(clTK!==before&&clYourTurn())nowOpen(clTK)};
+const _clTurn44=clTurnCheck;clTurnCheck=function(){clFlow();_clTurn44()};
 const _bsCard44=bsCard;bsCard=function(){const h=_bsCard44(),t=document.createElement('div');t.innerHTML=h;const r=t.querySelector('.bsr2');if(!r)return h;
  r.insertAdjacentHTML('afterend',`<div class="clnowr"><button type="button" class="clnowb" onclick="nowOpen()">🧭 What can I do now?</button></div>`);return t.innerHTML};
 
@@ -4072,16 +4229,540 @@ function snPlSet(i,k,v){const p=snD().p[i];if(p){p[k]=v;save()}}
 function snPlDel(i){const p=snD().p[i];if(!p)return;if((p.ch||p.pl||p.no)&&!confirm('Remove '+(p.ch||p.pl||'this player')+'?'))return;snD().p.splice(i,1);save();snDraw()}
 function snExport(){const d=snD(),cur=C().v,L=[(cur.name||'Character')+' - session notes',''];d.s.forEach((se,i)=>{const ns=d.n.filter(n=>n.s===se.id).slice().reverse();if(!ns.length)return;L.push('Session '+(i+1)+' ('+snDate(se.d)+')');ns.forEach(n=>L.push('  '+snTime(n.t)+' ['+n.g+'] '+n.x));L.push('')});if(d.p.length){L.push('Players');d.p.forEach(p=>L.push('  '+[p.ch,p.pl&&'('+p.pl+')',p.cl].filter(Boolean).join(' ')+(p.no?' - '+p.no:'')))}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\n')],{type:'text/plain'}));a.download=(cur.name||'character').replace(/[^\w-]+/g,'_')+'-session-notes.txt';document.body.appendChild(a);a.click();a.remove()}
-function snDraw(){snInit();const fab=$('snfab'),dr=$('sndr');if(!fab||!dr)return;const d=snD(),cur=snCur(),all=d.n.filter(n=>n.s===cur),q=snQ.toLowerCase().trim();
+function snDraw(){snInit();const fab=$('snfab'),dr=$('sndr');if(!fab||!dr)return;const d=snD(),cur=snCur(),all=d.n.filter(n=>snView===0||n.s===cur),q=snQ.toLowerCase().trim();
  const bd=$('snbadge');if(bd){bd.textContent=d.n.length||'';bd.hidden=!d.n.length}
  fab.classList.toggle('on',snOpen);dr.hidden=!snOpen;if(!snOpen)return;
  const tabB=(k,l)=>`<button type="button" class="sntb${snTab===k?' on':''}" role="tab" aria-selected="${snTab===k}" onclick="snSetTab('${k}')">${l}</button>`;
- let h=`<div class="snh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b050" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><b>Session Notes</b><select class="snss" aria-label="Session" onchange="snSess(this.value)">${d.s.map((x,i)=>`<option value="${x.id}" ${x.id===cur?'selected':''}>Session ${i+1} · ${snDate(x.d)}</option>`).join('')}</select><button type="button" class="snx" title="New session" aria-label="New session" onclick="snNew()">+</button><button type="button" class="snx" title="Close" aria-label="Close notes" onclick="snToggle()">–</button></div><div class="sntabs" role="tablist">${tabB('notes','Notes')}${tabB('players','Players'+(d.p.length?' ('+d.p.length+')':''))}</div>`;
+ let h=`<div class="snh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0b050" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><b>Session Notes</b><select class="snss" aria-label="Session" onchange="snSess(this.value)"><option value="0" ${snView===0?'selected':''}>All sessions</option>${d.s.map((x,i)=>`<option value="${x.id}" ${snView!==0&&x.id===cur?'selected':''}>Session ${i+1} · ${snDate(x.d)}</option>`).join('')}</select><button type="button" class="snx snpop" title="Open in a new window" aria-label="Open notes in a new window" onclick="snPop()">⧉</button><button type="button" class="snx" title="Close" aria-label="Close notes" onclick="snToggle()">×</button></div><div class="sntabs" role="tablist">${tabB('notes',dmS().on?'DM notes':'My notes')}</div>`;
  if(snTab==='notes'){
-  const pins=d.n.filter(n=>n.pin),base=q?d.n.filter(n=>(n.x+' '+n.g).toLowerCase().includes(q)):all.filter(n=>!n.pin),shown=snFil==='All'?base:base.filter(n=>n.g===snFil);
-  h+=`<div class="snq"><input id="snin" type="text" autocomplete="off" placeholder="Jot something down…" aria-label="New note" onkeydown="if(event.key==='Enter')snAdd()"><select id="sntg" aria-label="Tag" onchange="snSetTag(this.value)">${SN_TAGS.map(t=>`<option ${t===snTag?'selected':''}>${t}</option>`).join('')}</select><button type="button" onclick="snAdd()">Add</button></div>
+  const pins=d.n.filter(n=>n.pin),base=q?d.n.filter(n=>(n.x+' '+n.g).toLowerCase().includes(q)):all.filter(n=>!n.pin),shown=(snFil==='All'?base:base.filter(n=>n.g===snFil)).filter(n=>snFil!=='Player'||!snAbF||n.ab===snAbF);
+  h+=`<div class="snq"><input id="snin" type="text" autocomplete="off" placeholder="Jot something down…" aria-label="New note" onkeydown="if(event.key==='Enter')snAdd()"><select id="sntg" aria-label="Tag" onchange="snSetTag(this.value)">${SN_TAGS.map(t=>`<option ${t===snTag?'selected':''}>${t}</option>`).join('')}</select>${snTag==='Player'?snAboutSel():''}<button type="button" onclick="snAdd()">Add</button></div>
 <div class="snq2"><input id="snsq" type="search" autocomplete="off" placeholder="🔍 Search all sessions" aria-label="Search notes" value="${esc(snQ)}" oninput="snSearch(this.value)"><button type="button" class="snprev${snRecap?' on':''}" aria-pressed="${snRecap}" onclick="snRecapTog()">📜 Previously…</button></div>
-<div class="snch2">${['All'].concat(SN_TAGS).map(t=>`<button type="button" class="snc${snFil===t?' on':''}" onclick="snSetFil('${t}')">${t}</button>`).join('')}</div><div class="snl">${snRecap?snRecapHtml():''}${!q&&pins.length?`<div class="snsec">📌 Pinned</div>${pins.map(n=>snItem(n,1)).join('')}<div class="snsec">This session</div>`:''}${shown.map(n=>snItem(n,!!q)).join('')||`<div class="sne">${q?'Nothing matches “'+esc(snQ)+'”.':all.length?'No '+esc(snFil)+' notes in this session.':'No notes yet — write the first one above.'}</div>`}</div><div class="snf"><span>${d.n.length} note${d.n.length==1?'':'s'} · auto-saved</span><button type="button" class="snlk" onclick="snExport()">Export notes</button></div>`}
+<div class="snch2">${['All'].concat(SN_TAGS).map(t=>`<button type="button" class="snc${snFil===t?' on':''}" onclick="snSetFil('${t}')">${t}</button>`).join('')}</div>${snFil==='Player'?snAbChips():''}<div class="snl">${snRecap?snRecapHtml():''}${!q&&pins.length?`<div class="snsec">📌 Pinned</div>${pins.map(n=>snItem(n,1)).join('')}<div class="snsec">This session</div>`:''}${shown.map(n=>snItem(n,!!q)).join('')||`<div class="sne">${q?'Nothing matches “'+esc(snQ)+'”.':all.length?'No '+esc(snFil)+' notes in this session.':'No notes yet — write the first one above.'}</div>`}</div><div class="snf"><span>${d.n.length} note${d.n.length==1?'':'s'} · auto-saved</span><button type="button" class="snlk" onclick="snExport()">Export notes</button></div>`}
  else{h+=`<div class="snl snpl">${d.p.map((p,i)=>`<div class="snp"><div class="snr"><input class="snch" value="${esc(p.ch)}" placeholder="Character" aria-label="Character" oninput="snPlSet(${i},'ch',this.value)"><input value="${esc(p.pl)}" placeholder="Player" aria-label="Player" oninput="snPlSet(${i},'pl',this.value)"><button type="button" class="snd" title="Remove player" aria-label="Remove player" onclick="snPlDel(${i})">×</button></div><input value="${esc(p.cl)}" placeholder="Class &amp; level (e.g. Rogue 5)" aria-label="Class and level" oninput="snPlSet(${i},'cl',this.value)"><textarea placeholder="Notes about this player or character…" aria-label="Notes" oninput="snPlSet(${i},'no',this.value);grow(this)">${esc(p.no)}</textarea></div>`).join('')||'<div class="sne">No players yet — add the people at your table.</div>'}</div><div class="snf"><span>${d.p.length} player${d.p.length==1?'':'s'}</span><button type="button" onclick="snPlAdd()">+ Add Player</button></div>`}
  dr.innerHTML=h;if(snTab==='players')document.querySelectorAll('#sndr textarea').forEach(t=>{try{grow(t)}catch(e){}})}
+/* ---------- NPC stat templates (SRD 5.1, CC-BY-4.0) ---------- */
+const NPC_T=[
+{k:'commoner',n:'Commoner',cr:'0',ac:10,acn:'',hp:4,hpd:'1d8',spd:'30 ft.',ab:[10,10,10,10,10,10],skills:'',senses:'passive Perception 10',traits:'',actions:'Club. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage.'},
+{k:'guard',n:'Guard',cr:'1/8',ac:16,acn:'chain shirt, shield',hp:11,hpd:'2d8+2',spd:'30 ft.',ab:[13,12,12,10,11,10],skills:'Perception +2',senses:'passive Perception 12',traits:'',actions:'Spear. Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands.'},
+{k:'cultist',n:'Cultist',cr:'1/8',ac:12,acn:'leather armor',hp:9,hpd:'2d8',spd:'30 ft.',ab:[11,12,10,10,11,10],skills:'Deception +2, Religion +2',senses:'passive Perception 10',traits:'Dark Devotion. Advantage on saving throws against being charmed or frightened.',actions:'Scimitar. Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 4 (1d6 + 1) slashing damage.'},
+{k:'noble',n:'Noble',cr:'1/8',ac:15,acn:'breastplate',hp:9,hpd:'2d8',spd:'30 ft.',ab:[11,12,11,12,14,16],skills:'Deception +5, Insight +4, Persuasion +5',senses:'passive Perception 12',traits:'',actions:'Rapier. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) piercing damage.',reactions:'Parry. +2 AC against one melee attack that would hit. Must see the attacker and be wielding a melee weapon.'},
+{k:'acolyte',n:'Acolyte',cr:'1/4',ac:10,acn:'',hp:9,hpd:'2d8',spd:'30 ft.',ab:[10,10,10,10,14,11],skills:'Medicine +4, Religion +2',senses:'passive Perception 12',traits:'Spellcasting. 1st-level caster, Wisdom (spell save DC 12, +4 to hit). Cantrips: light, sacred flame, thaumaturgy. 1st level (3 slots): bless, cure wounds, sanctuary.',actions:'Club. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage.'},
+{k:'scout',n:'Scout',cr:'1/2',ac:13,acn:'leather armor',hp:16,hpd:'3d8+3',spd:'30 ft.',ab:[11,14,12,11,13,11],skills:'Nature +4, Perception +5, Stealth +6, Survival +5',senses:'passive Perception 15',traits:'Keen Hearing and Sight. Advantage on Wisdom (Perception) checks that rely on hearing or sight.',actions:'Multiattack. Two melee attacks or two ranged attacks.\nShortsword. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.\nLongbow. Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 6 (1d8 + 2) piercing damage.'},
+{k:'thug',n:'Thug',cr:'1/2',ac:11,acn:'leather armor',hp:32,hpd:'5d8+10',spd:'30 ft.',ab:[15,11,14,10,10,11],skills:'Intimidation +2',senses:'passive Perception 10',traits:'Pack Tactics. Advantage on an attack roll if an ally is within 5 ft. of the target and isn’t incapacitated.',actions:'Multiattack. Two melee attacks.\nMace. Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) bludgeoning damage.\nHeavy Crossbow. Ranged Weapon Attack: +2 to hit, range 100/400 ft., one target. Hit: 5 (1d10) piercing damage.'},
+{k:'spy',n:'Spy',cr:'1',ac:12,acn:'',hp:27,hpd:'6d8',spd:'30 ft.',ab:[10,15,10,12,14,16],skills:'Deception +5, Insight +4, Investigation +5, Perception +6, Persuasion +5, Sleight of Hand +4, Stealth +4',senses:'passive Perception 16',traits:'Cunning Action. Dash, Disengage or Hide as a bonus action.\nSneak Attack (1/turn). +7 (2d6) damage with advantage, or when an ally is within 5 ft. of the target.',actions:'Multiattack. Two melee attacks.\nShortsword. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.\nHand Crossbow. Ranged Weapon Attack: +4 to hit, range 30/120 ft., one target. Hit: 5 (1d6 + 2) piercing damage.'},
+{k:'priest',n:'Priest',cr:'2',ac:13,acn:'chain shirt',hp:27,hpd:'5d8+5',spd:'25 ft.',ab:[10,10,12,13,16,13],skills:'Medicine +7, Persuasion +3, Religion +4',senses:'passive Perception 13',traits:'Divine Eminence. As a bonus action, spend a spell slot so melee hits deal extra 3d6 radiant damage (until end of turn).\nSpellcasting. 5th-level caster, Wisdom (spell save DC 13, +5 to hit). Cantrips: light, sacred flame, thaumaturgy. 1st (4): cure wounds, guiding bolt, sanctuary. 2nd (3): lesser restoration, spiritual weapon. 3rd (2): dispel magic, spirit guardians.',actions:'Mace. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 3 (1d6) bludgeoning damage.'},
+{k:'berserker',n:'Berserker',cr:'2',ac:13,acn:'hide armor',hp:67,hpd:'9d8+27',spd:'30 ft.',ab:[16,12,17,9,11,9],skills:'',senses:'passive Perception 10',traits:'Reckless. At the start of its turn, it can gain advantage on all melee attacks this turn; attacks against it have advantage until its next turn.',actions:'Greataxe. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (1d12 + 3) slashing damage.'},
+{k:'bcapt',n:'Bandit Captain',cr:'2',ac:15,acn:'studded leather',hp:65,hpd:'10d8+20',spd:'30 ft.',ab:[15,16,14,14,11,14],saves:'Str +4, Dex +5, Wis +2',skills:'Athletics +4, Deception +4',senses:'passive Perception 10',traits:'',actions:'Multiattack. Three melee attacks (two scimitar, one dagger) or two ranged dagger attacks.\nScimitar. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.\nDagger. Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage.',reactions:'Parry. +2 AC against one melee attack that would hit.'},
+{k:'veteran',n:'Veteran',cr:'3',ac:17,acn:'splint',hp:58,hpd:'9d8+18',spd:'30 ft.',ab:[16,13,14,10,11,10],skills:'Athletics +5, Perception +2',senses:'passive Perception 12',traits:'',actions:'Multiattack. Two longsword attacks; if it has a shortsword drawn, it can also make a shortsword attack.\nLongsword. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) with two hands.\nShortsword. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.\nHeavy Crossbow. Ranged Weapon Attack: +3 to hit, range 100/400 ft., one target. Hit: 6 (1d10 + 1) piercing damage.'},
+{k:'knight',n:'Knight',cr:'3',ac:18,acn:'plate',hp:52,hpd:'8d8+16',spd:'30 ft.',ab:[16,11,14,11,11,15],saves:'Con +4, Wis +2',skills:'',senses:'passive Perception 10',traits:'Brave. Advantage on saving throws against being frightened.',actions:'Multiattack. Two melee attacks.\nGreatsword. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) slashing damage.\nHeavy Crossbow. Ranged Weapon Attack: +2 to hit, range 100/400 ft., one target. Hit: 5 (1d10) piercing damage.\nLeadership (Recharges after a Short or Long Rest). For 1 minute, allies within 30 ft. that can see or hear it add a d4 to attack rolls and saving throws (concentration).',reactions:'Parry. +2 AC against one melee attack that would hit.'},
+{k:'mage',n:'Mage',cr:'6',ac:12,acn:'15 with mage armor',hp:40,hpd:'9d8',spd:'30 ft.',ab:[9,14,11,17,12,11],saves:'Int +6, Wis +4',skills:'Arcana +6, History +6',senses:'passive Perception 11',traits:'Spellcasting. 9th-level caster, Intelligence (spell save DC 14, +6 to hit). Cantrips: fire bolt, light, mage hand, prestidigitation. 1st (4): detect magic, mage armor, magic missile, shield. 2nd (3): misty step, suggestion. 3rd (3): counterspell, fireball, fly. 4th (3): greater invisibility, ice storm. 5th (1): cone of cold.',actions:'Dagger. Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.'}];
+/* ---------- NPC idea lists (our own) ---------- */
+const NPC_I={
+ n:['Amira','Bashir','Dalia','Farid','Hakim','Idris','Jamal','Karim','Layla','Malik','Nadia','Nour','Omar','Rania','Rashid','Salma','Samir','Tariq','Yasmin','Zahra','Bram','Corvin','Elowen','Garrick','Hilde','Orin','Tessa','Wren','Ilse','Doran'],
+ race:['Human','Elf','Dwarf','Halfling','Gnome','Half-Elf','Half-Orc','Orc','Tiefling','Dragonborn','Goblin','Genasi','Tabaxi','Lizardfolk'],
+ role:['Merchant','Innkeeper','Guard captain','Caravan master','Priest','Scholar','Smuggler','Noble','Beggar','Blacksmith','Healer','Spy','Bandit leader','Desert guide','Fortune teller','Water seller','Bounty hunter','Tavern bard','Ship captain','Alchemist'],
+ look:['A long scar across one cheek','Missing two fingers','A shiny gold tooth','Sun-burned, leathery skin','Tattooed hands and neck','Long braids with beads','An eyepatch','Always hooded','Very tall and thin','Covered in jingling jewelry','Ink-stained fingers','Smells of incense','Bright, mismatched eyes','A big laugh and a bigger belly','Dusty robes, spotless boots'],
+ voice:['Whispers everything','Laughs at their own jokes','Answers questions with questions','Taps fingers when nervous','Never makes eye contact','Overly formal and polite','Gives everyone nicknames','Always chewing something','Hums while thinking','Finishes other people’s sentences','Speaks very slowly','Quotes old proverbs','Talks too loudly','Counts coins while talking'],
+ pers:['Greedy but honest','Nervous and jumpy','Cheerful no matter what','Suspicious of strangers','Proud and easily offended','Kind and generous','Arrogant know-it-all','Curious about everything','Lazy but clever','Brave to the point of foolish','Loves gossip','Sarcastic and dry','Calm and patient','Grumpy but loyal'],
+ want:['Pay off a dangerous debt','Find a lost brother or sister','Get revenge on a rival','Become rich, fast','Protect their village','Leave this place forever','Earn the respect of their family','Find a cure for a sick friend','Hide from their past','Win back a lost love','Find a legendary treasure','Be left alone'],
+ bond:['Their family, above all','The temple that raised them','Their guild or crew','An old mentor','A loyal camel or pet','Their hometown','A promise to a dead friend','A small child in their care','A rare book they carry','Their shop'],
+ secret:['Owes money to the thieves’ guild','Is secretly a spy','Stole a holy relic','Is terrified of magic','Is actually of noble birth','Drinks far too much','Cannot stop lying','Is cursed and hides it','Betrayed a friend long ago','Worships a forbidden god','Knows where a body is buried','Is working for the villain']};
+
+/* ===== v49: DM view · initiative flow (ask → start battle → turns) · monster favorites · NPCs ===== */
+
+/* ---------- DM view: the character box says “DM” ---------- */
+function selDM(){const s=$('sel');if(!s)return;const on=!!dmS().on;let o=s.querySelector('option[value="__dm"]');
+ if(on){if(!o){o=document.createElement('option');o.value='__dm';o.textContent='DM';s.prepend(o)}s.value='__dm'}else{if(o)o.remove();s.value=S.cur}
+ s.classList.toggle('isdm',on)}
+
+/* ---------- round bar: one row of tools ---------- */
+const ri=(ic,lg,sh)=>`<i aria-hidden="true">${ic}</i><span class="lg">${lg}</span><span class="sh">${sh}</span>`;
+function rdBar(){const rb=$('rdbar');if(!rb)return;const c=CL(),camp=!!(c.code&&c.dm),d=dmS();
+ if(!rb.classList.contains('rd49')){rb.className='rdbar rd36 rd49';
+  rb.innerHTML=`<span class="rdL"><button type="button" id="adub" class="adu" onclick="adUndoGo()" hidden>↶ Undo</button></span><span class="rdl">⚔ Round <b id="rdn">${+d.rd||1}</b></span><span class="rdR"><button type="button" id="rdpty" class="rdpty" onclick="ptyAllInit()" title="Add the party to initiative">${ri('👥','Add party','Party')}</button><button type="button" id="rdmon" class="rdpty" onclick="mpOpen()" title="Add monsters to initiative">${ri('🐉','Add monsters','Monsters')}</button><button type="button" id="rdnpc" class="rdpty" onclick="npPick()" title="Add an NPC to initiative">${ri('🧙','Add NPC','NPC')}</button><span class="adbar"><button type="button" id="adbtn" class="adb" onclick="adOpen('dmg')" title="Area damage">${ri('💥','Area damage','Area')}</button></span></span>`}
+ const R=rb.querySelector('.rdR');let a=$('clask'),s=$('clstart');
+ if(camp){if(a&&a.parentElement!==R){a.remove();a=null}
+  if(!a)R.insertAdjacentHTML('beforeend',`<button type="button" id="clask" onclick="clAskInit()" title="Ask the players for initiative">${ri('🎲','Ask initiative','Ask')}</button>`);
+  if(!s)R.insertAdjacentHTML('beforeend',`<button type="button" id="clstart" onclick="clStartBattle()" title="Start the battle">${ri('⚔','Start battle','Start')}</button>`);
+  const asked=+d.ask&&!(+d.bs>=+d.ask);$('clask').classList.toggle('wait',!!asked);$('clstart').classList.toggle('go',!!asked)}
+ else{if(a)a.remove();if(s)s.remove()}
+ rb.classList.toggle('camp',camp);const ub=$('adub');if(ub){ub.hidden=!adUndo;if(adUndo)ub.title='Undo '+adUndo.l}}
+
+/* ---------- initiative flow ---------- */
+function clStartBattle(){const d=dmS(),c=CL();if(!c.code||!c.dm)return;if(!d.cb.length){bsToast('Add combatants first');return}
+ d.cb.sort((a,b)=>b.i-a.i);d.bs=Date.now();if(!(+d.ask))d.ask=d.bs-1;d.rd=1;d.turn=0;save();cbDraw();clTick();bsToast('⚔ The battle has started')}
+let clPopQ=[];
+function clPop(h){if($('clpop')){clPopQ.push(h);return}
+ document.body.insertAdjacentHTML('beforeend',`<div id="clpop" class="clpopw" role="alertdialog" aria-modal="true"><div class="clpopc">${h}</div></div>`);
+ setTimeout(()=>{const b=document.querySelector('#clpop button');if(b)b.focus()},60)}
+function clPopClose(){const p=$('clpop');if(p)p.remove();const n=clPopQ.shift();if(n)clPop(n)}
+function clTurnPop(n){clPop(`<div class="clpopi">⚔</div><h3>It’s your turn${n?', '+esc(n):''}!</h3><div class="clpopb"><button type="button" onclick="clPopClose()">OK</button></div>`)}
+function clToBattle(){clPopClose();const d=dmS();if(d.on)return;d.bm=true;save();bmApply()}
+const clAns=(s,id)=>(s.list||[]).some(e=>e.pc===id&&e.ia);
+function clFlow(){const c=CL(),s=c.init;clOrderBar();if(!c.code||c.dm||!s)return;const ask=+s.ask||0,bs=+s.bs||0,se=+s.sess||0;
+ if(se&&se!==c.sessSeen){const first=c.sessSeen===undefined;c.sessSeen=se;_save0();if(!first){c.last=Date.now();clPop('<div class="clpopi">🌙</div><h3>The session has ended</h3><p>See you next time!</p><div class="clpopb"><button type="button" onclick="clPopClose()">OK</button></div>')}}
+ const p=$('clap');if(p&&ask&&p.querySelector('.clpf')){p.querySelectorAll('.clar').forEach(r=>{if(clAns(s,r.dataset.id))r.remove()});
+  if(!p.querySelector('.clar')||bs>=ask||clYourTurn()){c.askDone=ask;_save0();clAskClose()}}
+ if(bs&&bs!==c.bsSeen){c.bsSeen=bs;_save0();if(!dmS().bm)clPop(`<div class="clpopi">⚔</div><h3>The battle has started!</h3><p>Switch to Battle Mode?</p><div class="clpopb"><button type="button" onclick="clToBattle()">Yes</button><button type="button" class="x" onclick="clPopClose()">Not now</button></div>`)}}
+/* players: the order only, pinned under the header */
+function clOrderBar(){const c=CL(),s=c.init;let b=$('clob');
+ if(!(c.code&&!c.dm&&s&&+s.ask&&s.list&&s.list.length)){if(b)b.remove();return}
+ if(!b){$('nav').insertAdjacentHTML('afterend','<div id="clob" class="clob" role="group" aria-label="Initiative order"><span class="clobh" aria-hidden="true">⚔</span><span class="clobl"></span></div>');b=$('clob')}
+ const live=+s.bs>=+s.ask,l=b.querySelector('.clobl');
+ l.innerHTML=s.list.map((x,k)=>`<span class="clobc${live&&k===s.turn?' now':''}${x.pc&&c.push[x.pc]?' me':''}">${esc(x.n||'?')}</span>`).join('<i aria-hidden="true">›</i>');
+ const n=l.querySelector('.now');if(n)l.scrollLeft=Math.max(0,n.offsetLeft-l.clientWidth/2+n.offsetWidth/2)}
+
+/* ---------- monsters: favorites ---------- */
+const monFavS=()=>{if(!S.monFav||typeof S.monFav!=='object'||Array.isArray(S.monFav))S.monFav={};return S.monFav};
+const monIsFav=id=>{const m=monS().find(x=>x.id==id);return m?m.fav!==false:!!monFavS()[id]};
+const monFavs=()=>monS().filter(m=>m.fav!==false).concat(Object.values(monFavS()).filter(f=>!monS().some(x=>x.id==f.id)));
+const monStar=id=>`<button type="button" class="monst${monIsFav(id)?' on':''}" onclick="monFavTog('${id}',event)" aria-label="Favorite" aria-pressed="${monIsFav(id)}" title="Favorite">${monIsFav(id)?'★':'☆'}</button>`;
+const monFavBtn=id=>`<button type="button" id="mvfav" class="monfv${monIsFav(id)?' on':''}" onclick="monFavTog('${id}')" aria-pressed="${monIsFav(id)}">${monIsFav(id)?'★ Favorite':'☆ Favorite'}</button>`;
+function monFavTog(id,ev){if(ev)ev.stopPropagation();const m=monS().find(x=>x.id==id);
+ if(m)m.fav=m.fav===false;else{const f=monFavS();if(f[id])delete f[id];else{const o=monGet(id);if(!o)return;f[id]=JSON.parse(JSON.stringify(o))}}
+ save();monList();if($('mpl'))mpList();const b=$('mvfav');if(b)b.outerHTML=monFavBtn(id)}
+const M_TYPES=['Humanoid','Beast','Undead','Monstrosity','Fiend','Dragon','Elemental','Giant','Aberration','Construct','Fey','Ooze','Plant','Celestial'];
+const mType=m=>{const t=String(m.meta||'').toLowerCase();return M_TYPES.find(x=>t.includes(x.toLowerCase()))||''};
+
+/* ---------- “Add monsters” window: search, categories, favorites ---------- */
+let mpCat='all',mpQ='',mpR=[],mpBusy=false,mpT=null,mpKey='';
+function mpOpen(){mpQ='';mpR=[];mpKey='';mpCat=monFavs().length?'fav':'all';
+ modal(`<div class="mp"><h3>🐉 Add monsters</h3><input id="mpq" type="search" placeholder="🔍 Search (goblin, skeleton, harpy…)" aria-label="Search monsters" oninput="mpSearch(this.value)"><div class="mpcats" id="mpcats" role="tablist" aria-label="Category"></div><div id="mpl" class="mpl"></div><p class="mpf"><button type="button" onclick="closeM();monEdit()">+ New monster</button><button type="button" class="x" onclick="closeM()">Close</button></p></div>`,620);
+ mpCats();mpList()}
+function mpCats(){const e=$('mpcats');if(!e)return;e.innerHTML=[['fav','★ Favorites'],['all','All'],['mine','Yours'],...M_TYPES.map(t=>[t,t])].map(([k,l])=>`<button type="button" role="tab" class="mpc${mpCat===k?' on':''}" aria-selected="${mpCat===k}" onclick="mpSet('${k}')">${l}</button>`).join('')}
+function mpSet(k){mpCat=k;mpCats();mpList();mpFetch()}
+function mpSearch(q){mpQ=q;mpList();clearTimeout(mpT);mpT=setTimeout(mpFetch,350)}
+function mpFetch(){const q=mpQ.trim(),ty=M_TYPES.includes(mpCat)?mpCat:'';if(q.length<2&&!ty){mpR=[];mpBusy=false;mpList();return}
+ const key=q+'|'+ty;if(key===mpKey)return;mpKey=key;mpBusy=true;mpList();
+ (async()=>{try{const j=await(await fetch('https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=60'+(q.length>=2?'&search='+encodeURIComponent(q):'')+(ty?'&type='+encodeURIComponent(ty.toLowerCase()):''))).json();if(mpKey!==key)return;mpR=(j.results||[]).map(o5map)}catch(e){if(mpKey===key)mpR=null}if(mpKey===key){mpBusy=false;mpList()}})()}
+function mpPool(){const all=[],seen=new Set(),add=m=>{const k=m.n.toLowerCase();if(seen.has(k))return;seen.add(k);all.push(m)};
+ monFavs().forEach(add);monS().forEach(add);MON0.forEach(add);(mpR||[]).forEach(add);return all}
+function mpList(){const el=$('mpl');if(!el)return;const q=mpQ.trim().toLowerCase();
+ let a=mpPool().filter(m=>!q||m.n.toLowerCase().includes(q));
+ if(mpCat==='fav')a=a.filter(m=>monIsFav(m.id));else if(mpCat==='mine')a=a.filter(m=>monS().some(x=>x.id==m.id));else if(mpCat!=='all')a=a.filter(m=>mType(m)===mpCat);
+ a.forEach(m=>monCache[m.id]=m);
+ const row=m=>`<div class="mon">${monStar(m.id)}<button type="button" class="monb" onclick="closeM();monView('${m.id}')"><b>${esc(m.n)}</b><small>${[mType(m),m.cr?'CR '+esc(m.cr):'','AC '+m.ac,'HP '+m.hp].filter(Boolean).join(' · ')}</small></button><span class="monq"><input type="number" min="1" max="20" value="1" id="mpn_${m.id}" aria-label="How many ${esc(m.n)}"><button type="button" class="ptyadd" title="Add to initiative" onclick="mpAdd('${m.id}')">+ ⚔</button></span></div>`;
+ const note=mpBusy?'<div class="sne">Searching… <span class="spin">…</span></div>':mpR===null?'<div class="sne">The monster database couldn’t be reached. Your favorites and your own monsters still work.</div>':'';
+ el.innerHTML=a.map(row).join('')+(note||(!a.length?`<div class="sne">${mpCat==='fav'?'No favorites yet. Tap ☆ on a monster to keep it here. Monsters you create are saved here automatically.':'Nothing here yet. Try a search.'}</div>`:''))}
+function mpAdd(id){const n=Math.max(1,Math.min(20,+(($('mpn_'+id)||{}).value)||1));closeM();monToInit(id,n)}
+
+/* ---------- NPCs ---------- */
+const npcS=()=>{if(!Array.isArray(S.npc))S.npc=[];return S.npc};
+const NPC_ATT=['Friendly','Indifferent','Hostile'];
+const NPC_F=[['look','Looks'],['voice','Voice & habits'],['pers','Personality'],['want','Wants'],['bond','Cares about'],['secret','Flaw or secret'],['know','Knows'],['notes','DM notes']];
+function npcAsMon(id){const n=npcS().find(x=>x.id==id);if(!n)return null;return Object.assign({},n,{isNpc:1,src:'npc',meta:[n.race||'Humanoid',n.role].filter(Boolean).join(' · ')})}
+let npQ='';
+function npcTab(){const b=$('dmnpc');if(!b)return;if(!$('npl'))b.innerHTML=`<h3>NPCs</h3><div class="monh"><input id="npq" type="search" placeholder="🔍 Search NPCs" aria-label="Search NPCs" value="${esc(npQ)}" oninput="npQ=this.value;npcList()"><button type="button" onclick="npcEdit()">+ New</button></div><div id="npl"></div>`;npcList()}
+const npcSub=n=>[n.role,n.race,n.loc].filter(Boolean).map(esc).join(' · ')||'—';
+const npcDot=n=>`<i class="npdot a-${String(n.att||'Indifferent').toLowerCase()}" title="${esc(n.att||'Indifferent')}"></i>`;
+function npcRows(onAdd){const q=npQ.trim().toLowerCase(),a=npcS().filter(n=>!q||[n.n,n.role,n.race,n.loc].join(' ').toLowerCase().includes(q));
+ return a.map(n=>`<div class="mon"><button type="button" class="monb" onclick="${onAdd?'closeM();':''}npcView('${n.id}')"><b>${npcDot(n)}${esc(n.n||'Unnamed')}</b><small>${npcSub(n)}</small></button><button type="button" class="ptyadd" title="Add to initiative" onclick="${onAdd?'closeM();':''}monToInit('${n.id}',1)">+ ⚔</button></div>`).join('')}
+function npcList(){const el=$('npl');if(!el)return;el.innerHTML=npcRows(0)||`<div class="sne">${npcS().length?'No NPC matches.':'No NPCs yet. Tap “+ New” to create one: who they are, how they talk, what they want, and their stats.'}</div>`}
+function npPick(){npQ='';modal(`<div class="mp"><h3>🧙 Add an NPC</h3><input type="search" placeholder="🔍 Search NPCs" aria-label="Search NPCs" oninput="npQ=this.value;$('npkl').innerHTML=npcRows(1)||'<div class=sne>No NPC matches.</div>'"><div id="npkl" class="mpl">${npcRows(1)||'<div class="sne">No NPCs yet.</div>'}</div><p class="mpf"><button type="button" onclick="closeM();npcEdit()">+ New NPC</button><button type="button" class="x" onclick="closeM()">Close</button></p></div>`,560)}
+function npcView(id){const n=npcS().find(x=>x.id==id),m=n?npcAsMon(id):monGet(id);if(!m)return;
+ const rows=NPC_F.filter(([k])=>String(m[k]||'').trim()).map(([k,l])=>`<div class="npvr"><b>${l}</b><span>${esc(m[k])}</span></div>`).join('');
+ modal(`<div class="npv"><h3>${npcDot(m)}${esc(m.n||'Unnamed')}</h3><div class="npvs">${npcSub(m)}<span class="npatt a-${String(m.att||'Indifferent').toLowerCase()}">${esc(m.att||'Indifferent')}</span></div>${rows?`<div class="npvp">${rows}</div>`:''}${monBlock(Object.assign({},m,{n:m.tplN||'Stats',meta:''}))}</div><p class="monact"><button type="button" class="x" onclick="closeM();monToInit('${id}',1)">+ ⚔ Initiative</button>${n?`<button type="button" onclick="npcEdit('${id}')">✏ Edit</button><button type="button" onclick="npcDup('${id}')">⧉ Copy</button><button type="button" class="x" onclick="npcDel('${id}')">Delete</button>`:''}<button type="button" onclick="closeM()">Close</button></p>`,580)}
+function npcIdea(k){const e=$('nf_'+k),L=NPC_I[k];if(!e||!L)return;let v;do{v=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&v===e.value);e.value=v}
+function npcTpl(k){const t=NPC_T.find(x=>x.k===k);if(!t)return;['ac','acn','hp','hpd','spd','cr','skills','saves','senses','traits','actions','reactions'].forEach(f=>{const e=$('nf_'+f);if(e)e.value=t[f]??''});t.ab.forEach((v,i)=>{const e=$('nf_ab'+i);if(e)e.value=v})}
+function npcEdit(id){const nw=!id,n=nw?{att:'Indifferent',tpl:'commoner'}:npcS().find(x=>x.id==id);if(!n)return;const t=nw?NPC_T[0]:n;
+ const fld=(k,l,cls,big)=>`<div class="${cls||''}"><label for="nf_${k}">${l}</label><span class="npi">${big?`<textarea id="nf_${k}" rows="2">${esc(n[k]??'')}</textarea>`:`<input id="nf_${k}" value="${esc(n[k]??'')}"${k==='race'?' list="npraces"':''}>`}${NPC_I[k]?`<button type="button" class="npd" onclick="npcIdea('${k}')" title="Give me an idea" aria-label="Idea for ${l}">🎲</button>`:''}</span></div>`;
+ const st=(k,l,num,cls)=>`<div class="${cls||''}"><label for="nf_${k}">${l}</label><input id="nf_${k}" ${num?'type="number" inputmode="numeric"':''} value="${esc((nw?t[k]:n[k])??'')}"></div>`;
+ modal(`<h3>${nw?'New NPC':'Edit '+esc(n.n||'NPC')}</h3><div class="mfe npe">
+ ${fld('n','Name','w')}${fld('race','Race')}${fld('role','Role / job')}${fld('loc','Where to find them')}
+ <div><label for="nf_att">Attitude</label><select id="nf_att">${NPC_ATT.map(a=>`<option${(n.att||'Indifferent')===a?' selected':''}>${a}</option>`).join('')}</select></div>
+ ${NPC_F.map(([k,l])=>fld(k,l,'w',1)).join('')}
+ <h4 class="w">Stats</h4>
+ <div class="w"><label for="nf_tpl">Start from</label><select id="nf_tpl" onchange="npcTpl(this.value)">${NPC_T.map(x=>`<option value="${x.k}"${(n.tpl||'')===x.k?' selected':''}>${x.n} (CR ${x.cr})</option>`).join('')}</select></div>
+ ${st('ac','Armor Class',1)}${st('acn','Armor notes')}${st('hp','Hit Points',1)}${st('hpd','Hit Dice')}${st('spd','Speed')}${st('cr','Challenge (CR)')}
+ <div class="w mfab">${AB.map((a,i)=>`<div><label for="nf_ab${i}">${a.toUpperCase()}</label><input id="nf_ab${i}" type="number" inputmode="numeric" value="${((nw?t.ab:n.ab)||[])[i]??10}"></div>`).join('')}</div>
+ ${st('saves','Saving Throws',0,'w')}${st('skills','Skills',0,'w')}${st('senses','Senses',0,'w')}${st('lang','Languages',0,'w')}
+ ${['traits','actions','reactions'].map(k=>`<div class="w"><label for="nf_${k}">${{traits:'Traits',actions:'Actions',reactions:'Reactions'}[k]} <small>(one per line: “Name. text”)</small></label><textarea id="nf_${k}" rows="3">${esc((nw?t[k]:n[k])??'')}</textarea></div>`).join('')}
+ </div><datalist id="npraces">${NPC_I.race.map(r=>`<option value="${r}">`).join('')}</datalist>
+ <p style="text-align:center"><button type="button" onclick="npcSave('${id||''}')">Save</button> <button type="button" class="x" onclick="closeM()">Cancel</button></p>`,640);
+ setTimeout(()=>{const e=$('nf_n');if(e&&!e.value)e.focus()},0)}
+function npcSave(id){const nm=($('nf_n').value||'').trim();if(!nm){$('nf_n').focus();return}const a=npcS();let n=id?a.find(x=>x.id==id):null;if(!n){n={id:'npc'+uid()};a.push(n)}
+ ['n','race','role','loc','acn','hpd','spd','cr','saves','skills','senses','lang','traits','actions','reactions'].concat(NPC_F.map(f=>f[0])).forEach(k=>{const e=$('nf_'+k);if(e)n[k]=e.value.trim()});
+ n.att=$('nf_att').value;n.tpl=$('nf_tpl').value;const t=NPC_T.find(x=>x.k===n.tpl);n.tplN=t?t.n:'';n.ac=+$('nf_ac').value||10;n.hp=Math.max(1,+$('nf_hp').value||1);n.ab=AB.map((x,i)=>+$('nf_ab'+i).value||10);
+ save();closeM();npcList();npcView(n.id)}
+function npcDup(id){const n=npcS().find(x=>x.id==id);if(!n)return;const c=Object.assign(JSON.parse(JSON.stringify(n)),{id:'npc'+uid(),n:(n.n||'NPC')+' (copy)'});npcS().push(c);save();npcList();npcEdit(c.id)}
+function npcDel(id){const a=npcS(),i=a.findIndex(x=>x.id==id);if(i<0)return;if(!cfm('Delete '+(a[i].n||'this NPC')+'?',()=>npcDel(id),'Delete'))return;a.splice(i,1);save();closeM();npcList()}
+
+/* ---------- help ---------- */
+{const k=HELP.findIndex(x=>x[1]=='DM Mode'),cat=k>=0?HELP[k][0]:'app';
+ HELP.splice(k+1,0,[cat,'Start battle','In a campaign the DM taps 🎲 Ask: every player gets a box to type their initiative, and the order shows at the top of their screen (names only). The DM can also type a player’s number in the tracker; that player’s box closes by itself. When everyone is in, the DM taps ⚔ Start: players are asked to switch to Battle Mode, and each one gets “It’s your turn” when their turn comes. Only the DM moves turns and rounds.','The game master asks everyone for a number, then shouts “Fight!”. Everyone sees who goes first, and the app tells you when it’s your turn.','initiative ask start battle turn order'],
+  [cat,'NPCs','DM Mode → 🧙 NPCs: create people for your world. Name, race, job, where to find them and their attitude, plus looks, voice, personality, what they want, what they care about, a flaw or secret, and what they know. The 🎲 next to a field gives an idea. Pick a stat block to start from (Commoner, Guard, Priest, Mage…) and change anything. “+ ⚔” adds them to initiative, here or from the tracker.','Make the people your heroes meet: the shopkeeper, the guard, the sneaky spy. Each one gets a face, a voice and a secret.','npc character people shopkeeper villain'],
+  [cat,'Favorite monsters','Tap ☆ next to a monster to keep it in ★ Favorites. Monsters you create go there by themselves. In the tracker, 🐉 Monsters opens a window with search, categories (Humanoid, Undead, Beast…) and your favorites.','Put a star on the monsters you like, so you find them fast next time.','monsters favorite star category']);
+ HE['Start battle']=['התחלת קרב','המנחה מבקש מכולם מספר, ואז צועק "קרב!". כולם רואים מי ראשון, והאפליקציה אומרת לך מתי התור שלך.'];
+ HEN['Start battle']='בקמפיין, הדיאם לוחץ 🎲 Ask: כל שחקן מקבל חלון להקליד את היוזמה, והסדר מופיע בראש המסך שלו (שמות בלבד). הדיאם יכול גם להקליד את המספר של שחקן בטבלה, והחלון של אותו שחקן נסגר לבד. כשכולם בפנים, הדיאם לוחץ ⚔ Start: השחקנים נשאלים אם לעבור ל-Battle Mode, וכל אחד מקבל "It’s your turn" כשמגיע התור שלו. רק הדיאם מעביר תורות וסיבובים.';
+ HE['NPCs']=['דמויות משנה','יוצרים את האנשים שהגיבורים פוגשים: המוכר, השומר, המרגל הערמומי. לכל אחד יש פנים, קול וסוד.'];
+ HEN['NPCs']='DM Mode ← 🧙 NPCs: יוצרים אנשים לעולם. שם, גזע, מקצוע, איפה למצוא אותם ויחס, ובנוסף מראה, קול, אופי, מה הם רוצים, מה חשוב להם, חולשה או סוד, ומה הם יודעים. ה-🎲 ליד שדה נותן רעיון. בוחרים סטטים להתחלה (Commoner, Guard, Priest, Mage…) ומשנים מה שרוצים. "‎+ ⚔" מוסיף ליוזמה, מכאן או מהטבלה.';
+ HE['Favorite monsters']=['מפלצות מועדפות','שמים כוכב על המפלצות שאוהבים, כדי למצוא אותן מהר בפעם הבאה.'];
+ HEN['Favorite monsters']='לוחצים ☆ ליד מפלצת כדי לשמור אותה ב-★ Favorites. מפלצות שיוצרים נכנסות לשם לבד. בטבלת היוזמה, 🐉 Monsters פותח חלון עם חיפוש, קטגוריות (Humanoid, Undead, Beast…) והמועדפים.'}
+
+/* ---------- start-up ---------- */
+const _cbDraw49=cbDraw;cbDraw=function(){_cbDraw49.apply(this,arguments);rdBar()};
+if(dmCamp41()&&!dmS().on){const d=dmS();d.on=true;d.bm=false;save();bmApply();dmApply()}
+selDM();try{cbDraw()}catch(e){}clOrderBar();
+
+/* ===== v50: my campaigns (saved list, switch, end session, leave) · test campaign ===== */
+
+/* ---------- saved campaigns ---------- */
+const dmFresh=()=>({cb:[],rd:1,turn:0,on:false,tab:'init',party:[]});
+const campS=()=>{if(!Array.isArray(S.camps))S.camps=[];return S.camps};
+function campAll(){const c=CL(),L=campS();if(c.code&&!c.test&&!L.some(x=>x.code===c.code))L.push(JSON.parse(JSON.stringify(c)));return L.map(x=>x.code===c.code&&!c.test?c:x)}
+function campStash(){const c=CL();if(c.test)return;
+ if(c.code){if(c.dm){const d=dmS();c.dmState=JSON.parse(JSON.stringify(Object.assign({},d,{on:false,bm:false})))}
+  const L=campS(),i=L.findIndex(x=>x.code===c.code),cp=JSON.parse(JSON.stringify(c));if(i<0)L.push(cp);else L[i]=cp}
+ else S.dmSolo=JSON.parse(JSON.stringify(dmS()))}
+function clRuntimeReset(){Object.keys(clLast).forEach(k=>delete clLast[k]);clInitLast='';clTK='';clAskShown=0;clPopQ=[];['clap','clpop','clob','clnow'].forEach(id=>{const e=$(id);if(e)e.remove()})}
+function campNew(){campStash();S.cloud={};S.dm=dmFresh();clRuntimeReset()}
+function campOpen(code){const c=CL();if(c.code===code)return;campStash();const t=campS().find(x=>x.code===code);if(!t)return;
+ S.cloud=JSON.parse(JSON.stringify(t));const n=CL();n.last=Date.now();clRuntimeReset();
+ if(n.dm){S.dm=Object.assign(dmFresh(),n.dmState||{});S.dm.on=true;S.dm.bm=false}
+ else{S.dm=dmFresh();const id=Object.keys(n.push).find(x=>chOf(x));if(id)S.cur=id}
+ save();draw();bmApply();dmApply();try{cbDraw()}catch(e){}clStart();clTick();clDraw();bsToast('📜 '+(n.name||'Campaign')+(n.dm?' · DM':''))}
+function campLeave(code){const L=campS(),c=CL(),x=code===c.code?c:L.find(y=>y.code===code);if(!x)return;
+ if(x.dm&&confirm('You are the DM of “'+(x.name||'this campaign')+'”. Without a backup you cannot get it back.\n\nBack up now?'))bkAll();
+ if(!confirm('Leave “'+(x.name||'this campaign')+'”?\n\nIt is removed from your list. '+(x.dm?'':'You can join again with the code. ')+'Your characters stay on this device.'))return;
+ S.camps=L.filter(y=>y.code!==code);
+ if(code===c.code){S.cloud={};S.dm=Object.assign(dmFresh(),S.dmSolo||{});S.dm.on=false;clRuntimeReset()}
+ save();draw();bmApply();dmApply();try{cbDraw()}catch(e){}clTab='camps';clDraw();clUI()}
+function campRename(code){const c=CL(),x=code===c.code?c:campS().find(y=>y.code===code);if(!x)return;const n=prompt('Name on this device',x.name||'');if(n===null||!n.trim())return;x.name=n.trim().slice(0,60);save();clDraw()}
+function campCopy(code){try{navigator.clipboard.writeText(clFmt(code));bsToast('Code copied')}catch(e){prompt('Campaign code',clFmt(code))}}
+function campMore(code){const e=$('cmpm_'+code);if(e)e.hidden=!e.hidden}
+/* DM: end the session */
+function campEnd(){const c=CL();if(!c.code||!c.dm)return;if(!cfm('End this session?\n\nThe fight and initiative are cleared, and players get a message.',()=>campEnd(),'End session'))return;
+ const d=dmS();d.cb=[];d.rd=1;d.turn=0;d.ask=0;d.bs=0;d.sess=Date.now();c.last=Date.now();save();try{cbDraw()}catch(e){}clTick();cbSheetClose();
+ snOpen=true;snTab='group';snDraw();setTimeout(()=>{const r=$('cl_rc');if(r)r.checked=true;const t=$('cl_nt');if(t){t.placeholder='Previously on… what happened this session?';t.focus()}},80);
+ bsToast('🌙 Session ended')}
+let clForm='';
+const campRole=x=>{if(x.dm)return 'DM';const id=Object.keys(x.push||{}).find(k=>chOf(k));return 'Player'+(id?' · '+esc(chOf(id).v.name||'Unnamed'):'')};
+const campDate=t=>t?new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+function campHtml(){const c=CL();
+ if(c.test)return '<div class="sne">You are in the 🧪 test campaign. Exit it (top of the screen) to see your campaigns.</div>';
+ const L=campAll().slice().sort((a,b)=>(b.code===c.code)-(a.code===c.code)||(+b.last||0)-(+a.last||0));
+ const card=x=>{const act=x.code===c.code,np=Object.keys(x.ros||{}).length,info=[act?'Open now':'',x.dm?np+' player'+(np===1?'':'s'):'',x.last?'Last played '+campDate(x.last):''].filter(Boolean).join(' · ');
+  return `<div class="cmp${act?' act':''}"><div class="cmph"><b>${esc(x.name||'Campaign')}</b><span class="cmpr ${x.dm?'dm':'pl'}">${campRole(x)}</span></div>${info?`<small>${info}</small>`:''}
+  <div class="cmpb">${act?`${x.dm?'<button type="button" onclick="clShare()">📨 Invite</button><button type="button" onclick="campEnd()">🌙 End session</button>':'<button type="button" onclick="clGo(\'party\')">👥 Party</button>'}`:`<button type="button" class="cmpgo" onclick="campOpen('${x.code}')">Switch to this campaign</button>`}<button type="button" class="cmpmb" onclick="campMore('${x.code}')" aria-label="More">⋯</button></div>
+  <div class="cmpm" id="cmpm_${x.code}" hidden>${x.dm?`<button type="button" onclick="campCopy('${x.code}')">Copy code ${clFmt(x.code)}</button>`:''}<button type="button" onclick="campRename('${x.code}')">Rename</button><button type="button" class="x" onclick="campLeave('${x.code}')">Leave</button></div></div>`};
+ const own=S.chars.filter(x=>!String(x.id).startsWith('cl_'));
+ const create=`<div class="clcard"><h4>Create a campaign</h4><input id="cl_name" maxlength="60" placeholder="Campaign name (e.g. Sands of Doom)"><div class="clrow"><button type="button" onclick="clCreate()">Create</button><button type="button" class="x" onclick="clForm='';clDraw()">Cancel</button></div></div>`;
+ const join=`<div class="clcard"><h4>Join a campaign</h4><input id="cl_code" maxlength="9" autocapitalize="characters" autocomplete="off" placeholder="Campaign code" style="text-transform:uppercase;letter-spacing:.12em"><input id="cl_me" maxlength="40" placeholder="Your name" value="${esc(c.me||S.meName||'')}"><label for="cl_ch" class="cllb">Play as</label><select id="cl_ch">${own.map(x=>`<option value="${x.id}"${x.id==S.cur?' selected':''}>${esc(x.v.name||'Unnamed')}</option>`).join('')}</select><div class="clrow"><button type="button" onclick="clJoin()">Join</button><button type="button" class="x" onclick="clForm='';clDraw()">Cancel</button></div></div>`;
+ return (L.length?L.map(card).join(''):'<div class="sne">No campaigns yet. Create one as the DM, or join a friend’s with their code.</div>')+
+  (clForm==='create'?create:clForm==='join'?join:`<div class="cmpnew"><button type="button" onclick="clForm='create';clDraw();setTimeout(()=>{const e=$('cl_name');if(e)e.focus()},30)">＋ Create</button><button type="button" onclick="clForm='join';clDraw();setTimeout(()=>{const e=$('cl_code');if(e)e.focus()},30)">↪ Join</button></div>`)+clBkHtml()}
+
+/* ---------- test campaign (local only, nothing is sent) ---------- */
+const TB=[['Zara','Rogue','Elf','17','16'],['Bolt','Fighter','Dwarf','12','10'],['Mira','Cleric','Human','10','12']];
+const testBtn=()=>CL().test?'<p class="dmbt"><button type="button" class="x" onclick="closeM();testExit()">Exit test campaign</button></p>':pwOk()?'<p class="dmbt"><button type="button" onclick="testOpen()">🧪 Open test campaign</button></p>':'<div class="tstpw"><label for="tspw">🧪 Test campaign</label><input id="tspw" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password for the test campaign" onkeydown="if(event.key===\'Enter\')testPw()"><button type="button" onclick="testPw()">Open</button><p id="tspe" class="dmpe" role="alert"></p></div>';
+function testOpen(){if(!pwOk()||CL().test)return;closeM();
+ try{localStorage.fdTestBak=JSON.stringify(S)}catch(e){bsToast('Not enough room to start a test');return}
+ campStash();const own=(C()&&!String(C().id).startsWith('cl_'))?C():S.chars.find(x=>!String(x.id).startsWith('cl_'));
+ const ros={};TB.forEach(([n,cls,race,dex,ac],k)=>{const id='cl_tbot'+(k+1);let ch=chOf(id);if(!ch){ch=blank();S.chars.push(ch)}ch.id=id;ch._cloud='tbot'+(k+1);
+  Object.assign(ch.v,{name:n,cls,race,lvl:'5',dex,ac,mhp:'38',hp:'38'});ros['tbot'+(k+1)]=clSum(ch)});
+ S.cloud={code:'TESTTEST',name:'Test campaign',dm:true,test:1,me:'DM',own:own?own.id:'',push:{},ros,known:{},notes:[],msgs:[],tok:{}};
+ S.dm=Object.assign(dmFresh(),{on:true,party:['cl_tbot1','cl_tbot2','cl_tbot3'].concat(own?[own.id]:[])});clRuntimeReset();
+ save();draw();bmApply();dmApply();try{cbDraw()}catch(e){}testBar();bsToast('🧪 Test campaign: Zara, Bolt and Mira joined')}
+function testExit(){const b=localStorage.fdTestBak;if(!b){const c=CL();if(c.test){S.cloud={};save()}location.reload();return}
+ try{S=JSON.parse(b)}catch(e){}_save0();localStorage.removeItem('fdTestBak');location.reload()}
+function testView(v){const c=CL();if(!c.test||(v==='pl')===!c.dm)return;const d=dmS();
+ if(v==='pl'){c.dm=false;c.push=c.own?{[c.own]:1}:{};if(c.own)S.cur=c.own;d.on=false;clAskShown=0;clTK=''}
+ else{c.dm=true;c.push={};d.on=true;d.bm=false;['clap','clpop','clnow'].forEach(id=>{const e=$(id);if(e)e.remove()});clPopQ=[]}
+ save();draw();bmApply();dmApply();try{cbDraw()}catch(e){}testSync();testBar()}
+function testNext(){const c=CL();if(!c.test)return;c.dm=true;try{turn(1)}finally{c.dm=false}testSync()}
+function testSync(){const c=CL();if(!c.test)return;const d=dmS(),own=c.own;let ch=0;
+ if(+d.ask&&!(+d.bs>=+d.ask)){const now=Date.now();[1,2,3].forEach(k=>{const id='cl_tbot'+k,b=chOf(id);if(!b||now-d.ask<1200*k)return;let e=d.cb.find(x=>x.pc===id);if(e&&+e.ia===+d.ask)return;
+  const n=Math.floor(Math.random()*20)+1+chIni(b);if(e){e.i=n;e.ia=d.ask}else{e={n:'',t:'PC',i:n,pc:id,ia:d.ask};cbPull(e);d.cb.push(e)}ch=1;if(c.dm)bsToast('🎲 '+b.v.name+': '+n)})}
+ const o=chOf(own);if(o&&o.initRoll&&+d.ask&&+o.initRoll.a===+d.ask&&!d.cb.some(x=>x.pc===own&&+x.ia===+d.ask)){let e=d.cb.find(x=>x.pc===own);const n=+o.initRoll.n||0;if(e){e.i=n;e.ia=d.ask}else{e={n:'',t:'PC',i:n,pc:own,ia:d.ask};cbPull(e);d.cb.push(e)}ch=1}
+ if(ch)cbSort();
+ const s=clInitState();s.list.forEach((e,k)=>{const x=d.cb[k];if(x&&x.pc===own)e.pc=own});c.init=s;
+ if(!c.dm){clAskCheck();clTurnCheck()}clStat('ok');testBar()}
+function testRpc(fn,a){const c=CL(),at=new Date().toISOString(),id=Date.now();
+ if(fn==='fd_add_note')c.notes.push({id,author:a.p_author||'DM',kind:a.p_kind,body:a.p_body,at,mine:1});
+ else if(fn==='fd_del_note')c.notes=c.notes.filter(n=>n.id!==a.p_id);
+ else if(fn==='fd_send_msg'){const m={id,author:a.p_author||'',body:a.p_body,at,mine:1};if(a.p_to_dm)m.to_dm=true;if(a.p_to_char)m.to_char=a.p_to_char;c.msgs.push(m);c.mid=id}
+ _save0();return Promise.resolve({})}
+let testKey='';
+function testBar(){const c=CL();let b=$('tstbar');if(!c.test){if(b)b.remove();return}const pl=!c.dm,k=pl+'';if(b&&k===testKey)return;testKey=k;
+ if(!b){document.body.insertAdjacentHTML('afterbegin','<div id="tstbar" class="tstbar" role="region" aria-label="Test campaign"></div>');b=$('tstbar')}
+ b.innerHTML=`<span class="tstl">🧪 <span class="lg">Test campaign · nothing is sent</span><span class="sh">Test</span></span><span class="tstseg" role="radiogroup" aria-label="View as"><button type="button" role="radio" aria-checked="${!pl}" class="${pl?'':'on'}" onclick="testView('dm')">DM</button><button type="button" role="radio" aria-checked="${pl}" class="${pl?'on':''}" onclick="testView('pl')">Player</button></span>${pl?'<button type="button" class="tstb" onclick="testNext()" title="Next turn (as the DM)">⏭ <span class="lg">Next turn</span></button>':''}<button type="button" class="tstb x" onclick="testExit()">Exit</button>`}
+setInterval(()=>{if(!window.__snOnly&&S.cloud&&S.cloud.test&&!document.hidden)testSync()},1500);
+
+/* ---------- help ---------- */
+{const k=HELP.findIndex(x=>x[1]=='Start battle'),cat=k>=0?HELP[k][0]:'app';
+ HELP.splice(k+1,0,[cat,'My campaigns','☁ Campaign → 📜 Campaigns lists every campaign you created or joined, with your role (DM, or Player and the character you play). One is open at a time; “Switch to this campaign” opens another (DM Mode for yours, your character for the others). ＋ Create and ↪ Join add new ones; when you join, you pick the character you play. The DM’s 🌙 End session clears the fight, tells the players, and opens “Previously on…” for a short recap. ⋯ has Copy code, Rename and Leave.','All your adventures in one list. Tap one to jump in.','campaign switch join create leave end session'],
+  [cat,'Test campaign','For trying things out: ? → 🔒 → password → 🧪 Open test campaign. A fake campaign opens on this device only, with three test players (Zara, Bolt and Mira) who answer initiative by themselves. The yellow bar on top switches between the DM view and the Player view, so you can see what the players see; “Next turn” moves the turn while you watch as a player. Exit puts everything back exactly as it was.','A pretend game to practise with, with pretend friends.','test demo practice fake']);
+ HE['My campaigns']=['הקמפיינים שלי','כל ההרפתקאות שלך ברשימה אחת. לוחצים על אחת וקופצים פנימה.'];
+ HEN['My campaigns']='☁ Campaign ← 📜 Campaigns מציג את כל הקמפיינים שיצרת או שהצטרפת אליהם, עם התפקיד שלך (DM, או Player והדמות). רק אחד פתוח בכל פעם; "Switch to this campaign" פותח אחר (DM Mode בקמפיין שלך, הדמות שלך באחרים). ＋ Create ו-↪ Join מוסיפים חדשים; בהצטרפות בוחרים דמות. 🌙 End session של הדיאם מנקה את הקרב, מודיע לשחקנים ופותח "Previously on…" לסיכום קצר. ב-⋯ יש Copy code, Rename ו-Leave.';
+ HE['Test campaign']=['קמפיין ניסיון','משחק מדומה להתאמן בו, עם חברים מדומים.'];
+ HEN['Test campaign']='לבדיקות: ? ← 🔒 ← סיסמה ← 🧪 Open test campaign. נפתח קמפיין מדומה רק במכשיר הזה, עם שלושה שחקני ניסיון (Zara, Bolt ו-Mira) שעונים ליוזמה לבד. הפס הצהוב למעלה עובר בין תצוגת DM לתצוגת Player, כדי לראות מה השחקנים רואים; "Next turn" מעביר תור כשאתה צופה כשחקן. Exit מחזיר הכל בדיוק כמו שהיה.'}
+
+/* ---------- start-up ---------- */
+{const c=CL();if(c.test&&!localStorage.fdTestBak){}if(!c.test&&localStorage.fdTestBak)localStorage.removeItem('fdTestBak');if(c.test)testBar();if(c.code&&!c.test)campAll()}
+
+/* ===== v51: in-app windows · notes rework · campaign rules · Vows & Beliefs ===== */
+
+/* ---------- in-app windows (the browser’s own pop-ups are blocked in some apps) ---------- */
+const brx=t=>esc(t).replace(/\n/g,'<br>');
+function uiAsk(msg,onOk,ok,cancel){clPop(`<p class="uim">${brx(msg)}</p><div class="clpopb"><button type="button" onclick="clPopClose();uiDo()">${ok||'OK'}</button><button type="button" class="x" onclick="clPopClose();uiNo()">${cancel||'Cancel'}</button></div>`);uiQ.push([onOk,null])}
+function uiAsk2(msg,onYes,onNo,yes,no){clPop(`<p class="uim">${brx(msg)}</p><div class="clpopb"><button type="button" onclick="clPopClose();uiDo()">${yes||'Yes'}</button><button type="button" class="x" onclick="clPopClose();uiNo()">${no||'No'}</button></div>`);uiQ.push([onYes,onNo])}
+let uiQ=[];function uiDo(){const f=uiQ.shift();if(f&&f[0])f[0]()}function uiNo(){const f=uiQ.shift();if(f&&f[1])f[1]()}
+function uiInfo(msg){clPop(`<p class="uim">${brx(msg)}</p><div class="clpopb"><button type="button" onclick="clPopClose()">OK</button></div>`)}
+function uiCopy(t){clPop(`<p class="uim">Copy this:</p><textarea class="uicp" readonly rows="3" onfocus="this.select()">${esc(t)}</textarea><div class="clpopb"><button type="button" onclick="clPopClose()">Done</button></div>`);setTimeout(()=>{const e=document.querySelector('.uicp');if(e){e.focus();e.select()}},80)}
+function uiText(title,val,onOk){clPop(`<p class="uim">${brx(title)}</p><input class="uitx" value="${esc(val)}" maxlength="60" onkeydown="if(event.key==='Enter'){clPopClose();uiDo()}"><div class="clpopb"><button type="button" onclick="clPopClose();uiDo()">Save</button><button type="button" class="x" onclick="clPopClose();uiNo()">Cancel</button></div>`);
+ let v='';uiQ.push([()=>onOk(v),null]);setTimeout(()=>{const e=document.querySelector('.uitx');if(e){e.focus();e.select();e.oninput=()=>v=e.value;v=e.value}},80)}
+const cfmOK=new Set();
+function cfm(msg,again,ok){if(cfmOK.has(msg)){cfmOK.delete(msg);return true}uiAsk(msg,()=>{cfmOK.add(msg);again()},ok);return false}
+function campLeave(code){const L=campS(),c=CL(),x=code===c.code?c:L.find(y=>y.code===code);if(!x)return;const nm=x.name||'this campaign';
+ const go=()=>uiAsk('Leave “'+nm+'”?\n\nIt is removed from your list. '+(x.dm?'':'You can join again with the code. ')+'Your characters stay on this device.',()=>{
+  S.camps=campS().filter(y=>y.code!==code);
+  if(code===CL().code){S.cloud={};S.dm=Object.assign(dmFresh(),S.dmSolo||{});S.dm.on=false;clRuntimeReset()}
+  save();draw();bmApply();dmApply();try{cbDraw()}catch(e){}clTab='camps';clDraw();clUI()},'Leave');
+ if(x.dm)uiAsk2('You are the DM of “'+nm+'”. Without a backup you cannot get it back.\n\nBack up now?',()=>{bkAll();go()},go,'Back up','Skip');else go()}
+function campRename(code){const c=CL(),x=code===c.code?c:campS().find(y=>y.code===code);if(!x)return;uiText('Name on this device',x.name||'',n=>{if(!n.trim())return;x.name=n.trim().slice(0,60);save();clDraw()})}
+function campCopy(code){try{navigator.clipboard.writeText(clFmt(code)).then(()=>bsToast('Code copied'),()=>uiCopy(clFmt(code)))}catch(e){uiCopy(clFmt(code))}}
+function clCopy(){const c=CL();if(!c.dm)return;campCopy(c.code)}
+function bkUndo(){if(!localStorage.fdDataPrev)return;uiAsk('Go back to the data you had before the last restore?',()=>{const p=localStorage.fdDataPrev;localStorage.fdDataPrev='';try{localStorage.fdData=p}catch(e){}window.__fdRestoring=1;location.reload()})}
+
+/* ---------- campaign: only the DM shares the code ---------- */
+function clSetup(){const c=CL(),own=S.chars.filter(x=>!String(x.id).startsWith('cl_'));
+ return `<div class="clcard"><h4>${esc(c.name||'Campaign')}</h4>${c.dm?`<div class="clcode" aria-label="Campaign code">${clFmt(c.code)}</div><div class="clrow"><button type="button" onclick="clCopy()">Copy code</button><button type="button" onclick="clShare()">Share invite</button></div>`:''}<small>You are ${c.dm?'the <b>DM</b>':'a <b>player</b>'}${!c.dm&&c.me?' · '+esc(c.me):''}</small></div>`+
+ (c.dm&&!own.length?'':`<div class="clcard"><h4>My characters in this campaign</h4>${own.map(x=>`<label class="clck"><input type="checkbox" ${c.push[x.id]?'checked':''} onchange="clTogChar('${x.id}',this.checked)"><span>${esc(x.v.name||'Unnamed')}</span></label>`).join('')}<small>Checked characters sync to the group. Only you can change them.</small></div>`)+clBkHtml()}
+
+/* ---------- test campaign: behind the password ---------- */
+const pwOk=()=>{try{return localStorage[DM41K]==='1'}catch(e){return false}};
+function testPw(){const e=$('tspw');if(!e)return;if(hs41(e.value.trim())===DM41H){try{localStorage[DM41K]='1'}catch(x){}testOpen()}else{$('tspe').textContent='Wrong password.';e.select()}}
+
+/* ---------- notes ---------- */
+SN_COL.Player='#9a4b2c';SN_COL.Place='#2e6f66';['Player','Place'].forEach(t=>{if(!SN_TAGS.includes(t))SN_TAGS.splice(1,0,t)});
+let snAbF='',snAb='';
+function snD(){let d;if(dmS().on){if(!S.snDM||typeof S.snDM!=='object')S.snDM={s:[],n:[],p:[]};d=S.snDM}else{const c=C();if(!c.sn)c.sn={s:[],n:[],p:[]};d=c.sn}
+ if(!d.s.length)d.s.push({id:1,d:Date.now()});if(!d.n)d.n=[];if(!d.p)d.p=[];return d}
+function snNames(){const c=CL(),mine=new Set(Object.keys(c.push||{})),out=new Set();
+ Object.entries(c.ros||{}).forEach(([k,r])=>{if(r&&r.n)out.add(r.n)});
+ try{partyIds().forEach(id=>{if(mine.has(id))return;const ch=chOf(id);if(ch&&ch.v.name)out.add(ch.v.name)})}catch(e){}
+ (snD().n||[]).forEach(n=>{if(n.ab)out.add(n.ab)});if(C()&&C().v.name&&!dmS().on)out.delete(C().v.name);return [...out].sort()}
+const snAboutSel=()=>{const L=snNames();return `<select id="snab" aria-label="About which player" onchange="snAb=this.value"><option value="">About…</option>${L.map(n=>`<option${n===snAb?' selected':''}>${esc(n)}</option>`).join('')}</select>`};
+const snAbChips=()=>{const L=[...new Set(snD().n.filter(n=>n.g==='Player'&&n.ab).map(n=>n.ab))].sort();return L.length?`<div class="snch2 snch3">${['All players'].concat(L).map(n=>{const v=n==='All players'?'':n;return `<button type="button" class="snc${snAbF===v?' on':''}" onclick="snAbF=${JSON.stringify(v).replace(/"/g,'&quot;')};snDraw()">${esc(n)}</button>`}).join('')}</div>`:''};
+function snSetTag(t){snTag=t;const v=($('snin')||{}).value||'';snDraw();const e=$('snin');if(e){e.value=v;e.focus()}}
+function snSetFil(f){snFil=f;snAbF='';if(f!=='All')snTag=f;snDraw()}
+function snAdd(){const e=$('snin'),x=(e&&e.value||'').trim();if(!x)return;const d=snD(),last=d.s[d.s.length-1];
+ if(new Date(last.d).toDateString()!==new Date().toDateString()&&d.n.some(n=>n.s===last.id)){d.s.push({id:Math.max(...d.s.map(s=>s.id))+1,d:Date.now()});if(snView!==0)snView=null}
+ const n={id:Date.now()+Math.random(),t:Date.now(),g:snTag,x,s:snCur()};if(snTag==='Player'&&snAb)n.ab=snAb;d.n.unshift(n);save();snDraw();const f=$('snin');if(f)f.focus()}
+async function snShare(id){const n=snD().n.find(x=>x.id===id),c=CL();if(!n||!c.code)return;
+ try{await clRpc('fd_add_note',{p_code:c.code,p_tok:c.dm?c.dmTok:c.devTok,p_author:c.me||'',p_kind:'note',p_body:'['+n.g+(n.ab?' · '+n.ab:'')+'] '+n.x});n.shr=1;save();snDraw();c.nr=-1;bsToast('👥 Shared with the group');clPull()}catch(e){bsToast(clMsg(e))}}
+function snPop(){const w=window.open(location.href.split('#')[0]+'#notes','_blank');if(!w)uiInfo('The new window was blocked. Allow pop-ups for this page and try again.')}
+const _snToggle51=snToggle;snToggle=function(){if(window.__snOnly){window.close();return}_snToggle51()};
+if(location.hash==='#notes'){window.__snOnly=1;document.body.classList.add('snpage');snOpen=true;if(snTab==='players')snTab='notes';snDraw()}
+window.addEventListener('storage',e=>{if(e.key!=='fdData'||!e.newValue)return;let n;try{n=JSON.parse(e.newValue)}catch(x){return}
+ if(window.__snOnly){S=n;snDraw();return}
+ (n.chars||[]).forEach(nc=>{const ch=chOf(nc.id);if(ch&&nc.sn)ch.sn=nc.sn});if(n.snDM)S.snDM=n.snDM;if(snOpen)snDraw()});
+if(snTab==='players')snTab='notes';
+
+/* ---------- Vows & Beliefs ---------- */
+const VOW_EX=['Never attacks a winged creature','Never robs a grave','Always pays back a debt','Won’t lie to a priest','Never leaves a friend behind','Keeps every promise made under the moon'];
+const vowA=()=>{const c=C();if(!Array.isArray(c.vows))c.vows=[];if(c.vows.some(x=>!x||typeof x!=='object'))c.vows=c.vows.map(x=>typeof x==='string'?{t:'belief',x}:x&&typeof x==='object'?x:{t:'belief',x:''});return c.vows};
+function vowHtml(){const a=vowA();return a.map((t,i)=>`<div class="vowr"><span class="vowi" aria-hidden="true">✦</span><textarea rows="1" aria-label="Vow or belief ${i+1}" placeholder="${esc(VOW_EX[i%VOW_EX.length])}" oninput="vowSet(${i},this.value);grow(this)">${esc(t)}</textarea><button type="button" class="vowx" aria-label="Remove" title="Remove" onclick="vowDel(${i})">×</button></div>`).join('')||'<div class="vowe">What your character believes, swore or will never do.</div>'}
+function vowDraw(){const e=$('vowl');if(e){e.innerHTML=vowHtml();e.querySelectorAll('textarea').forEach(t=>{try{grow(t)}catch(x){}})}}
+function vowAdd(){vowA().push('');save();vowDraw();const l=document.querySelectorAll('#vowl textarea');if(l.length)l[l.length-1].focus()}
+function vowSet(i,v){const a=vowA();if(i in a){a[i]=v;save()}}
+function vowDel(i){const a=vowA();if(!(i in a))return;if(String(a[i]).trim()&&!cfm('Remove “'+String(a[i]).trim().slice(0,60)+'”?',()=>vowDel(i),'Remove'))return;a.splice(i,1);save();vowDraw()}
+const _draw51=draw;draw=function(){_draw51.apply(this,arguments);vowDraw()};
+
+/* ---------- help ---------- */
+{const k=HELP.findIndex(x=>x[1]=='Test campaign'),cat=k>=0?HELP[k][0]:'app';
+ HELP.splice(k+1,0,[cat,'Vows & Beliefs','Under Attacks & Spellcasting: what your character believes, swore, or will never do. “Never attacks a winged creature”, “Never robs a grave”. + Add writes a new line, × removes it.','The rules your hero lives by.','vow belief oath taboo code ideals']);
+ HE['Vows & Beliefs']=['נדרים ואמונות','הכללים שהגיבור שלך חי לפיהם.'];
+ HEN['Vows & Beliefs']='מתחת ל-Attacks & Spellcasting: במה הדמות מאמינה, מה נשבעה ומה לעולם לא תעשה. "לא תוקף יצורים מכונפים", "לא שודד קברים". ‎+ Add מוסיף שורה, × מוחק.'}
+
+/* ===== v52: DM conditions reach the player · Vows & Beliefs types, icons, broken, Battle Mode reminder ===== */
+
+/* ---------- conditions: DM → player ---------- */
+const condDesc=n=>(COND.find(x=>x[0]===n)||['',''])[1];
+function clCondApply(s){const c=CL();if(!s||!s.list)return;let pop=[],gone=[],chg=false;
+ Object.keys(c.push||{}).forEach(id=>{const ch=chOf(id);if(!ch)return;const e=s.list.find(x=>x.pc===id),now=(e&&e.cn||[]).map(x=>x.n),prev=Array.isArray(ch.v.dmc)?ch.v.dmc:[];
+  if(!Array.isArray(ch.v.cond))ch.v.cond=[];const rd={};(e&&e.cn||[]).forEach(x=>{if(x.r!=null)rd[x.n]=x.r});
+  now.filter(n=>!prev.includes(n)).forEach(n=>{if(!ch.v.cond.includes(n))ch.v.cond.push(n);pop.push([ch.v.name,n,rd[n]])});
+  prev.filter(n=>!now.includes(n)).forEach(n=>{const i=ch.v.cond.indexOf(n);if(i>=0)ch.v.cond.splice(i,1);gone.push(n)});
+  if(JSON.stringify(prev)!==JSON.stringify(now)||JSON.stringify(ch.v.dmcr||{})!==JSON.stringify(rd)){ch.v.dmc=now;ch.v.dmcr=rd;chg=true}});
+ if(!chg)return;_save0();try{if(dmS().bm)battleDraw()}catch(e){}
+ pop.forEach(([who,n,r])=>clPop(`<div class="clpopi">${ICO.cond}</div><h3>${esc(n)}</h3><p class="cndwho">The DM put this on ${esc(who||'you')}${r?' · '+r+' round'+(r==1?'':'s'):''}</p>${condDesc(n)?`<p class="cndtx">${esc(condDesc(n))}</p>`:''}<div class="clpopb"><button type="button" onclick="clPopClose()">OK</button></div>`));
+ if(gone.length)bsToast('✓ No longer '+gone.join(', '));try{navigator.vibrate&&pop.length&&navigator.vibrate([60,40,60])}catch(e){}}
+const _clFlow52=clFlow;clFlow=function(){_clFlow52();const c=CL();if(c.code&&!c.dm&&c.init)clCondApply(c.init)};
+const dmTag=n=>{const v=C().v;if(!(v.dmc||[]).includes(n))return '';const r=(v.dmcr||{})[n];return `<span class="bfdm">DM${r?' · '+r+'r':''}</span>`};
+
+/* ---------- icons (drawn, not emoji) ---------- */
+const svI=(p,cls)=>`<svg class="ico ${cls||''}" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICO={
+ belief:svI('<path d="M12 3c.6 2.4 2.6 3.9 3.8 5.6A6 6 0 1 1 7 11.8c.4-1.5 1.4-2.5 2.4-3.2.1 1.6.8 2.7 1.9 3.1C10.8 8.6 11 5.5 12 3Z"/><path d="M12 21v-3"/>','i-belief'),
+ oath:svI('<circle cx="12" cy="9" r="5.2"/><path d="M12 6.6v4.8M9.6 9h4.8"/><path d="M8.6 13.2 7 21l5-2.6 5 2.6-1.6-7.8"/>','i-oath'),
+ taboo:svI('<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>','i-taboo'),
+ fear:svI('<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4Z"/><path d="m12.6 7.4-2 3.6 3 1.4-2 4"/>','i-fear'),
+ broken:svI('<path d="M5 19 11 13M13 11l6-6"/><path d="M9.5 6.5 11 4l2 3-2 1.8M14.5 17.5 13 20l-2-3 2-1.8"/>','i-broken'),
+ cond:svI('<path d="M12 3.5 21 19.5H3Z"/><path d="M12 9.5v4.5M12 16.8v.2"/>','i-cond')};
+const VOW_T=[['belief','Belief','What you believe'],['oath','Oath','A promise you swore'],['taboo','Taboo','Something you will never do'],['fear','Fear','What scares you']];
+
+/* ---------- Vows & Beliefs ---------- */
+function vowHtml(){const a=vowA();return a.map((o,i)=>{const t=VOW_T.find(x=>x[0]===o.t)||VOW_T[0];
+ return `<div class="vowr v-${t[0]}${o.br?' br':''}"><button type="button" class="vowt" onclick="vowType(${i})" title="${t[1]}: ${t[2]}. Tap to change." aria-label="Type: ${t[1]}. Tap to change.">${ICO[t[0]]}<small>${t[1]}</small></button><textarea rows="1" aria-label="${t[1]} ${i+1}" placeholder="${esc(VOW_EX[i%VOW_EX.length])}" oninput="vowSet(${i},this.value);grow(this)">${esc(o.x||'')}</textarea><button type="button" class="vowb2${o.br?' on':''}" onclick="vowBreak(${i})" aria-pressed="${!!o.br}" title="${o.br?'Broken. Tap to restore':'Mark as broken'}" aria-label="${o.br?'Broken. Tap to restore':'Mark as broken'}">${ICO.broken}</button><button type="button" class="vowx" aria-label="Remove" title="Remove" onclick="vowDel(${i})">×</button></div>`}).join('')||'<div class="vowe">What your character believes, swore, will never do, or fears.</div>'}
+function vowSet(i,v){const a=vowA();if(a[i]){a[i].x=v;save()}}
+function vowType(i){const a=vowA();if(!a[i])return;const k=VOW_T.findIndex(x=>x[0]===a[i].t);a[i].t=VOW_T[(k+1)%VOW_T.length][0];save();vowDraw()}
+function vowBreak(i){const a=vowA();if(!a[i])return;a[i].br=a[i].br?0:1;save();vowDraw();try{battleDraw()}catch(e){}if(a[i].br)bsToast('Marked as broken'+(CL().code&&!CL().dm?'. The DM will see it.':''))}
+function vowDel(i){const a=vowA();if(!a[i])return;if(String(a[i].x||'').trim()&&!cfm('Remove “'+String(a[i].x).trim().slice(0,60)+'”?',()=>vowDel(i),'Remove'))return;a.splice(i,1);save();vowDraw()}
+/* Battle Mode: oaths and taboos as a reminder */
+const _bsCard52=bsCard;bsCard=function(){const h=_bsCard52(),L=vowA().filter(o=>(o.t==='oath'||o.t==='taboo')&&String(o.x||'').trim());if(!L.length)return h;
+ const bar=`<div class="bsvow" role="note" aria-label="Your oaths and taboos">${L.map(o=>`<span class="bsv v-${o.t}${o.br?' br':''}">${ICO[o.t]}<span>${esc(o.x)}</span>${o.br?'<em>broken</em>':''}</span>`).join('')}</div>`;
+ const t=document.createElement('div');t.innerHTML=h;const r=t.querySelector('.bsr2');if(!r)return bar+h;r.insertAdjacentHTML('afterend',bar);return t.innerHTML};
+/* DM: party card shows broken vows */
+const _pcCardDm52=pcCardDm;pcCardDm=function(id){const h=_pcCardDm52.apply(this,arguments),ch=chOf(id);if(!ch||!Array.isArray(ch.vows))return h;
+ const br=ch.vows.filter(o=>o&&typeof o==='object'&&o.br&&String(o.x||'').trim());if(!br.length)return h;
+ const t=document.createElement('div');t.innerHTML=h;const root=t.firstElementChild;if(!root)return h;
+ root.insertAdjacentHTML('beforeend',`<div class="pcvow">${ICO.broken}<span>Broke: ${br.map(o=>esc(o.x)).join(' · ')}</span></div>`);return t.innerHTML};
+
+/* ---------- help ---------- */
+{const k=HELP.findIndex(x=>x[1]=='Vows & Beliefs');if(k>=0){HELP[k][2]='Under Attacks & Spellcasting: what your character believes, swore, will never do or fears. Tap the icon to change the type (Belief, Oath, Taboo, Fear). The cracked mark sets a line as broken; in a campaign the DM sees broken vows on your party card. Your Oaths and Taboos also show in Battle Mode, under the round, so you remember them mid-fight.';
+ HEN['Vows & Beliefs']='מתחת ל-Attacks & Spellcasting: במה הדמות מאמינה, מה נשבעה, מה לעולם לא תעשה וממה היא מפחדת. לחיצה על האייקון מחליפה סוג (Belief, Oath, Taboo, Fear). הסימן הסדוק מסמן שורה כשבורה; בקמפיין הדיאם רואה את זה בכרטיס שלך ב-Party. ה-Oaths וה-Taboos מופיעים גם ב-Battle Mode מתחת לסיבוב, כדי לזכור אותם באמצע קרב.'}
+ const j=HELP.findIndex(x=>x[1]=='Start battle'),cat=j>=0?HELP[j][0]:'app';
+ HELP.splice(j+1,0,[cat,'Conditions from the DM','In a campaign, when the DM puts a condition on your character (Poisoned, Prone…) from the initiative tracker, a window tells you what it does, and it shows in Battle Mode → Debuffs with a “DM” tag and the rounds left. When the DM removes it, it goes away for you too.','When the game master says you are poisoned, the app tells you what that means.','condition poisoned prone stunned dm']);
+ HE['Conditions from the DM']=['מצבים מהדיאם','כשהמנחה אומר שהורעלת, האפליקציה מסבירה לך מה זה אומר.'];
+ HEN['Conditions from the DM']='בקמפיין, כשהדיאם שם מצב על הדמות שלך (Poisoned, Prone…) מטבלת היוזמה, קופץ חלון שמסביר מה הוא עושה, והוא מופיע ב-Battle Mode ← Debuffs עם תג "DM" והסיבובים שנשארו. כשהדיאם מוריד אותו, הוא יורד גם אצלך.'}
+
+/* ===== v53: subclasses (phase 1) — SRD 5.1 subclasses in full (CC-BY-4.0), other names with your own features ===== */
+const SUBS={
+ Barbarian:{srd:'Path of the Berserker',f:{3:['Frenzy'],6:['Mindless Rage'],10:['Intimidating Presence'],14:['Retaliation']},more:['Path of the Totem Warrior','Path of the Ancestral Guardian','Path of the Storm Herald','Path of the Zealot','Path of the Beast','Path of Wild Magic']},
+ Bard:{srd:'College of Lore',f:{3:['Bonus Proficiencies (3 skills)','Cutting Words'],6:['Additional Magical Secrets'],14:['Peerless Skill']},more:['College of Valor','College of Glamour','College of Swords','College of Whispers','College of Creation','College of Eloquence']},
+ Cleric:{srd:'Life Domain',f:{1:['Domain Spells (Life)','Bonus Proficiency (heavy armor)','Disciple of Life'],2:['Channel Divinity: Preserve Life'],6:['Blessed Healer'],8:['Divine Strike (+1d8 radiant; 2d8 at 14)'],17:['Supreme Healing']},more:['Knowledge Domain','Light Domain','Nature Domain','Tempest Domain','Trickery Domain','War Domain','Forge Domain','Grave Domain','Order Domain','Peace Domain','Twilight Domain']},
+ Druid:{srd:'Circle of the Land',f:{2:['Bonus Cantrip','Natural Recovery'],3:['Circle Spells (by land)'],6:['Land’s Stride'],10:['Nature’s Ward'],14:['Nature’s Sanctuary']},more:['Circle of the Moon','Circle of Dreams','Circle of the Shepherd','Circle of Spores','Circle of Stars','Circle of Wildfire']},
+ Fighter:{srd:'Champion',f:{3:['Improved Critical (crit on 19–20)'],7:['Remarkable Athlete'],10:['Additional Fighting Style'],15:['Superior Critical (crit on 18–20)'],18:['Survivor']},more:['Battle Master','Eldritch Knight','Arcane Archer','Cavalier','Samurai','Echo Knight','Psi Warrior','Rune Knight']},
+ Monk:{srd:'Way of the Open Hand',f:{3:['Open Hand Technique'],6:['Wholeness of Body'],11:['Tranquility'],17:['Quivering Palm']},more:['Way of Shadow','Way of the Four Elements','Way of the Drunken Master','Way of the Kensei','Way of the Sun Soul','Way of Mercy','Way of the Astral Self']},
+ Paladin:{srd:'Oath of Devotion',f:{3:['Oath Spells (Devotion)','Channel Divinity: Sacred Weapon','Channel Divinity: Turn the Unholy'],7:['Aura of Devotion'],15:['Purity of Spirit'],20:['Holy Nimbus']},more:['Oath of the Ancients','Oath of Vengeance','Oath of Conquest','Oath of Redemption','Oath of Glory','Oath of the Watchers','Oathbreaker']},
+ Ranger:{srd:'Hunter',f:{3:['Hunter’s Prey (Colossus Slayer, Giant Killer or Horde Breaker)'],7:['Defensive Tactics (Escape the Horde, Multiattack Defense or Steel Will)'],11:['Multiattack (Volley or Whirlwind Attack)'],15:['Superior Hunter’s Defense (Evasion, Stand Against the Tide or Uncanny Dodge)']},more:['Beast Master','Gloom Stalker','Horizon Walker','Monster Slayer','Fey Wanderer','Swarmkeeper']},
+ Rogue:{srd:'Thief',f:{3:['Fast Hands','Second-Story Work'],9:['Supreme Sneak'],13:['Use Magic Device'],17:['Thief’s Reflexes']},more:['Assassin','Arcane Trickster','Inquisitive','Mastermind','Scout','Swashbuckler','Phantom','Soulknife']},
+ Sorcerer:{srd:'Draconic Bloodline',f:{1:['Dragon Ancestor','Draconic Resilience'],6:['Elemental Affinity'],14:['Dragon Wings'],18:['Draconic Presence']},more:['Wild Magic','Divine Soul','Shadow Magic','Storm Sorcery','Aberrant Mind','Clockwork Soul']},
+ Warlock:{srd:'The Fiend',f:{1:['Expanded Spells (Fiend)','Dark One’s Blessing'],6:['Dark One’s Own Luck'],10:['Fiendish Resilience'],14:['Hurl Through Hell']},more:['The Archfey','The Great Old One','The Celestial','The Hexblade','The Fathomless','The Genie']},
+ Wizard:{srd:'School of Evocation',f:{2:['Evocation Savant','Sculpt Spells'],6:['Potent Cantrip'],10:['Empowered Evocation'],14:['Overchannel']},more:['School of Abjuration','School of Conjuration','School of Divination','School of Enchantment','School of Illusion','School of Necromancy','School of Transmutation','Bladesinging','War Magic','Chronurgy Magic','Graviturgy Magic','Order of Scribes']},
+ Artificer:{more:['Alchemist','Armorer','Artillerist','Battle Smith']}};
+Object.assign(FD,{
+ 'frenzy':'While raging you can go into a frenzy: for the rest of the rage you can make one melee weapon attack as a bonus action on each of your turns. When the rage ends you gain one level of exhaustion.',
+ 'mindless rage':'While raging you can’t be charmed or frightened. If you were, the effect is paused for the rage.',
+ 'intimidating presence':'Action: frighten one creature you can see within 30 ft (Wisdom save, DC 8 + prof + Cha). You can extend it each turn with your action.',
+ 'retaliation':'When a creature within 5 ft damages you, use your reaction to make one melee weapon attack against it.',
+ 'bonus proficiencies':'You gain proficiency with three skills of your choice. (Life Domain instead: heavy armor.)',
+ 'cutting words':'Reaction when a creature you can see within 60 ft makes an attack, ability check or damage roll: spend a Bardic Inspiration die and subtract the roll from its result.',
+ 'additional magical secrets':'Learn two spells of your choice from any class. They count as bard spells.',
+ 'peerless skill':'When you make an ability check, you can spend a Bardic Inspiration die and add it to the roll.',
+ 'domain spells':'Life Domain spells, always prepared: 1st bless, cure wounds · 3rd lesser restoration, spiritual weapon · 5th beacon of hope, revivify · 7th death ward, guardian of faith · 9th mass cure wounds, raise dead.',
+ 'bonus proficiency':'You gain proficiency with heavy armor.',
+ 'disciple of life':'Your healing spells of 1st level or higher restore extra hit points: 2 + the spell’s level.',
+ 'channel divinity':'Preserve Life (Life): action, restore hit points equal to 5 × your cleric level, split among creatures within 30 ft, none above half their maximum. Sacred Weapon (Devotion): for 1 minute add your Cha modifier to attack rolls with one weapon, and it sheds light. Turn the Unholy (Devotion): fiends and undead within 30 ft must make a Wis save or be turned for 1 minute.',
+ 'blessed healer':'When you cast a healing spell of 1st level or higher on someone else, you regain 2 + the spell’s level hit points.',
+ 'divine strike':'Once on each of your turns, a weapon hit deals an extra 1d8 radiant damage (2d8 at 14th level).',
+ 'supreme healing':'When you would roll dice to restore hit points with a spell, use the highest number for each die.',
+ 'bonus cantrip':'You learn one extra druid cantrip.',
+ 'natural recovery':'Once per long rest, during a short rest, recover spell slots with a combined level up to half your druid level (rounded up), none 6th level or higher.',
+ 'circle spells':'Your land (arctic, coast, desert, forest, grassland, mountain, swamp or Underdark) gives you extra spells, always prepared. Desert: 3rd blur, silence · 5th create food and water, protection from energy · 7th blight, hallucinatory terrain · 9th insect plague, wall of stone.',
+ 'land’s stride':'Nonmagical difficult terrain costs no extra movement, and nonmagical plants don’t slow or hurt you. Advantage on saves against magical plants.',
+ 'nature’s ward':'You can’t be charmed or frightened by elementals or fey, and you’re immune to poison and disease.',
+ 'nature’s sanctuary':'Beasts and plants must make a Wis save to attack you; on a failure they must pick another target.',
+ 'improved critical':'Your weapon attacks score a critical hit on a roll of 19 or 20.',
+ 'remarkable athlete':'Add half your proficiency bonus (rounded up) to Str, Dex and Con checks you aren’t proficient in. Running long jumps go farther by your Str modifier in feet.',
+ 'additional fighting style':'Choose a second Fighting Style.',
+ 'superior critical':'Your weapon attacks score a critical hit on a roll of 18–20.',
+ 'survivor':'At the start of each of your turns, if you have at most half your HP and more than 0, regain 5 + Con modifier HP.',
+ 'open hand technique':'When you hit with a Flurry of Blows attack, add one: the target makes a Dex save or falls prone; or a Str save or is pushed 15 ft; or it can’t take reactions until your next turn.',
+ 'wholeness of body':'Action, once per long rest: regain hit points equal to three times your monk level.',
+ 'tranquility':'At the end of a long rest you gain the effect of a sanctuary spell until your next long rest (DC 8 + Wis + prof).',
+ 'quivering palm':'When you hit, spend 3 ki to set up vibrations. Later, as an action, the target makes a Con save: on a failure it drops to 0 HP; on a success it takes 10d10 necrotic.',
+ 'oath spells':'Devotion spells, always prepared: 3rd protection from evil and good, sanctuary · 5th lesser restoration, zone of truth · 9th beacon of hope, dispel magic · 13th freedom of movement, guardian of faith · 17th commune, flame strike.',
+ 'aura of devotion':'You and friendly creatures within 10 ft can’t be charmed while you’re conscious (30 ft at 18th level).',
+ 'purity of spirit':'You are always under the effect of protection from evil and good.',
+ 'holy nimbus':'Action, once per long rest, for 1 minute: bright light 30 ft; enemies starting their turn in it take 10 radiant; advantage on saves against fiend and undead spells.',
+ 'hunter’s prey':'Choose one: Colossus Slayer (+1d8 once per turn against a wounded creature), Giant Killer (reaction attack against a Large+ creature that attacks you) or Horde Breaker (one extra attack against another creature next to your target).',
+ 'defensive tactics':'Choose one: Escape the Horde (opportunity attacks against you have disadvantage), Multiattack Defense (+4 AC against later attacks from a creature that hit you) or Steel Will (advantage against being frightened).',
+ 'multiattack':'Choose one: Volley (ranged attack against every creature within 10 ft of a point) or Whirlwind Attack (melee attack against every creature within 5 ft).',
+ 'superior hunter’s defense':'Choose one: Evasion, Stand Against the Tide (when a creature misses you, make it hit another creature) or Uncanny Dodge (halve an attack’s damage with your reaction).',
+ 'second-story work':'Climbing costs no extra movement, and running jumps go farther by your Dex modifier in feet.',
+ 'use magic device':'You ignore class, race and level requirements on magic items.',
+ 'thief’s reflexes':'You take two turns in the first round of combat: one at your initiative and one at your initiative − 10.',
+ 'dragon ancestor':'Choose a dragon type; it sets your damage type. You speak Draconic, and you double your proficiency bonus on Cha checks with dragons.',
+ 'draconic resilience':'Your HP maximum rises by 1 per sorcerer level. Without armor, your AC is 13 + Dex modifier.',
+ 'elemental affinity':'When you cast a spell of your dragon’s damage type, add your Cha modifier to one damage roll. Spend 1 sorcery point for resistance to that type for 1 hour.',
+ 'dragon wings':'Bonus action: sprout wings and gain a flying speed equal to your speed.',
+ 'draconic presence':'Action, 5 sorcery points: for 1 minute (concentration), creatures within 60 ft make a Wis save or are charmed or frightened (your choice).',
+ 'expanded spells':'Fiend spells you can learn: 1st burning hands, command · 2nd blindness/deafness, scorching ray · 3rd fireball, stinking cloud · 4th fire shield, wall of fire · 5th flame strike, hallow.',
+ 'dark one’s blessing':'When you bring a hostile creature to 0 HP, you gain temporary hit points equal to your Cha modifier + your warlock level (minimum 1).',
+ 'dark one’s own luck':'Once per short or long rest, add a d10 to an ability check or saving throw, after seeing the roll but before the result.',
+ 'fiendish resilience':'After a short or long rest, choose a damage type: you have resistance to it until you choose another (not from magical or silvered weapons).',
+ 'hurl through hell':'Once per long rest, when you hit a creature, it vanishes to a lower plane and returns at the end of your next turn, taking 10d10 psychic damage if it isn’t a fiend.',
+ 'evocation savant':'Copying evocation spells into your spellbook takes half the gold and time.',
+ 'sculpt spells':'When you cast an evocation spell, choose up to 1 + its level creatures: they automatically succeed on the save and take no damage if they would take half.',
+ 'potent cantrip':'Creatures that succeed on a save against your damaging cantrips still take half damage.',
+ 'empowered evocation':'Add your Int modifier to one damage roll of any wizard evocation spell you cast.',
+ 'overchannel':'When you cast a damaging wizard spell of 1st–5th level, deal maximum damage. Again before a long rest: 2d12 necrotic per spell level to you, rising each time.'});
+BM_CF.push(
+ bmF('mindless rage','Mindless Rage','def','Barbarian · Berserker',FD['mindless rage'],{ac:'Barbarian',sub:'berserker',min:6}),
+ bmF('intimidating presence','Intimidating Presence','act','Barbarian · Berserker',FD['intimidating presence'],{ac:'Barbarian',sub:'berserker',min:10}),
+ bmF('retaliation','Retaliation','rea','Barbarian · Berserker',FD['retaliation'],{ac:'Barbarian',sub:'berserker',min:14}),
+ bmF('cutting words','Cutting Words','rea','Bard · Lore',FD['cutting words'],{ac:'Bard',sub:'college of lore',min:3}),
+ bmF('preserve life','Channel Divinity: Preserve Life','act','Cleric · Life',FD['channel divinity'].split('. Sacred')[0],{ac:'Cleric',sub:'life domain',min:2}),
+ bmF('disciple of life','Disciple of Life','def','Cleric · Life',FD['disciple of life'],{ac:'Cleric',sub:'life domain',min:1}),
+ bmF('divine strike','Divine Strike','act','Cleric · Life',FD['divine strike'],{ac:'Cleric',sub:'life domain',min:8,ex:L=>L>=14?'+2d8 radiant':'+1d8 radiant'}),
+ bmF('sacred weapon','Channel Divinity: Sacred Weapon','act','Paladin · Devotion','For 1 minute add your Cha modifier to attack rolls with one weapon, and it sheds bright light.',{ac:'Paladin',sub:'oath of devotion',min:3}),
+ bmF('turn the unholy','Channel Divinity: Turn the Unholy','act','Paladin · Devotion','Fiends and undead within 30 ft that can hear you make a Wis save or are turned for 1 minute.',{ac:'Paladin',sub:'oath of devotion',min:3}),
+ bmF('aura of devotion','Aura of Devotion','def','Paladin · Devotion',FD['aura of devotion'],{ac:'Paladin',sub:'oath of devotion',min:7}),
+ bmF('improved critical','Improved Critical','act','Fighter · Champion',FD['improved critical'],{ac:'Fighter',sub:'champion',min:3,ex:L=>L>=15?'crit on 18–20':'crit on 19–20'}),
+ bmF('survivor','Survivor','def','Fighter · Champion',FD['survivor'],{ac:'Fighter',sub:'champion',min:18}),
+ bmF('wholeness of body','Wholeness of Body','act','Monk · Open Hand',FD['wholeness of body'],{ac:'Monk',sub:'open hand',min:6,ex:L=>'heal '+3*L}),
+ bmF('quivering palm','Quivering Palm','act','Monk · Open Hand',FD['quivering palm'],{ac:'Monk',sub:'open hand',min:17}),
+ bmF('dragon wings','Dragon Wings','bon','Sorcerer · Draconic',FD['dragon wings'],{ac:'Sorcerer',sub:'draconic bloodline',min:14}),
+ bmF('elemental affinity','Elemental Affinity','act','Sorcerer · Draconic',FD['elemental affinity'],{ac:'Sorcerer',sub:'draconic bloodline',min:6}),
+ bmF('dark one\'s blessing','Dark One’s Blessing','def','Warlock · Fiend',FD['dark one’s blessing'],{ac:'Warlock',sub:'the fiend',min:1,ex:L=>'+'+Math.max(1,mod('cha')+L)+' temp HP'}),
+ bmF('dark one\'s own luck','Dark One’s Own Luck','def','Warlock · Fiend',FD['dark one’s own luck'],{ac:'Warlock',sub:'the fiend',min:6}),
+ bmF('hurl through hell','Hurl Through Hell','act','Warlock · Fiend',FD['hurl through hell'],{ac:'Warlock',sub:'the fiend',min:14}),
+ bmF('sculpt spells','Sculpt Spells','act','Wizard · Evocation',FD['sculpt spells'],{ac:'Wizard',sub:'school of evocation',min:2}),
+ bmF('empowered evocation','Empowered Evocation','act','Wizard · Evocation',FD['empowered evocation'],{ac:'Wizard',sub:'school of evocation',min:10,ex:()=>'+'+mod('int')+' damage'}),
+ bmF('overchannel','Overchannel','act','Wizard · Evocation',FD['overchannel'],{ac:'Wizard',sub:'school of evocation',min:14}));
+
+/* ---------- which subclass, at what level ---------- */
+const subLv=ck=>{const m=String(CF[ck]||'').match(/(?:^|;)(\d+):[^;]*\(subclass\)/);return m?+m[1]:0};
+function subCanon(ck,t){if(!t||!t.subImp)return;const D=SUBS[ck]||{},L=[D.srd,...(D.more||[])].filter(Boolean),x=String(t.sub||'').toLowerCase().trim(),core=n=>n.toLowerCase().replace(/^(the|path of the|path of|college of|way of the|way of|oath of the|oath of|school of|circle of the|circle of|order of)\s+/,'').replace(/\s+(domain|magic)$/,'');
+ const hit=L.find(n=>n.toLowerCase()===x)||L.find(n=>core(n)===x||x.includes(core(n)));if(hit)t.sub=hit;delete t.subImp}
+function subOf(ck){const v=C().v;if(ck&&ck===bmCls()){subCanon(ck,v);return{n:v.sub||'',f:v.subf||'',l:Math.max(1,+v.lvl||1),k:'main'}}
+ const a=mcArr(),i=a.findIndex(m=>ciKey(m.c)===ck);if(i<0)return null;return{n:a[i].sub||'',f:a[i].subf||'',l:Math.max(1,+a[i].l||1),k:i}}
+function subLines(ck,l){const s=subOf(ck);if(!s||!s.n)return[];const D=SUBS[ck],o=['══ '+s.n.toUpperCase()+' ══'];
+ if(D&&D.srd===s.n)Object.keys(D.f).map(Number).filter(n=>n<=l).sort((a,b)=>a-b).forEach(n=>o.push('Lv '+n+': '+D.f[n].join(' • ')));
+ String(s.f||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>o.push('• '+x));return o}
+const _ft53=featText;featText=function(ck,ri,l){const t=_ft53(ck,ri,l);if(!ck)return t;const add=subLines(ck,Math.min(+l||1,20));if(!add.length)return t;
+ const L=t.split('\n');let k=L.findIndex((x,i)=>i>0&&(x===''||/^══/.test(x)));if(k<0)k=L.length;L.splice(k,0,...add);return L.join('\n')};
+
+/* ---------- the field under Class ---------- */
+function subSel(ck,key){const s=subOf(ck)||{n:'',l:1},need=subLv(ck);if(!ck||!need)return '';const D=SUBS[ck]||{},id='sub_'+key;
+ if(s.l<need)return `<select id="${id}" disabled aria-label="Subclass"><option>At level ${need}</option></select>`;
+ const known=[D.srd,...(D.more||[])].filter(Boolean),cust=s.n&&!known.includes(s.n);
+ return `<span class="subw"><select id="${id}" aria-label="Subclass" onchange="subPick('${key}',this.value)"><option value="">Choose…</option>${D.srd?`<optgroup label="Full rules"><option${s.n===D.srd?' selected':''}>${esc(D.srd)}</option></optgroup>`:''}${(D.more||[]).length?`<optgroup label="Name only: add its features yourself">${D.more.map(n=>`<option${s.n===n?' selected':''}>${esc(n)}</option>`).join('')}</optgroup>`:''}${cust?`<option selected>${esc(s.n)}</option>`:''}<option value="__c">Custom…</option></select>${s.n&&(s.n!==D.srd||s.f)?`<button type="button" class="sm subed" onclick="subEdit('${key}')" title="Edit subclass features" aria-label="Edit subclass features">✎</button>`:''}</span>`}
+function subBox(){if(!window.__sub53)return '<div class="cmb subcmb"><label>Subclass</label><select disabled aria-label="Subclass"><option>…</option></select></div>';const ck=bmCls();return `<div class="cmb subcmb"><label for="sub_main">Subclass</label>${ck&&subLv(ck)?subSel(ck,'main'):'<select disabled aria-label="Subclass"><option>'+(ck?'None for this class':'Pick a class first')+'</option></select>'}</div>`}
+const subT=k=>k==='main'?C().v:mcArr()[+k];
+function subPick(k,val){const t=subT(k);if(!t)return;if(val==='__c'){subEdit(k,1);return}const ck=k==='main'?bmCls():ciKey(t.c),D=SUBS[ck]||{};t.sub=val;if(!val)t.subf='';save();autoFill();if(val&&val!==D.srd&&!String(t.subf||'').trim())subEdit(k)}
+function subEdit(k,isNew){const t=subT(k);if(!t)return;const nm=isNew?'':t.sub||'';
+ modal(`<h3>${isNew?'Custom subclass':esc(nm)}</h3><div class="mfe"><div class="w"><label for="sbn">Name</label><input id="sbn" value="${esc(nm)}" placeholder="e.g. The Hexblade"></div><div class="w"><label for="sbf">Features <small>(one per line, e.g. “Lv 3: Hexblade’s Curse”)</small></label><textarea id="sbf" rows="6" placeholder="Lv 1: Hexblade’s Curse\nLv 1: Hex Warrior\nLv 6: Accursed Specter">${isNew?'':esc(t.subf||'')}</textarea></div></div><p style="text-align:center"><button type="button" onclick="subSave('${k}')">Save</button> <button type="button" class="x" onclick="closeM();draw()">Cancel</button></p>`,520);
+ setTimeout(()=>{const e=$(isNew?'sbn':'sbf');if(e)e.focus()},50)}
+function subSave(k){const t=subT(k);if(!t)return;const n=$('sbn').value.trim();if(!n){$('sbn').focus();return}t.sub=n.slice(0,60);t.subf=$('sbf').value;closeM();save();autoFill()}
+/* multiclass rows get their own subclass */
+const _mcBox53=mcBox;mcBox=function(){const h=_mcBox53();const a=mcArr();if(!a.length)return h;const t=document.createElement('div');t.innerHTML=h;
+ t.querySelectorAll('.mcr').forEach((r,i)=>{const ck=ciKey(a[i]&&a[i].c);if(!ck||!subLv(ck))return;r.insertAdjacentHTML('beforeend',`<div class="mcsub"><label>Subclass</label>${subSel(ck,i)}</div>`)});return t.innerHTML};
+
+/* multiclass blocks are built elsewhere: add their subclass lines after autofill */
+const _af53=autoFill;autoFill=function(){_af53.apply(this,arguments);const v=C().v,a=mcArr();let t=String(v.auto||''),chg=false;
+ a.forEach(m=>{const ck=ciKey(m.c);if(!ck||!m.sub)return;const l=Math.max(1,+m.l||1),hd='══ '+ck.toUpperCase()+' · LEVEL '+l+' ══',i=t.indexOf(hd);if(i<0)return;
+  const D=SUBS[ck]||{},o=['══ '+String(m.sub).toUpperCase()+' ══'];if(D.srd===m.sub)Object.keys(D.f).map(Number).filter(n=>n<=l).sort((x,y)=>x-y).forEach(n=>o.push('Lv '+n+': '+D.f[n].join(' • ')));
+  String(m.subf||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>o.push('• '+x));if(t.includes(o[0]))return;
+  let e=t.indexOf('\n\n',i);if(e<0)e=t.length;t=t.slice(0,e)+'\n'+o.join('\n')+t.slice(e);chg=true});
+ if(chg){v.auto=t;save();draw()}};
+window.__sub53=1;try{draw()}catch(e){}
+
+/* ---------- help ---------- */
+{const k=HELP.findIndex(x=>x[1]=='Multiclass'),cat=k>=0?HELP[k][0]:'app';
+ HELP.splice(k+1,0,[cat,'Subclass','Under Class: pick your subclass when your class reaches its level (1 for Cleric, Sorcerer and Warlock, 2 for Druid and Wizard, 3 for the rest). Until then the field shows the level it opens at. “Full rules” subclasses (one per class, from the free SRD) add their features to Features & Traits by level, and the ones that matter in a fight show in Battle Mode. Other subclasses are listed by name: pick one and type its features yourself (✎). Custom… lets you name your own. Each multiclass gets its own subclass.','Your hero’s special path inside their class, like a school of magic or a fighting style.','subclass archetype path domain oath patron school college circle']);
+ HE['Subclass']=['תת-מקצוע','המסלול המיוחד של הגיבור בתוך המקצוע שלו, כמו בית ספר לקסם או סגנון לחימה.'];
+ HEN['Subclass']='מתחת ל-Class: בוחרים תת-מקצוע כשהמקצוע מגיע לרמה שלו (1 ל-Cleric, Sorcerer ו-Warlock, 2 ל-Druid ו-Wizard, 3 לשאר). עד אז השדה מראה באיזו רמה הוא נפתח. תת-מקצועות עם "Full rules" (אחד לכל מקצוע, מה-SRD החינמי) מוסיפים את היכולות ל-Features & Traits לפי רמה, ומה שחשוב בקרב מופיע ב-Battle Mode. שאר התת-מקצועות מופיעים לפי שם: בוחרים ומקלידים את היכולות לבד (✎). Custom… מאפשר שם משלך. לכל מולטיקלאס יש תת-מקצוע משלו.'}
 </script></body></html>
