@@ -1777,7 +1777,7 @@ const blank=()=>({id:uid(),v:{},atk:[],inv:[],items:[],spells:[],rolls:[],cb:[],
 let S;try{S=JSON.parse(localStorage.fdData)}catch(e){}
 if(!S||!S.chars||!S.chars.length){const c=blank();c.v.name='New Hero';S={cur:c.id,chars:[c]}}
 
-const APP_VER='1.54';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
+const APP_VER='1.56';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
 const SN_COL={NPC:'#2f5d8a',Loot:'#8a5a14',Quest:'#7a1a14',Clue:'#3d6b3a',Rule:'#5b4a7a'},SN_TAGS=Object.keys(SN_COL);
 let snOpen=false,snTab='notes',snFil='All',snTag='Quest',snView=null;
 const $=id=>document.getElementById(id);
@@ -2449,12 +2449,12 @@ const cbx=(k,l,dl)=>`<div class="cmb"><label>${l}</label>${cmbH('cm'+k,V(k),k=='
 const spTable=c=>`<div class="empty" style="padding:0 0 8px;text-align:left;font-size:.85rem">📖 ${DB.sp.length} spells (${DB.st}) · showing ${clsKey()||'all classes'}, matched to each row's level</div>`+spTable0(c);
 const CI={Barbarian:[12,'str con','-',''],Bard:[8,'dex cha','full','cha'],Cleric:[8,'wis cha','full','wis'],Druid:[8,'int wis','full','wis'],Fighter:[10,'str con','-',''],Monk:[8,'str dex','-',''],Paladin:[10,'wis cha','half','cha'],Ranger:[10,'str dex','half','wis'],Rogue:[8,'dex int','-',''],Sorcerer:[6,'con cha','full','cha'],Warlock:[8,'wis cha','pact','cha'],Wizard:[6,'int wis','full','int'],Artificer:[8,'con int','halfup','int']};
 const CF={Barbarian:'1:Rage ({rg} rages, +{rd} damage)|Unarmored Defense;2:Reckless Attack|Danger Sense;3:Primal Path (subclass);5:Extra Attack|Fast Movement (+10 ft.);7:Feral Instinct;9:Brutal Critical (1 die);11:Relentless Rage;13:Brutal Critical (2 dice);15:Persistent Rage;17:Brutal Critical (3 dice);18:Indomitable Might;20:Primal Champion (+4 Str & Con)',
-Bard:'1:Bardic Inspiration ({bi})|Spellcasting;2:Jack of All Trades|Song of Rest ({sr});3:Bard College (subclass)|Expertise;5:Font of Inspiration;6:Countercharm;10:Magical Secrets|Expertise;20:Superior Inspiration',
+Bard:'1:Bardic Inspiration ({bi})|Spellcasting;2:Jack of All Trades|Song of Rest ({sr});3:Bard College (subclass)|Expertise;5:Font of Inspiration;6:Countercharm;10:Magical Secrets|Expertise;14:Magical Secrets;18:Magical Secrets;20:Superior Inspiration',
 Cleric:'1:Spellcasting|Divine Domain (subclass);2:Channel Divinity ({cd}/rest)|Turn Undead;5:Destroy Undead (CR {du})|;10:Divine Intervention;20:Divine Intervention (automatic success)',
 Druid:'1:Druidic|Spellcasting;2:Wild Shape (max CR {ws})|Druid Circle (subclass);18:Timeless Body|Beast Spells;20:Archdruid',
 Fighter:'1:Fighting Style|Second Wind (1d10 + {L} HP);2:Action Surge ({as} use);3:Martial Archetype (subclass);5:Extra Attack ({ea});9:Indomitable ({ind} use)',
 Monk:'1:Unarmored Defense|Martial Arts (d{ma});2:Ki ({L} points)|Unarmored Movement (+{um} ft.);3:Monastic Tradition (subclass)|Deflect Missiles;4:Slow Fall;5:Extra Attack|Stunning Strike;6:Ki-Empowered Strikes;7:Evasion|Stillness of Mind;10:Purity of Body;13:Tongue of the Sun and Moon;14:Diamond Soul;15:Timeless Body;18:Empty Body;20:Perfect Self',
-Paladin:'1:Divine Sense|Lay on Hands ({lh} HP pool);2:Fighting Style|Spellcasting|Divine Smite;3:Divine Health|Sacred Oath (subclass);5:Extra Attack;6:Aura of Protection;10:Aura of Courage;11:Improved Divine Smite;14:Cleansing Touch',
+Paladin:'1:Divine Sense|Lay on Hands ({lh} HP pool);2:Fighting Style|Spellcasting|Divine Smite;3:Divine Health|Sacred Oath (subclass);5:Extra Attack;6:Aura of Protection;10:Aura of Courage;11:Improved Divine Smite;14:Cleansing Touch;18:Aura improvements (30 ft)',
 Ranger:'1:Favored Enemy|Natural Explorer;2:Fighting Style|Spellcasting;3:Ranger Archetype (subclass)|Primeval Awareness;5:Extra Attack;8:Land’s Stride;10:Hide in Plain Sight;14:Vanish;18:Feral Senses;20:Foe Slayer',
 Rogue:'1:Expertise|Sneak Attack ({sa}d6)|Thieves’ Cant;2:Cunning Action;3:Roguish Archetype (subclass);5:Uncanny Dodge;6:Expertise;7:Evasion;11:Reliable Talent;14:Blindsense;15:Slippery Mind;18:Elusive;20:Stroke of Luck',
 Sorcerer:'1:Spellcasting|Sorcerous Origin (subclass);2:Font of Magic ({L} sorcery points);3:Metamagic;10:Metamagic (additional option);17:Metamagic (additional option);20:Sorcerous Restoration',
@@ -2784,7 +2784,7 @@ if(s.k=='Healing'||/\b(heal|healing|cure wounds)\b/i.test(n))return 'heal';
 if(+s.x>0)return 'dmg';
 if(/conjur/i.test((f&&f.sc)||s.sc||'')||/summon|conjure|awaken sand|find (familiar|steed|greater steed)|unseen servant|animate (objects|dead)|planar (ally|binding)|create undead|spiritual weapon|spirit guardians|call lightning|flaming sphere|cloud of daggers|arcane sword|tiny servant/i.test(n))return 'sum';
 return 'oth'}
-const spZ=s=>s.mo?(+s.m||0):mod(V('sab','int')),spD=s=>({...s,m:spZ(s)});
+const spZ=s=>s.mo?(+s.m||0):spDefMod(s),spD=s=>({...s,m:spZ(s)});
 const spFmt=s=>{const x=+s.x||0;if(x<1)return'No damage or healing dice';const z=spZ(s),t=s.k&&s.k!=TY[0]?' '+s.k:'';return x+(s.y||'d6')+(z?(z>0?' + '+z:' − '+Math.abs(z)):'')+t};
 function parseSpellText(t){t=String(t||'');const o={},m=t.match(/(\d+)\s*d\s*(\d+)(?:\s*([+\-−])\s*(\d+))?/i);
 if(m&&DT.includes('d'+m[2])){o.x=+m[1];o.y='d'+m[2];if(m[4]){o.m=(m[3]=='+'?1:-1)*+m[4];o.mo=1}}
@@ -3496,13 +3496,13 @@ function luShow(b,n){const v=C().v,a={auto:String(v.auto||''),pb:+v.pb||2,sl:[1,
  if(num.length)h+=`<h4>Numbers</h4><table class="hlt">${num.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>`;
  const asi=ups.some(([k,o,nw])=>ASI_LV(k).some(L=>L>o&&L<=nw));
  const sp=ups.some(([k])=>CI[k]&&CI[k][2]!=='-');
- const todo=[];if(asi)todo.push('Ability Score Improvement (+2 to one score or +1 to two) — or take a feat');if(sp)todo.push('Check for new spells to learn or prepare');if(ups.some(([k,o,nw])=>o<3&&nw>=3&&/subclass/i.test(CF[k]||'')))todo.push('Choose your subclass');
+ const todo=[];{const dn=window.__dec55?decPending():[];if(dn.length)todo.push('✱ Choose in Features & Traits: '+dn.join(', '))}if(sp)todo.push('Check for new spells to learn or prepare');if(ups.some(([k,o,nw])=>subLv(k)&&o<subLv(k)&&nw>=subLv(k)))todo.push('Choose your subclass');
  if(todo.length)h+=`<h4>Don’t forget</h4><ul class="lut">${todo.map(t=>'<li>'+t+'</li>').join('')}</ul>`;
- h+=`<p class="lub">${asi?`<button type="button" onclick="closeM();featForm(-1)">+ Add Feat</button> `:''}<button type="button" onclick="closeM()">Got it</button></p></div>`;
+ h+=`<p class="lub">${window.__dec55&&decPending().length?`<button type="button" onclick="closeM();decGo()">✱ Make choices</button> `:''}<button type="button" onclick="closeM()">Got it</button></p></div>`;
  modal(h,520)}
 const luSnapOf=()=>{const v=C().v;return{auto:String(v.auto||''),pb:+v.pb||2,sl:[1,2,3,4,5,6,7,8,9].map(l=>+v['st'+l]||0),cl:mcLv()}};
 let luSnap={};
-const _af32=autoFill;autoFill=function(){const id=C().id,b=luSnap[id]||luSnapOf();luPend=null;_af32();luSnap[id]=luSnapOf();if(luPend!=null){const n=luPend;luPend=null;try{luShow(b,n)}catch(e){console.warn(e)}}};
+const _af32=autoFill;autoFill=function(){const id=C().id,b=luSnap[id]||luSnapOf();luPend=null;_af32();if(window.__dec55)try{af55()}catch(e){console.warn(e)}luSnap[id]=luSnapOf();if(luPend!=null){const n=luPend;luPend=null;try{luShow(b,n)}catch(e){console.warn(e)}}};
 HELP.splice(HELP.findIndex(x=>x[1]=='Multiclass')+1,0,['app','Level up','Raise your level (or a multiclass level) and a window shows what’s new: new and improved class features (tap one for its rules), race milestones, proficiency bonus, spell slots, hit points and Hit Dice to add, and reminders for ability score improvements, spells and subclass.','When your hero grows up a level, a happy window shows every new power they got!','level up new features']);
 HE['Level up']=['עלייה ברמה','כשהגיבור עולה רמה, קופץ חלון שמח שמראה את כל הכוחות החדשים שהוא קיבל!'];
 HEN['Level up']='מעלים רמה (או רמה של קלאס נוסף) וקופץ חלון שמראה מה חדש: תכונות קלאס חדשות ומשופרות (לוחצים לחוקים), אבני דרך של הגזע, Proficiency, משבצות לחשים, חיים ו-Hit Dice להוסיף, ותזכורות ל-ASI, ללחשים ולתת-קלאס.';
@@ -3783,7 +3783,7 @@ function dmResPip(id,rid,k){const ch=chOf(id),d=withChar(id,()=>bmResDefs()[rid]
 function dmSlot(id,l,k){const ch=chOf(id);if(!ch)return;const t=withChar(id,()=>N('st'+l)),used=Math.min(t,withChar(id,()=>N('se'+l))),rem=t-used,nr=k<rem?rem-1:rem+1;pcPush(id,'se'+l,t-nr);if(id==S.cur){try{orbsR()}catch(e){}}dmToolsDraw()}
 const ORD=l=>l+(['st','nd','rd'][l-1]||'th');
 const resChip=(id,r)=>`<span class="prs"><button type="button" class="prsi" data-tip="${esc(r.t)}" aria-label="${esc(r.n)}: ${esc(r.t)}">${r.i}</button>${r.max<=6?`<span class="prp">${Array.from({length:r.max},(_,k)=>`<button type="button" class="pip${k<r.cur?' on':''}" aria-label="${esc(r.n)} ${k+1} of ${r.max}${k<r.cur?', available':', used'}" onclick="dmResPip('${id}','${r.id}',${k})"></button>`).join('')}</span>`:`<span class="prn"><button type="button" aria-label="Spend ${esc(r.n)}" onclick="dmRes('${id}','${r.id}',${r.cur-(r.step||1)})">−</button><b>${r.cur}<small>/${r.max}</small></b><button type="button" aria-label="Recover ${esc(r.n)}" onclick="dmRes('${id}','${r.id}',${r.cur+(r.step||1)})">+</button></span>`}</span>`;
-const slotsHtml=(id,s)=>s.sl.map(([l,t,e])=>`<span class="psl"><small>${ORD(l)}</small>${Array.from({length:t},(_,k)=>`<button type="button" class="gem${k<t-e?' on':''}" aria-label="${ORD(l)} level slot ${k+1} of ${t}${k<t-e?', available':', used'}" onclick="dmSlot('${id}',${l},${k})"></button>`).join('')}</span>`).join('');
+const slotsHtml=(id,s)=>(s.slo?`<button type="button" class="sm slrs" title="Your own marks. Tap to go back to the player’s sheet" aria-label="Back to the player’s sheet" onclick="dmSlReset('${id}')">↺</button>`:'')+s.sl.map(([l,t,e])=>`<span class="psl"><small>${ORD(l)}</small>${Array.from({length:t},(_,k)=>`<button type="button" class="gem${k<t-e?' on':''}" aria-label="${ORD(l)} level slot ${k+1} of ${t}${k<t-e?', available':', used'}" onclick="dmSlot('${id}',${l},${k})"></button>`).join('')}</span>`).join('');
 
 /* ---------- DM party: three views, clickable slots, class resources ---------- */
 const pvw=()=>dmS().pv||'grid';
@@ -4734,19 +4734,18 @@ function subCanon(ck,t){if(!t||!t.subImp)return;const D=SUBS[ck]||{},L=[D.srd,..
 function subOf(ck){const v=C().v;if(ck&&ck===bmCls()){subCanon(ck,v);return{n:v.sub||'',f:v.subf||'',l:Math.max(1,+v.lvl||1),k:'main'}}
  const a=mcArr(),i=a.findIndex(m=>ciKey(m.c)===ck);if(i<0)return null;return{n:a[i].sub||'',f:a[i].subf||'',l:Math.max(1,+a[i].l||1),k:i}}
 function subLines(ck,l){const s=subOf(ck);if(!s||!s.n)return[];const D=SUBS[ck],o=['══ '+s.n.toUpperCase()+' ══'];
- if(D&&D.srd===s.n)Object.keys(D.f).map(Number).filter(n=>n<=l).sort((a,b)=>a-b).forEach(n=>o.push('Lv '+n+': '+D.f[n].join(' • ')));
+ {const F=subF(ck,s.n);if(F)Object.keys(F).map(Number).filter(n=>n<=l).sort((a,b)=>a-b).forEach(n=>o.push('Lv '+n+': '+F[n].join(' • ')))}
  String(s.f||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>o.push('• '+x));return o}
 const _ft53=featText;featText=function(ck,ri,l){const t=_ft53(ck,ri,l);if(!ck)return t;const add=subLines(ck,Math.min(+l||1,20));if(!add.length)return t;
  const L=t.split('\n');let k=L.findIndex((x,i)=>i>0&&(x===''||/^══/.test(x)));if(k<0)k=L.length;L.splice(k,0,...add);return L.join('\n')};
 
 /* ---------- the field under Class ---------- */
 function subSel(ck,key){const s=subOf(ck)||{n:'',l:1},need=subLv(ck);if(!ck||!need)return '';const D=SUBS[ck]||{},id='sub_'+key;
- if(s.l<need)return `<select id="${id}" disabled aria-label="Subclass"><option>At level ${need}</option></select>`;
- const known=[D.srd,...(D.more||[])].filter(Boolean),cust=s.n&&!known.includes(s.n);
- return `<span class="subw"><select id="${id}" aria-label="Subclass" onchange="subPick('${key}',this.value)"><option value="">Choose…</option>${D.srd?`<optgroup label="Full rules"><option${s.n===D.srd?' selected':''}>${esc(D.srd)}</option></optgroup>`:''}${(D.more||[]).length?`<optgroup label="Name only: add its features yourself">${D.more.map(n=>`<option${s.n===n?' selected':''}>${esc(n)}</option>`).join('')}</optgroup>`:''}${cust?`<option selected>${esc(s.n)}</option>`:''}<option value="__c">Custom…</option></select>${s.n&&(s.n!==D.srd||s.f)?`<button type="button" class="sm subed" onclick="subEdit('${key}')" title="Edit subclass features" aria-label="Edit subclass features">✎</button>`:''}</span>`}
+ const known=[...subFull(ck),...(D.more||[])].filter(Boolean),cust=s.n&&!known.includes(s.n);
+ return `<span class="subw"><select id="${id}" aria-label="Subclass" onchange="subPick('${key}',this.value)"><option value="">${s.l<need?'Opens at level '+need:'Choose…'}</option>${subFull(ck).length?`<optgroup label="Full rules">${subFull(ck).map(n=>`<option${s.n===n?' selected':''}>${esc(n)}</option>`).join('')}</optgroup>`:''}${(D.more||[]).length?`<optgroup label="Name only: add its features yourself">${D.more.map(n=>`<option${s.n===n?' selected':''}>${esc(n)}</option>`).join('')}</optgroup>`:''}${cust?`<option selected>${esc(s.n)}</option>`:''}<option value="__c">Custom…</option></select>${s.n&&(!subF(ck,s.n)||s.f)?`<button type="button" class="sm subed" onclick="subEdit('${key}')" title="Edit subclass features" aria-label="Edit subclass features">✎</button>`:''}</span>`}
 function subBox(){if(!window.__sub53)return '<div class="cmb subcmb"><label>Subclass</label><select disabled aria-label="Subclass"><option>…</option></select></div>';const ck=bmCls();return `<div class="cmb subcmb"><label for="sub_main">Subclass</label>${ck&&subLv(ck)?subSel(ck,'main'):'<select disabled aria-label="Subclass"><option>'+(ck?'None for this class':'Pick a class first')+'</option></select>'}</div>`}
 const subT=k=>k==='main'?C().v:mcArr()[+k];
-function subPick(k,val){const t=subT(k);if(!t)return;if(val==='__c'){subEdit(k,1);return}const ck=k==='main'?bmCls():ciKey(t.c),D=SUBS[ck]||{};t.sub=val;if(!val)t.subf='';save();autoFill();if(val&&val!==D.srd&&!String(t.subf||'').trim())subEdit(k)}
+function subPick(k,val){const t=subT(k);if(!t)return;if(val==='__c'){subEdit(k,1);return}const ck=k==='main'?bmCls():ciKey(t.c),D=SUBS[ck]||{};t.sub=val;if(!val)t.subf='';save();autoFill();if(val&&!subF(ck,val)&&!String(t.subf||'').trim())subEdit(k)}
 function subEdit(k,isNew){const t=subT(k);if(!t)return;const nm=isNew?'':t.sub||'';
  modal(`<h3>${isNew?'Custom subclass':esc(nm)}</h3><div class="mfe"><div class="w"><label for="sbn">Name</label><input id="sbn" value="${esc(nm)}" placeholder="e.g. The Hexblade"></div><div class="w"><label for="sbf">Features <small>(one per line, e.g. “Lv 3: Hexblade’s Curse”)</small></label><textarea id="sbf" rows="6" placeholder="Lv 1: Hexblade’s Curse\nLv 1: Hex Warrior\nLv 6: Accursed Specter">${isNew?'':esc(t.subf||'')}</textarea></div></div><p style="text-align:center"><button type="button" onclick="subSave('${k}')">Save</button> <button type="button" class="x" onclick="closeM();draw()">Cancel</button></p>`,520);
  setTimeout(()=>{const e=$(isNew?'sbn':'sbf');if(e)e.focus()},50)}
@@ -4757,8 +4756,8 @@ const _mcBox53=mcBox;mcBox=function(){const h=_mcBox53();const a=mcArr();if(!a.l
 
 /* multiclass blocks are built elsewhere: add their subclass lines after autofill */
 const _af53=autoFill;autoFill=function(){_af53.apply(this,arguments);const v=C().v,a=mcArr();let t=String(v.auto||''),chg=false;
- a.forEach(m=>{const ck=ciKey(m.c);if(!ck||!m.sub)return;const l=Math.max(1,+m.l||1),hd='══ '+ck.toUpperCase()+' · LEVEL '+l+' ══',i=t.indexOf(hd);if(i<0)return;
-  const D=SUBS[ck]||{},o=['══ '+String(m.sub).toUpperCase()+' ══'];if(D.srd===m.sub)Object.keys(D.f).map(Number).filter(n=>n<=l).sort((x,y)=>x-y).forEach(n=>o.push('Lv '+n+': '+D.f[n].join(' • ')));
+ a.forEach(m=>{const ck=ciKey(m.c);if(!ck||!m.sub)return;const l=Math.max(1,+m.l||1);if(subLv(ck)&&l<subLv(ck))return;const hd='══ '+ck.toUpperCase()+' · LEVEL '+l+' ══',i=t.indexOf(hd);if(i<0)return;
+  const D=SUBS[ck]||{},o=['══ '+String(m.sub).toUpperCase()+' ══'];{const F=subF(ck,m.sub);if(F)Object.keys(F).map(Number).filter(n=>n<=l).sort((x,y)=>x-y).forEach(n=>o.push('Lv '+n+': '+F[n].join(' • ')))}
   String(m.subf||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>o.push('• '+x));if(t.includes(o[0]))return;
   let e=t.indexOf('\n\n',i);if(e<0)e=t.length;t=t.slice(0,e)+'\n'+o.join('\n')+t.slice(e);chg=true});
  if(chg){v.auto=t;save();draw()}};
@@ -4798,4 +4797,414 @@ BM_CF.push(
  d.innerHTML='Friends &amp; Dragons is an unofficial, free fan tool for private play with friends, made by Dean Kilshtein. Not affiliated with or endorsed by Wizards of the Coast. Dungeons &amp; Dragons is a trademark of Wizards of the Coast. Rules text comes from the <a href="https://dnd.wizards.com/resources/systems-reference-document" target="_blank" rel="noopener">System Reference Document 5.1</a> (© Wizards of the Coast LLC, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a>); monster search uses Open5e. Sands of Doom and Al’Kirat belong to their owners and are used here for our own table only. Please do not copy or redistribute this page.';
  document.body.appendChild(d)})();
 window.__pact54=1;try{draw()}catch(e){}
+/* ===== v55: Decision Needed (class choices) · Hexblade (full) · spell slots shown on the Spells page · 2014 rules pass ===== */
+
+/* ---------- Hexblade: full subclass (Xanathar's, features in my own words) ---------- */
+SUBS.Warlock.full={'The Hexblade':{f:{1:['Hexblade Spells','Hexblade’s Curse','Hex Warrior'],6:['Accursed Specter'],10:['Armor of Hexes'],14:['Master of Hexes']}}};
+SUBS.Warlock.more=SUBS.Warlock.more.filter(n=>n!=='The Hexblade');
+function subF(ck,n){const D=SUBS[ck]||{};if(!n)return null;if(D.srd===n)return D.f;const x=(D.full||{})[n];return x?x.f:null}
+const subFull=ck=>{const D=SUBS[ck]||{};return [D.srd,...Object.keys(D.full||{})].filter(Boolean)};
+Object.assign(FD,{
+ 'hexblade spells':'Extra spells you can pick as warlock spells: 1st shield, wrathful smite · 2nd blur, branding smite · 3rd blink, elemental weapon · 4th phantasmal killer, staggering smite · 5th banishing smite, cone of cold.',
+ 'hexblade’s curse':'Bonus action: curse a creature you can see within 30 ft for 1 minute (ends early if it dies, you die or you are incapacitated). Against it: +proficiency bonus to damage, your attack rolls crit on 19–20, and if it dies you regain HP equal to your warlock level + Cha modifier (minimum 1). Once per short or long rest.',
+ 'hex warrior':'Proficiency with medium armor, shields and martial weapons. After a long rest, touch one weapon you are proficient with that lacks the two-handed property: you can use Charisma instead of Strength or Dexterity for its attack and damage rolls. If you have Pact of the Blade, this works with every pact weapon, two-handed or not.',
+ 'accursed specter':'When you slay a humanoid, its spirit rises as a specter in an empty space nearby, under your command until your next long rest. It gets temporary HP equal to half your warlock level and adds your Cha modifier (minimum 0) to its attack rolls. Once per long rest.',
+ 'armor of hexes':'When the target of your Hexblade’s Curse hits you with an attack, use your reaction to roll a d6: on a 4 or higher the attack misses.',
+ 'master of hexes':'When the target of your Hexblade’s Curse dies, you can move the curse to another creature you can see within 30 ft (no action). You don’t regain HP from the first creature’s death.'});
+FD["hexblade's curse"]=FD['hexblade’s curse'];
+BM_CF.forEach(f=>{if(f.n==="Hexblade's Curse"){f.d=FD['hexblade’s curse'];f.ex=L=>'+'+pb()+' damage · crit 19–20 · heal '+Math.max(1,L+mod('cha'))+' HP on its death'}});
+BM_CF.push(
+ bmF('hex warrior','Hex Warrior','act','Warlock · Hexblade','Your hex weapon (or pact weapon) uses Charisma for attack and damage rolls.',{ac:'Warlock',sub:'hexblade',min:1,ex:()=>'attack '+sg(pb()+mod('cha'))+' · damage '+sg(mod('cha'))}),
+ bmF('accursed specter','Accursed Specter','act','Warlock · Hexblade',FD['accursed specter'],{ac:'Warlock',sub:'hexblade',min:6}),
+ bmF('armor of hexes','Armor of Hexes','rea','Warlock · Hexblade',FD['armor of hexes'],{ac:'Warlock',sub:'hexblade',min:10,ex:()=>'d6: 4+ = miss'}),
+ bmF('master of hexes','Master of Hexes','act','Warlock · Hexblade',FD['master of hexes'],{ac:'Warlock',sub:'hexblade',min:14}));
+
+/* ---------- option lists (2014 PHB) ---------- */
+const FSTY={'Archery':'+2 to attack rolls with ranged weapons.','Defense':'+1 AC while you wear armor.','Dueling':'+2 damage with a melee weapon held in one hand and no other weapons.','Great Weapon Fighting':'Reroll a 1 or 2 on a damage die for a melee weapon you hold in two hands (two-handed or versatile); use the new roll.','Protection':'With a shield: when a creature you can see attacks someone else within 5 ft of you, use your reaction to give it disadvantage.','Two-Weapon Fighting':'Add your ability modifier to the damage of your second (off-hand) attack.'};
+const FSOF={Fighter:Object.keys(FSTY),Paladin:['Defense','Dueling','Great Weapon Fighting','Protection'],Ranger:['Archery','Defense','Dueling','Two-Weapon Fighting']};
+const INV=[
+['Agonizing Blast','Add your Charisma modifier to the damage of each eldritch blast beam that hits.',{eb:1}],
+['Armor of Shadows','Cast mage armor on yourself at will, without a spell slot.',{}],
+['Ascendant Step','Cast levitate on yourself at will, without a spell slot.',{l:9}],
+['Beast Speech','Cast speak with animals at will, without a spell slot.',{}],
+['Beguiling Influence','You gain proficiency in Deception and Persuasion.',{}],
+['Bewitching Whispers','Cast compulsion once with a warlock spell slot; again after a long rest.',{l:7}],
+['Book of Ancient Secrets','Write rituals in your Book of Shadows: two 1st-level rituals from any class now, and more that you find later. Cast them as rituals.',{pact:'Pact of the Tome'}],
+['Chains of Carceri','Cast hold monster at will on a celestial, fiend or elemental, without a slot. The same creature only once per long rest.',{l:15,pact:'Pact of the Chain'}],
+['Devil’s Sight','You see normally in darkness, magical or not, out to 120 ft.',{}],
+['Dreadful Word','Cast confusion once with a warlock spell slot; again after a long rest.',{l:7}],
+['Eldritch Sight','Cast detect magic at will, without a spell slot.',{}],
+['Eldritch Spear','Eldritch blast reaches 300 ft.',{eb:1}],
+['Eyes of the Rune Keeper','You can read all writing.',{}],
+['Fiendish Vigor','Cast false life on yourself at will as a 1st-level spell, without a slot.',{}],
+['Gaze of Two Minds','Action: touch a willing humanoid and see and hear through its senses until the end of your next turn (renew with your action).',{}],
+['Lifedrinker','Hits with your pact weapon deal extra necrotic damage equal to your Charisma modifier (minimum 1).',{l:12,pact:'Pact of the Blade'}],
+['Mask of Many Faces','Cast disguise self at will, without a spell slot.',{}],
+['Master of Myriad Forms','Cast alter self at will, without a spell slot.',{l:15}],
+['Minions of Chaos','Cast conjure elemental once with a warlock spell slot; again after a long rest.',{l:9}],
+['Mire the Mind','Cast slow once with a warlock spell slot; again after a long rest.',{l:5}],
+['Misty Visions','Cast silent image at will, without a spell slot.',{}],
+['One with Shadows','In dim light or darkness, use your action to become invisible until you move or take an action or reaction.',{l:5}],
+['Otherworldly Leap','Cast jump on yourself at will, without a spell slot.',{l:9}],
+['Repelling Blast','When an eldritch blast beam hits a creature, you can push it up to 10 ft away from you.',{eb:1}],
+['Sculptor of Flesh','Cast polymorph once with a warlock spell slot; again after a long rest.',{l:7}],
+['Sign of Ill Omen','Cast bestow curse once with a warlock spell slot; again after a long rest.',{l:5}],
+['Thief of Five Fates','Cast bane once with a warlock spell slot; again after a long rest.',{}],
+['Thirsting Blade','You attack twice with your pact weapon when you take the Attack action.',{l:5,pact:'Pact of the Blade'}],
+['Visions of Distant Realms','Cast arcane eye at will, without a spell slot.',{l:15}],
+['Voice of the Chain Master','Talk through your familiar and use its senses from any distance on the same plane.',{pact:'Pact of the Chain'}],
+['Whispers of the Grave','Cast speak with dead at will, without a spell slot.',{l:9}],
+['Witch Sight','You see the true form of shapechangers and creatures hidden by illusion or transmutation within 30 ft.',{l:15}]];
+const MMG={'Careful Spell':'1 sorcery point: up to your Cha modifier creatures automatically succeed on the spell’s saving throw.','Distant Spell':'1 sorcery point: double the spell’s range (touch becomes 30 ft).','Empowered Spell':'1 sorcery point: reroll up to your Cha modifier damage dice (can be combined with another Metamagic).','Extended Spell':'1 sorcery point: double the duration (up to 24 hours).','Heightened Spell':'3 sorcery points: one target has disadvantage on its first save against the spell.','Quickened Spell':'2 sorcery points: cast a 1-action spell as a bonus action.','Subtle Spell':'1 sorcery point: cast without verbal or somatic components.','Twinned Spell':'Sorcery points equal to the spell’s level (1 for a cantrip): a single-target spell targets a second creature.'};
+const FENM=['Aberrations','Beasts','Celestials','Constructs','Dragons','Elementals','Fey','Fiends','Giants','Monstrosities','Oozes','Plants','Undead'];
+const LANDS=['Arctic','Coast','Desert','Forest','Grassland','Mountain','Swamp','Underdark'];
+const LANDSP={Arctic:[['Hold Person',3],['Spike Growth',3],['Sleet Storm',5],['Slow',5],['Freedom of Movement',7],['Ice Storm',7],['Commune with Nature',9],['Cone of Cold',9]],
+ Coast:[['Mirror Image',3],['Misty Step',3],['Water Breathing',5],['Water Walk',5],['Control Water',7],['Freedom of Movement',7],['Conjure Elemental',9],['Scrying',9]],
+ Desert:[['Blur',3],['Silence',3],['Create Food and Water',5],['Protection from Energy',5],['Blight',7],['Hallucinatory Terrain',7],['Insect Plague',9],['Wall of Stone',9]],
+ Forest:[['Barkskin',3],['Spider Climb',3],['Call Lightning',5],['Plant Growth',5],['Divination',7],['Freedom of Movement',7],['Commune with Nature',9],['Tree Stride',9]],
+ Grassland:[['Invisibility',3],['Pass without Trace',3],['Daylight',5],['Haste',5],['Divination',7],['Freedom of Movement',7],['Dream',9],['Insect Plague',9]],
+ Mountain:[['Spider Climb',3],['Spike Growth',3],['Lightning Bolt',5],['Meld into Stone',5],['Stone Shape',7],['Stoneskin',7],['Passwall',9],['Wall of Stone',9]],
+ Swamp:[['Darkness',3],['Acid Arrow',3],['Water Walk',5],['Stinking Cloud',5],['Freedom of Movement',7],['Locate Creature',7],['Insect Plague',9],['Scrying',9]],
+ Underdark:[['Spider Climb',3],['Web',3],['Gaseous Form',5],['Stinking Cloud',5],['Greater Invisibility',7],['Stone Shape',7],['Cloudkill',9],['Insect Plague',9]]};
+const DRAG={'Black':'acid','Blue':'lightning','Brass':'fire','Bronze':'lightning','Copper':'acid','Gold':'fire','Green':'poison','Red':'fire','Silver':'cold','White':'cold'};
+const FEATS14=['Actor','Alert','Athlete','Charger','Crossbow Expert','Defensive Duelist','Dual Wielder','Dungeon Delver','Durable','Elemental Adept','Grappler','Great Weapon Master','Healer','Heavily Armored','Heavy Armor Master','Inspiring Leader','Keen Mind','Lightly Armored','Linguist','Lucky','Mage Slayer','Magic Initiate','Martial Adept','Medium Armor Master','Mobile','Moderately Armored','Mounted Combatant','Observant','Polearm Master','Resilient','Ritual Caster','Savage Attacker','Sentinel','Sharpshooter','Shield Master','Skilled','Skulker','Spell Sniper','Tavern Brawler','Tough','War Caster','Weapon Master'];
+const HUNT={'Hunter’s Prey':['Colossus Slayer','Giant Killer','Horde Breaker'],'Defensive Tactics':['Escape the Horde','Multiattack Defense','Steel Will'],'Multiattack':['Volley','Whirlwind Attack'],'Superior Hunter’s Defense':['Evasion','Stand Against the Tide','Uncanny Dodge']};
+const HUNTD={'Colossus Slayer':'Once per turn, +1d8 damage to a creature that is below its hit point maximum.','Giant Killer':'Reaction: when a Large or larger creature within 5 ft hits or misses you, attack it right after.','Horde Breaker':'Once per turn, make one extra attack with the same weapon against another creature within 5 ft of your target.','Escape the Horde':'Opportunity attacks against you have disadvantage.','Multiattack Defense':'After a creature hits you, you get +4 AC against its other attacks this turn.','Steel Will':'Advantage on saves against being frightened.','Volley':'Action: a ranged attack against every creature within 10 ft of a point you can see in range.','Whirlwind Attack':'Action: a melee attack against every creature within 5 ft of you.','Evasion':'Dex save for half damage: no damage on a success, half on a failure.','Stand Against the Tide':'Reaction: when a hostile creature misses you with a melee attack, make it attack another creature of your choice instead.','Uncanny Dodge':'Reaction: halve the damage of an attack that hits you from an attacker you can see.'};
+
+/* ---------- decision definitions ---------- */
+const nAt=a=>L=>{let n=0;a.forEach(([l,k])=>{if(L>=l)n=k});return n};
+const spellMax=L=>Math.min(9,Math.ceil(L/2));
+const skOpts=(mode,extra)=>()=>{const v=C().v,o=SK.map((s,i)=>{const pr=!!v['pr_'+i];return mode==='ex'?{n:s[0],d:'('+s[1].toUpperCase()+')'+(pr?'':' · tick proficiency first'),dis:!pr}:{n:s[0],d:'('+s[1].toUpperCase()+')'}});return extra?o.concat(extra):o};
+const spOptsD=(lvls,cls)=>()=>DB.sp.filter(x=>lvls.includes(+x.l)&&(!cls||String(x.c||'').toLowerCase().includes(cls))).map(x=>({n:x.n,d:ORD(+x.l)+' level · '+(x.c||'')}));
+const DECS=[
+ {ck:'Fighter',id:'fs',re:/^Fighting Style/,t:'Fighting Style',n:()=>1,opts:()=>FSOF.Fighter.map(n=>({n,d:FSTY[n]})),out:a=>a},
+ {ck:'Paladin',id:'fs',re:/^Fighting Style/,t:'Fighting Style',n:()=>1,opts:()=>FSOF.Paladin.map(n=>({n,d:FSTY[n]}))},
+ {ck:'Ranger',id:'fs',re:/^Fighting Style/,t:'Fighting Style',n:()=>1,opts:()=>FSOF.Ranger.map(n=>({n,d:FSTY[n]}))},
+ {ck:'Fighter',sub:'Champion',id:'afs',re:/^Additional Fighting Style/,t:'Additional Fighting Style',n:()=>1,opts:()=>{const f=(decRec('Fighter|fs|1').v||[]);return FSOF.Fighter.filter(n=>!f.includes(n)).map(n=>({n,d:FSTY[n]}))}},
+ {ck:'Ranger',id:'fe',re:/^Favored Enemy/,t:'Favored Enemy',n:nAt([[1,1],[6,2],[14,3]]),cust:'Two humanoid races, e.g. Gnolls and Orcs',opts:()=>FENM.map(n=>({n,d:''})),intro:'Advantage on Survival checks to track them and on Intelligence checks to recall facts about them. You learn one of their languages. One more at 6th and 14th level.'},
+ {ck:'Ranger',id:'ne',re:/^Natural Explorer/,t:'Natural Explorer',n:nAt([[1,1],[6,2],[10,3]]),opts:()=>LANDS.map(n=>({n,d:''})),intro:'In your favored terrain: double proficiency on Int and Wis checks about it, difficult terrain doesn’t slow your group, you can’t get lost by non-magical means, and you find twice the food. One more terrain at 6th and 10th level.'},
+ {ck:'Rogue',id:'ex',re:/^Expertise/,t:'Expertise',n:()=>2,kind:'ex',opts:skOpts('ex',[{n:'Thieves’ Tools',d:'(tool) · double proficiency'}]),intro:'Double your proficiency bonus for two of your skill proficiencies (or one skill and thieves’ tools).'},
+ {ck:'Bard',id:'ex',re:/^Expertise/,t:'Expertise',n:()=>2,kind:'ex',opts:skOpts('ex'),intro:'Double your proficiency bonus for two of your skill proficiencies.'},
+ {ck:'Bard',sub:'College of Lore',id:'lbp',re:/^Bonus Proficiencies/,t:'Bonus Proficiencies',n:()=>3,kind:'pr',opts:skOpts('pr'),intro:'Proficiency in three skills of your choice.'},
+ {ck:'Bard',id:'ms',re:/^Magical Secrets/,t:'Magical Secrets',n:()=>2,kind:'spell',lvl:L=>Array.from({length:spellMax(L)+1},(_,i)=>i),opts:(L)=>spOptsD(Array.from({length:spellMax(L)+1},(_,i)=>i))(),intro:'Learn two spells (or cantrips) from any class. They count as bard spells and are added to your Spells page.'},
+ {ck:'Bard',sub:'College of Lore',id:'ams',re:/^Additional Magical Secrets/,t:'Additional Magical Secrets',n:()=>2,kind:'spell',opts:(L)=>spOptsD(Array.from({length:spellMax(L)+1},(_,i)=>i))(),intro:'Learn two spells from any class, of a level you can cast. They count as bard spells.'},
+ {ck:'Sorcerer',id:'mm',re:/^Metamagic/,t:'Metamagic',n:(L,lv)=>lv===3?2:1,opts:()=>Object.keys(MMG).map(n=>({n,d:MMG[n]})),others:1,intro:'Twist your spells with sorcery points. Two options at 3rd level, one more at 10th and 17th. Only one Metamagic per spell (Empowered can be added to another).'},
+ {ck:'Sorcerer',sub:'Draconic Bloodline',id:'da',re:/^Dragon Ancestor/,t:'Dragon Ancestor',n:()=>1,opts:()=>Object.keys(DRAG).map(n=>({n:n+' ('+DRAG[n]+')',d:'Damage type: '+DRAG[n]})),intro:'Your dragon sets the damage type of your draconic features. You speak Draconic.'},
+ {ck:'Druid',sub:'Circle of the Land',id:'land',re:/^Circle Spells/,t:'Circle Spells',n:()=>1,kind:'land',opts:()=>LANDS.map(n=>({n,d:LANDSP[n].map(s=>s[0]).join(', ')})),intro:'Your land gives you extra spells, always prepared, at druid levels 3, 5, 7 and 9. They are added to your Spells page as you reach them.'},
+ {ck:'Warlock',id:'inv',re:/^Eldritch Invocations/,t:'Eldritch Invocations',n:L=>L<2?0:L<5?2:L<7?3:L<9?4:L<12?5:L<15?6:L<18?7:8,kind:'inv',opts:L=>{const p=decPactOf(),eb=(C().spells||[]).some(s=>/eldritch blast/i.test(s.n||''));return INV.map(([n,d,r])=>{const no=[];if(r.l&&L<r.l)no.push('level '+r.l);if(r.pact&&p!==r.pact)no.push(r.pact);return{n,d:d+(r.eb&&!eb?' (needs the eldritch blast cantrip)':''),dis:no.length>0,note:no.length?'Needs '+no.join(' and '):''}})},search:1,intro:'Choose your invocations. More open up as your warlock level rises.'},
+ {ck:'Warlock',id:'pact',re:/^Pact Boon/,t:'Pact Boon',n:()=>1,kind:'pact',opts:()=>Object.keys(PACTS).map(n=>({n,d:PACTS[n].d}))},
+ {ck:'Warlock',id:'arc',re:/^Mystic Arcanum/,t:'Mystic Arcanum',n:()=>1,kind:'spell',opts:(L,base)=>{const m=String(base).match(/\((\d)/);return spOptsD([m?+m[1]:6],'warlock')()},search:1,intro:'Choose one warlock spell of this level. Cast it once without a spell slot, then again after a long rest. It is added to your Spells page.'},
+ {ck:'Wizard',id:'smas',re:/^Spell Mastery/,t:'Spell Mastery',n:()=>2,kind:'spell',opts:()=>spOptsD([1,2],'wizard')(),search:1,intro:'Choose one 1st-level and one 2nd-level wizard spell from your spellbook: cast them at their lowest level without a slot.'},
+ {ck:'Wizard',id:'sig',re:/^Signature Spells/,t:'Signature Spells',n:()=>2,kind:'spell',opts:()=>spOptsD([3],'wizard')(),search:1,intro:'Choose two 3rd-level wizard spells: always prepared, and each can be cast once at 3rd level without a slot per short or long rest.'},
+ {ck:'*',id:'asi',re:/^Ability Score Improvement/,t:'Ability Score Improvement',n:()=>1,kind:'asi'},
+ {ck:'*',id:'sub',re:/\(subclass\)$|^(Otherworldly Patron|Primal Path|Bard College|Divine Domain|Druid Circle|Martial Archetype|Monastic Tradition|Sacred Oath|Ranger Archetype|Roguish Archetype|Sorcerous Origin|Arcane Tradition|Artificer Specialist)\b/,n:()=>1,kind:'sub'}];
+Object.keys(HUNT).forEach(t=>DECS.push({ck:'Ranger',sub:'Hunter',id:'h'+t.slice(0,3).toLowerCase(),re:new RegExp('^'+t.replace(/[()’']/g,'.')+'(?! Defense)'),t,n:()=>1,opts:()=>HUNT[t].map(n=>({n,d:HUNTD[n]}))}));
+
+/* ---------- storage and lookups ---------- */
+const decAll=()=>{const v=C().v;if(!v.dec||typeof v.dec!=='object')v.dec={};return v.dec};
+const decRec=k=>decAll()[k]||{};
+function decCtxList(){const v=C().v,o=[],p=bmCls();if(p)o.push({ck:p,l:Math.max(1,+v.lvl||1),sub:v.sub||'',k:'main'});mcArr().forEach((m,i)=>{const ck=ciKey(m.c);if(ck)o.push({ck,l:Math.max(1,+m.l||1),sub:m.sub||'',k:i})});return o}
+const decPactOf=()=>{const v=C().v;if(bmCls()==='Warlock')return v.pact||'';const r=Object.entries(decAll()).find(([k])=>/^Warlock\|pact\|/.test(k));return r&&r[1].v?r[1].v[0]:''};
+function decFind(ctx,lv,item){if(!ctx)return null;const raw=String(item).trim(),star=/\*$/.test(raw),base=raw.replace(/\*$/,'').replace(/: .*$/,'').trim();
+ const d=DECS.find(d=>(d.ck==='*'||d.ck===ctx.ck)&&(d.sub?ctx.isSub&&d.sub===ctx.sub:!ctx.isSub)&&d.re.test(base));if(!d)return null;
+ if(d.kind==='asi'&&ctx.isSub)return null;
+ const key=ctx.ck+'|'+d.id+'|'+lv;let ch=[],n=d.n(ctx.l,lv,base);
+ if(d.kind==='sub'){if(!subLv(ctx.ck)||ctx.l<subLv(ctx.ck))return null;ch=ctx.sub?[ctx.sub]:[];n=1}
+ else if(d.kind==='pact'&&ctx.k==='main')ch=PACTS[C().v.pact]?[C().v.pact]:[];
+ else ch=(decRec(key).v||[]).slice();
+ const lab=d.kind==='sub'?base.replace(/\s*\(subclass\)$/,''):(d.t&&!/\(\d/.test(base)&&!/known\)/.test(base)&&!/skills\)/.test(base)?d.t:base);
+ const done=n>0&&ch.length>=n,text=ch.length?lab+': '+ch.join(', ')+(done?'':'*'):lab+'*';return{d,key,ctx,lv,base,lab,ch,n,done,text}}
+function decCtxOf(name,list){const m=name.match(/^(.+?) · LEVEL (\d+)$/);if(m){const ck=ciKey(m[1]);if(ck&&ck.toUpperCase()===m[1]){const e=list.find(e=>e.ck===ck)||{k:null,sub:''};return{ck,l:+m[2],sub:e.sub,k:e.k,isSub:false}}}
+ const e=list.find(e=>e.sub&&e.sub.toUpperCase()===name);return e?{ck:e.ck,l:e.l,sub:e.sub,k:e.k,isSub:true}:null}
+/* walk the Features & Traits text: callback gets each item with its decision (or null) */
+function decWalk(txt,cb){const list=decCtxList();let ctx=null;return String(txt||'').split('\n').map(l=>{if(l.startsWith('══')){ctx=decCtxOf(l.replace(/═/g,'').trim(),list);return cb('h',l)??l}
+ const m=l.match(/^Lv (\d+): (.*)$/);if(!m||!ctx)return cb('l',l)??l;const lv=+m[1];return 'Lv '+lv+': '+m[2].split(' • ').map(it=>{const r=decFind(ctx,lv,it);const o=cb('i',it,r);return o??(r?r.text:it)}).join(' • ')}).join('\n')}
+const decTransform=v=>decWalk(v.auto,()=>undefined);
+function decPending(){const o=[];decWalk(C().v.auto,(t,it,r)=>{if(t==='i'&&r&&!r.done&&!o.includes(r.lab))o.push(r.lab)});return o}
+function decActive(){const o=[];decWalk(C().v.auto,(t,it,r)=>{if(t==='i'&&r)o.push(r)});return o}
+
+/* ---------- side effects: ability scores, skills, spells, feats ---------- */
+function decAsiApply(v){const act=new Set(decActive().filter(r=>r.d.kind==='asi').map(r=>r.key)),t={};Object.entries(decAll()).forEach(([k,r])=>{if(act.has(k)&&r.asi)Object.entries(r.asi).forEach(([a,n])=>t[a]=(t[a]||0)+n)});
+ AB.forEach(a=>{const o=+v['asi_'+a]||0,n=t[a]||0;if(o!==n){v[a]=(+v[a]||8)-o+n;v['asi_'+a]=n}})}
+function decUndo(r){const c=C(),v=c.v,fx=r&&r.fx;if(!fx)return;(fx.ex||[]).forEach(i=>v['ex_'+i]=0);(fx.pr||[]).forEach(i=>v['pr_'+i]=0);
+ (fx.sp||[]).forEach(n=>{const i=(c.spells||[]).findIndex(s=>(s.n||'').toLowerCase()===n.toLowerCase());if(i>=0)c.spells.splice(i,1)});
+ if(fx.feat){const i=(v.feats||[]).findIndex(f=>f.src===fx.feat);if(i>=0)v.feats.splice(i,1)}}
+function decAddSpell(name,lvl,fx){const c=C();c.spells=c.spells||[];if(c.spells.some(s=>(s.n||'').toLowerCase()===name.toLowerCase()))return;const f=DB.sp.find(x=>x.n.toLowerCase()===name.toLowerCase());c.spells.push({l:f?+f.l:lvl,n:name});fx.sp.push(name);try{spPick(c.spells.length-1,f?f.n:name)}catch(e){}}
+function decSync(){/* land spells appear as the druid reaches their level */const act=decActive();act.forEach(r=>{if(r.d.kind!=='land'||!r.ch.length)return;const rec=decAll()[r.key];if(!rec)return;rec.fx=rec.fx||{sp:[]};rec.fx.sp=rec.fx.sp||[];(LANDSP[r.ch[0]]||[]).filter(s=>s[1]<=r.ctx.l).forEach(s=>{if(!rec.fx.sp.includes(s[0]))decAddSpell(s[0],Math.ceil(s[1]/2),rec.fx)})})}
+function decSet(key,vals,extra){const all=decAll(),old=all[key],[ck,id,lv]=key.split('|'),d=DECS.find(d=>d.id===id&&(d.ck===ck||d.ck==='*'));decUndo(old);
+ if(!vals.length){delete all[key];save();autoFill();return}
+ const r={v:vals,fx:{ex:[],pr:[],sp:[]}},v=C().v;Object.assign(r,extra||{});
+ if(d&&(d.kind==='ex'||d.kind==='pr'))vals.forEach(n=>{const i=SKI(n);if(i<0)return;const k=(d.kind==='ex'?'ex_':'pr_')+i;if(!v[k]){v[k]=1;r.fx[d.kind].push(i)}});
+ if(d&&d.kind==='inv'&&vals.includes('Beguiling Influence'))['Deception','Persuasion'].forEach(n=>{const i=SKI(n);if(!v['pr_'+i]){v['pr_'+i]=1;r.fx.pr.push(i)}});
+ if(d&&d.kind==='spell')vals.forEach(n=>decAddSpell(n,1,r.fx));
+ if(r.feat){v.feats=v.feats||[];const fd=FD[r.feat.toLowerCase()]||'';v.feats.push({n:r.feat,d:fd,src:key});r.fx.feat=key}
+ all[key]=r;save();autoFill()}
+
+/* ---------- picker windows ---------- */
+let DCS=null;
+function decOpen(key){const [ck,id,lv]=key.split('|'),d=DECS.find(d=>d.id===id&&(d.ck===ck||d.ck==='*'));if(!d)return;const r=decActive().find(x=>x.key===key);if(!r)return;
+ if(d.kind==='asi')return asiOpen(key,r);
+ let opts=[],sel=r.ch.slice(),n=r.n,intro=d.intro||'',base=r.base;
+ if(d.kind==='sub'){const D=SUBS[ck]||{};opts=[...subFull(ck).map(x=>({n:x,d:'Full rules'})),...(D.more||[]).map(x=>({n:x,d:'Name only: add its features yourself (✎)'}))];intro=FD[(r.lab||'').toLowerCase()]||'Choose your subclass.';if(sel[0]&&!opts.some(o=>o.n===sel[0]))opts.push({n:sel[0],d:'Custom'})}
+ else opts=d.opts(r.ctx.l,base)||[];
+ if(d.others){const taken=Object.entries(decAll()).filter(([k])=>k!==key&&k.startsWith(ck+'|'+id+'|')).flatMap(([,x])=>x.v||[]);opts=opts.filter(o=>!taken.includes(o.n))}
+ sel.forEach(s=>{if(!opts.some(o=>o.n===s))opts.unshift({n:s,d:'Your own'})});
+ DCS={key,d,n,sel:new Set(sel),opts,ctx:r.ctx};
+ const fdTxt=FD[(d.t||r.lab||'').toLowerCase()];
+ modal(`<div class="dcm"><h3>${esc(r.lab)}</h3><p class="dci">${esc(intro||fdTxt||'')}</p><p class="dcc" id="dcc"></p>${d.search||opts.length>14?`<input id="dcq" type="search" placeholder="Search…" aria-label="Search options" oninput="decList()">`:''}<div id="dcl" class="dcl"></div>${d.cust?`<div class="dccu"><input id="dccu" placeholder="${esc(d.cust)}" aria-label="Your own choice"><button type="button" onclick="decCust()">+ Add</button></div>`:''}<p class="dcb"><button type="button" onclick="decSave()">Save</button> <button type="button" class="x" onclick="closeM()">Cancel</button></p></div>`,560);decList()}
+function decList(){if(!DCS)return;const q=(($('dcq')||{}).value||'').toLowerCase().trim(),el=$('dcl');if(!el)return;
+ const shown=DCS.opts.filter(o=>!q||DCS.sel.has(o.n)||(o.n+' '+o.d).toLowerCase().includes(q));
+ el.innerHTML=shown.length?shown.map(o=>{const on=DCS.sel.has(o.n),dis=o.dis&&!on;return `<button type="button" class="dco${on?' on':''}" aria-pressed="${on}" ${dis?'disabled':''} data-n="${esc(o.n)}" onclick="decTog(this.dataset.n)"><span class="dcg" aria-hidden="true"></span><span class="dct"><b>${esc(o.n)}</b>${o.d?`<small>${esc(o.d)}</small>`:''}${o.note?`<em>${esc(o.note)}</em>`:''}</span></button>`}).join(''):'<p class="dci">Nothing found.</p>';
+ const c=$('dcc');if(c)c.innerHTML=`Choose <b>${DCS.n}</b> · <span class="${DCS.sel.size>=DCS.n?'ok':''}">${DCS.sel.size} chosen</span>`}
+function decTog(n){if(!DCS)return;if(DCS.sel.has(n))DCS.sel.delete(n);else{if(DCS.n===1)DCS.sel.clear();if(DCS.sel.size>=DCS.n){const c=$('dcc');if(c){c.classList.remove('shk');void c.offsetWidth;c.classList.add('shk')}return}DCS.sel.add(n)}decList()}
+function decCust(){const e=$('dccu');if(!e||!DCS)return;const n=e.value.trim();if(!n)return e.focus();if(!DCS.opts.some(o=>o.n===n))DCS.opts.unshift({n,d:'Your own'});e.value='';decTog(n)}
+function decSave(){if(!DCS)return;const {key,d,ctx}=DCS,vals=[...DCS.sel];DCS=null;closeM();
+ if(d.kind==='sub'){subPick(ctx.k==='main'?'main':String(ctx.k),vals[0]||'');return}
+ if(d.kind==='pact'&&ctx.k==='main'){pactPick(vals[0]||'');return}
+ decSet(key,vals)}
+/* ability score improvement: +2, +1/+1 or a feat */
+let ASIS=null;
+function asiOpen(key,r){const rec=decRec(key),a=rec.asi||{},m=rec.feat?'feat':Object.values(a).some(x=>x===2)?'2':Object.keys(a).length?'11':'2';ASIS={key,m,pick:Object.keys(a),feat:rec.feat||''};
+ modal(`<div class="dcm"><h3>Ability Score Improvement</h3><p class="dci">Level ${esc(String(r.lv))} ${esc(r.ctx.ck)}: raise one score by 2, two scores by 1 (no score above 20), or take a feat instead.</p><div class="asim" role="tablist">${[['2','+2 to one'],['11','+1 to two'],['feat','Feat']].map(x=>`<button type="button" class="asib" data-m="${x[0]}" onclick="ASIS.m=this.dataset.m;ASIS.pick=[];asiDraw()">${x[1]}</button>`).join('')}</div><div id="asib"></div><p class="dcb"><button type="button" onclick="asiSave()">Save</button> <button type="button" class="x" onclick="decSet('${key}',[]);closeM()">Clear</button> <button type="button" class="x" onclick="closeM()">Cancel</button></p></div>`,520);asiDraw()}
+function asiDraw(){const el=$('asib');if(!el||!ASIS)return;document.querySelectorAll('.asib').forEach(b=>{b.classList.toggle('on',b.dataset.m===ASIS.m);b.setAttribute('aria-selected',b.dataset.m===ASIS.m)});const v=C().v,own=decRec(ASIS.key).asi||{};
+ if(ASIS.m==='feat'){const fl=[...new Set(FEATS14.concat(SOD_FEATS.map(f=>f[0])))].sort();el.innerHTML=`<label for="asif">Feat</label><input id="asif" list="asifl" value="${esc(ASIS.feat)}" placeholder="e.g. Sentinel" oninput="ASIS.feat=this.value"><datalist id="asifl">${fl.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><p class="dci">The feat is added to your Feats list, where you can edit its description.</p>`;return}
+ const need=ASIS.m==='2'?1:2,step=ASIS.m==='2'?2:1;
+ el.innerHTML=`<p class="dcc">Choose <b>${need}</b> · ${ASIS.pick.length} chosen</p><div class="asig">${AB.map(a=>{const cur=(+v[a]||8)-(own[a]||0),on=ASIS.pick.includes(a),dis=!on&&cur+step>20;return `<button type="button" class="dco asia${on?' on':''}" ${dis?'disabled':''} aria-pressed="${on}" onclick="asiTog('${a}')"><span class="dcg" aria-hidden="true"></span><span class="dct"><b>${AN[a]}</b><small>${cur}${on?' → '+(cur+step):''}</small></span></button>`}).join('')}</div>`}
+function asiTog(a){const need=ASIS.m==='2'?1:2,i=ASIS.pick.indexOf(a);if(i>=0)ASIS.pick.splice(i,1);else{if(need===1)ASIS.pick=[];if(ASIS.pick.length>=need)return;ASIS.pick.push(a)}asiDraw()}
+function asiSave(){if(!ASIS)return;const {key,m}=ASIS;let vals=[],ex={};
+ if(m==='feat'){const f=String(ASIS.feat||'').trim();if(!f){const e=$('asif');if(e)e.focus();return}vals=['Feat ('+f+')'];ex.feat=f}
+ else{const need=m==='2'?1:2;if(ASIS.pick.length!==need)return;const st=m==='2'?2:1;ex.asi={};ASIS.pick.forEach(a=>ex.asi[a]=st);vals=ASIS.pick.map(a=>a[0].toUpperCase()+a.slice(1)+' +'+st)}
+ ASIS=null;closeM();decSet(key,vals,ex)}
+function decGo(){const p=document.querySelector('#fl .chip.dn')||$('fl');if(p){p.scrollIntoView({behavior:'smooth',block:'center'});if(p.classList.contains('dn')){p.classList.remove('pls');void p.offsetWidth;p.classList.add('pls')}}}
+
+/* ---------- Features & Traits: starred decisions ---------- */
+renderFeat=function(){const el=$('fl');if(!el)return;const v=C().v;if(v.auto){const t=decTransform(v);if(t!==v.auto){v.auto=t;save()}}let h='',pend=0;
+ const list=decCtxList();let ctx=null;
+ String(v.auto||'').split('\n').forEach(l=>{if(l.startsWith('══')){const nm=l.replace(/═/g,'').trim();ctx=decCtxOf(nm,list);h+=`<h4>${esc(nm)}</h4>`;return}
+  const m=l.match(/^(Lv (\d+)): (.*)$/);if(m){h+=`<div class="fr"><small>${m[1]}</small>${m[3].split(' • ').map(x=>{const r=decFind(ctx,+m[2],x);if(!r)return chip(x);if(!r.done){pend++;return `<a class="chip dn" role="button" tabindex="0" data-k="${esc(r.key)}" onclick="decOpen(this.dataset.k)" title="Decision needed">${esc(r.ch.length?r.lab+': '+r.ch.join(', '):r.lab)} <b class="dst" aria-hidden="true">✱</b><span class="dnt">Decision needed</span></a>`}
+   return `<a class="chip dc" role="button" tabindex="0" data-k="${esc(r.key)}" onclick="decOpen(this.dataset.k)" title="Change">${esc(r.lab)}: <b>${esc(r.ch.join(', '))}</b></a>`}).join('')}</div>`;return}
+  if(l.startsWith('• '))h+=`<div>${chip(l.slice(2))}</div>`;else if(l.trim())h+=`<div><small>${esc(l)}</small></div>`});
+ if(pend)h=`<button type="button" class="dnb" onclick="decGo()">✱ ${pend} decision${pend>1?'s':''} needed</button>`+h;
+ el.innerHTML=h||'<div class="empty"><svg class="art"><use href="#dr"/></svg><br>Pick a Class, Level and Race above to fill in your features and traits.</div>'};
+const _abNote55=abNote;abNote=function(){_abNote55();const v=C().v;AB.forEach(a=>{const e=document.getElementById('rb_'+a),s=+v['asi_'+a]||0;if(e&&s)e.textContent=(e.textContent?e.textContent+' · ':'')+'ASI +'+s+' included'})};
+
+/* ---------- spell slots (2014): every class, third casters, stale slots ---------- */
+function slotsCalc(){const v=C().v,E=decCtxList();if(!E.length)return null;
+ const ty=e=>{let t=CI[e.ck][2];if((e.ck==='Fighter'&&/eldritch knight/i.test(e.sub))||(e.ck==='Rogue'&&/arcane trickster/i.test(e.sub)))t='third';return t};
+ const norm=Array(9).fill(0),pact=Array(9).fill(0),sc=E.filter(e=>!['-','pact','ee'].includes(ty(e)));
+ if(sc.length===1){const e=sc[0],t=ty(e);(t==='third'?(e.l<3?Array(9).fill(0):slotsFor('full',Math.ceil(e.l/3))):slotsFor(t,e.l)).forEach((n,i)=>norm[i]=n)}
+ else if(sc.length>1){const cl=sc.reduce((a,e)=>{const t=ty(e);return a+(t==='full'?e.l:t==='halfup'?Math.ceil(e.l/2):t==='half'?Math.floor(e.l/2):Math.floor(e.l/3))},0);if(cl)slotsFor('full',cl).forEach((n,i)=>norm[i]=n)}
+ E.forEach(e=>{if(['pact','ee'].includes(ty(e)))slotsFor(ty(e),e.l).forEach((n,i)=>pact[i]+=n)});
+ return{norm,pact,casters:E.filter(e=>ty(e)!=='-'),third:E.find(e=>ty(e)==='third'),hasPact:E.some(e=>ty(e)==='pact'),hasEE:E.some(e=>ty(e)==='ee')}}
+function slotsApply(v){const s=slotsCalc();if(!s)return;for(let i=0;i<9;i++){const n=s.norm[i]+s.pact[i];v['st'+(i+1)]=n;v['se'+(i+1)]=Math.min(+v['se'+(i+1)]||0,n)}
+ if(!s.casters.length)v.scls='';else if(s.third&&s.casters.length===1){v.sab='int';v.scls=s.third.ck+' ('+s.third.sub+')'}}
+function slroHtml(){const v=C().v,s=slotsCalc(),row=(lab,arr,use,cls)=>{const ls=arr.map((n,i)=>[i+1,n]).filter(x=>x[1]);if(!ls.length)return '';return `<div class="slrr${cls?' '+cls:''}"><span class="slrt">${lab}</span>${ls.map(([l,n])=>{const u=Math.min(n,use[l-1]||0);use[l-1]-=u;return `<span class="sll" title="${n-u} of ${n} ${ORD(l)}-level slots left"><small>${ORD(l)}</small>${Array.from({length:n},(_,k)=>`<i class="g${k<n-u?' on':''}"></i>`).join('')}</span>`}).join('')}</div>`};
+ const use=[1,2,3,4,5,6,7,8,9].map(l=>+v['se'+l]||0);
+ if(!s){const a=[1,2,3,4,5,6,7,8,9].map(l=>+v['st'+l]||0);return a.some(Boolean)?row('Spell Slots',a,use):''}
+ const h=row('Spell Slots',s.norm,use)+row(s.hasEE&&!s.hasPact?'Earth Magic':'Pact Magic',s.pact,use,'pm" title="Back on a short rest');
+ return h}
+function slroDraw(){const b=document.querySelector('#p2 .slots');if(!b)return;let e=document.getElementById('slro');const h=slroHtml();if(!h){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='slro';e.className='slro';b.after(e)}e.innerHTML=h}
+
+/* ---------- 2014: a spell adds your ability modifier only when the spell says so ---------- */
+const SPMOD=['cure wounds','healing word','mass cure wounds','mass healing word','prayer of healing','spiritual weapon','heroism','shillelagh'];
+function spDefMod(s){const n=String(s.n||'').toLowerCase().trim();if(!n)return 0;
+ if(n==='eldritch blast')return decActive().some(r=>r.d.kind==='inv'&&r.ch.includes('Agonizing Blast'))?mod('cha'):0;
+ if(SPMOD.includes(n))return mod(V('sab','int'));const f=DB.sp.find(x=>x.n.toLowerCase()===n),t=String((f&&(f.d||f.desc))||'')+' '+String((typeof SPOFF!=='undefined'&&SPOFF[n])||'');
+ return /\+ ?your spellcasting ability modifier/i.test(t)?mod(V('sab','int')):0}
+
+/* ---------- Battle Mode: chosen options show up ---------- */
+BM_CF.push(
+ ...Object.keys(MMG).map(n=>bmF(n.toLowerCase(),n,n==='Quickened Spell'?'bon':'act','Sorcerer · Metamagic',MMG[n],{ac:'Sorcerer',ex:()=>MMG[n].split(':')[0]})),
+ bmF('repelling blast','Repelling Blast','act','Warlock · invocation','When an eldritch blast beam hits, push the creature up to 10 ft away from you.'),
+ bmF('eldritch spear','Eldritch Spear','act','Warlock · invocation','Eldritch blast range 300 ft.'),
+ bmF('thirsting blade','Thirsting Blade','act','Warlock · invocation','Attack twice with your pact weapon when you take the Attack action.',{ex:()=>'2 attacks'}),
+ bmF('lifedrinker','Lifedrinker','act','Warlock · invocation','Pact weapon hits deal extra necrotic damage equal to your Charisma modifier (minimum 1).',{ex:()=>'+'+Math.max(1,mod('cha'))+' necrotic'}),
+ bmF("devil’s sight","Devil’s Sight",'def','Warlock · invocation','You see normally in darkness, magical or not, out to 120 ft.'),
+ bmF('armor of shadows','Armor of Shadows','act','Warlock · invocation','Cast mage armor on yourself at will (AC 13 + Dex without armor).',{ex:()=>'AC '+(13+mod('dex'))}),
+ bmF('one with shadows','One with Shadows','act','Warlock · invocation','In dim light or darkness: action to turn invisible until you move or act.'),
+ bmF('escape the horde','Escape the Horde','def','Ranger · Hunter',HUNTD['Escape the Horde']),
+ bmF('multiattack defense','Multiattack Defense','def','Ranger · Hunter',HUNTD['Multiattack Defense'],{ex:()=>'+4 AC'}),
+ bmF('steel will','Steel Will','def','Ranger · Hunter',HUNTD['Steel Will']),
+ bmF('volley','Volley','act','Ranger · Hunter',HUNTD['Volley']),
+ bmF('whirlwind attack','Whirlwind Attack','act','Ranger · Hunter',HUNTD['Whirlwind Attack']),
+ bmF('stand against the tide','Stand Against the Tide','rea','Ranger · Hunter',HUNTD['Stand Against the Tide']));
+Object.entries(MMG).forEach(([n,d])=>{if(!FD[n.toLowerCase()])FD[n.toLowerCase()]=d});
+INV.forEach(([n,d])=>{const k=n.toLowerCase();if(!FD[k])FD[k]=d;FD[k.replace(/’/g,"'")]=FD[k]});
+Object.entries(HUNTD).forEach(([n,d])=>{if(!FD[n.toLowerCase()])FD[n.toLowerCase()]=d});
+Object.entries(FSTY).forEach(([n,d])=>{const k=n.toLowerCase();if(!FD[k])FD[k]=d});
+Object.assign(FD,{'magical secrets':'Learn two spells from any class (a level you can cast). They count as bard spells. Again at 14th and 18th level.','aura improvements':'Your Aura of Protection and Aura of Courage reach 30 ft.','eldritch invocations':'Fragments of forbidden knowledge: pick them in Features & Traits. More open up as you level.','metamagic':'Spend sorcery points to change how a spell works. Pick your options in Features & Traits.'});
+
+/* ---------- run after every auto-fill ---------- */
+function af55(){const c=C(),v=c.v;try{slotsApply(v)}catch(e){console.warn(e)}try{decAsiApply(v)}catch(e){console.warn(e)}if(v.auto)v.auto=decTransform(v);try{decSync()}catch(e){console.warn(e)}save()}
+/* each class keeps its own subclass when you switch class */
+function subSwap(){const v=C().v,n=bmCls();if(v._subck===undefined){v._subck=n;return}if(v._subck===n)return;v.subs=v.subs||{};if(v._subck)v.subs[v._subck]={sub:v.sub||'',subf:v.subf||''};const r=v.subs[n]||{};v.sub=r.sub||'';v.subf=r.subf||'';v._subck=n}
+const _af55=autoFill;autoFill=function(){try{subSwap()}catch(e){}_af55.apply(this,arguments);af55();draw()};
+const _draw55=draw;draw=function(){_draw55.apply(this,arguments);try{slroDraw()}catch(e){console.warn(e)}};
+
+/* ---------- help ---------- */
+{const k=HELP.findIndex(x=>x[1]=='Subclass'),cat=k>=0?HELP[k][0]:'app';
+ HELP.splice(k+1,0,[cat,'Decisions (✱)','Some class features ask you to choose: Fighting Style, Eldritch Invocations, Pact Boon, Metamagic, Expertise, Ability Score Improvement, Mystic Arcanum and more. In Features & Traits they get a star and “Decision needed”. Tap one, choose, Save: the choice shows in Features & Traits and everywhere it matters (ability scores, skills, Spells page, Feats, Battle Mode). Tap a chosen one to change it.','When your hero has to pick something, it gets a star. Tap the star and pick!','decision choice star fighting style invocation metamagic expertise asi feat arcanum']);
+ HE['Decisions (✱)']=['החלטות','כשהגיבור צריך לבחור משהו, יש לו כוכבית. לוחצים ובוחרים!'];
+ HEN['Decisions (✱)']='חלק מהיכולות של המקצוע דורשות בחירה: Fighting Style, Eldritch Invocations, Pact Boon, Metamagic, Expertise, Ability Score Improvement, Mystic Arcanum ועוד. ב-Features & Traits הן מסומנות בכוכבית ו-"Decision needed". לוחצים, בוחרים ושומרים: הבחירה מופיעה ב-Features & Traits ובכל מקום רלוונטי (ציוני יכולת, מיומנויות, דף הלחשים, Feats ו-Battle Mode). לחיצה על בחירה קיימת מאפשרת לשנות אותה.'}
+{const k=HELP.findIndex(x=>x[1]=='Spells page');if(k>=0){HELP[k][2]=HELP[k][2].replace(/^Spell slots \(\+ uses one, − gives it back\), /,'Your spell slots at the top (the DM marks used ones), ');}}
+window.__dec55=1;try{const c=C();if(c&&c.v&&c.v.cls)af55();draw()}catch(e){console.warn(e)}
+/* ===== v56: race choices · editable spell slots (DM keeps his own marks) · spells to choose · armor and shields → AC · subclass dropdown ===== */
+
+/* ---------- header: Pact Boon is a decision now, so Subclass stays on the Class row ---------- */
+pactBox=function(){return ''};
+const _sl56=subLines;subLines=function(ck,l){const need=subLv(ck);if(need&&l<need)return [];return _sl56(ck,l)};
+
+/* ---------- race: subraces (PHB 2014). SRD ones in full, others by name + ability bonus ---------- */
+const RSUB={
+ 'Elf':{'High Elf':{asi:{int:1},d:'Full rules (SRD). +1 Int, a wizard cantrip, weapon training.',f:['Elf Weapon Training (longsword, shortsword, shortbow, longbow)','High Elf Cantrip','Extra Language']},
+        'Wood Elf':{asi:{wis:1},d:'Name only: add its features yourself. +1 Wis.',f:[]},
+        'Dark Elf (Drow)':{asi:{cha:1},d:'Name only: add its features yourself. +1 Cha.',f:[]}},
+ 'Dwarf':{'Hill Dwarf':{asi:{wis:1},d:'Full rules (SRD). +1 Wis, extra hit points.',f:['Dwarven Toughness (+1 hit point maximum per level)']},
+          'Mountain Dwarf':{asi:{str:2},d:'Name only: add its features yourself. +2 Str.',f:[]}},
+ 'Halfling':{'Lightfoot':{asi:{cha:1},d:'Full rules (SRD). +1 Cha, hide behind bigger creatures.',f:['Naturally Stealthy (hide behind a creature at least one size larger)']},
+             'Stout':{asi:{con:1},d:'Name only: add its features yourself. +1 Con.',f:[]}},
+ 'Gnome':{'Rock Gnome':{asi:{con:1},d:'Full rules (SRD). +1 Con, tinkering.',f:['Artificer’s Lore (double proficiency on Int (History) about magic items, alchemy and technology)','Tinker (build tiny clockwork devices)']},
+          'Forest Gnome':{asi:{dex:1},d:'Name only: add its features yourself. +1 Dex.',f:[]}}};
+Object.assign(FD,{'subrace':'Many races have a subrace that adds an extra ability bonus and features. Pick it in Features & Traits.',
+ 'high elf cantrip':'You know one wizard cantrip of your choice. Intelligence is your spellcasting ability for it.',
+ 'elf weapon training':'Proficiency with the longsword, shortsword, shortbow and longbow.',
+ 'dwarven toughness':'Your hit point maximum goes up by 1, and by 1 again every time you gain a level.',
+ 'naturally stealthy':'You can try to hide even when you are only behind a creature at least one size larger than you.',
+ 'artificer’s lore':'Intelligence (History) checks about magic items, alchemical objects and technological devices: add double your proficiency bonus.',
+ 'tinker':'With tinker’s tools and 1 hour you can build a tiny clockwork device (AC 5, 1 HP) that lasts 24 hours.',
+ 'draconic ancestry':'Your dragon type sets your breath weapon’s shape and damage, and the damage you resist.',
+ 'skill versatility':'You gain proficiency in two skills of your choice.'});
+DECS.push(
+ {ck:'race',id:'da',re:/^Draconic Ancestry$/,t:'Draconic Ancestry',n:()=>1,opts:()=>Object.keys(DRAG).map(n=>({n:n+' ('+DRAG[n]+')',d:'Breath weapon and resistance: '+DRAG[n]})),intro:'Your dragon type sets the damage of your breath weapon and the damage type you resist.'},
+ {ck:'race',id:'hea',re:/^Ability Score Increase$/,rn:'Half-Elf',rasi:1,t:'Ability Score Increase',n:()=>2,opts:()=>AB.filter(a=>a!=='cha').map(a=>({n:AN[a],d:''})),intro:'Half-Elf: Charisma +2 is already included. Choose two other abilities to raise by 1.'},
+ {ck:'race',id:'sv',re:/^Skill Versatility/,t:'Skill Versatility',n:()=>2,kind:'pr',opts:skOpts('pr'),intro:'You gain proficiency in two skills of your choice.'},
+ {ck:'race',id:'sr',re:/^Subrace$/,t:'Subrace',n:()=>1,kind:'srace',opts:()=>{const r=raceOf(C().v),S=r&&RSUB[r[0]]||{};return Object.keys(S).map(n=>({n,d:S[n].d}))},intro:'Your subrace adds an ability bonus and features.'},
+ {ck:'race',id:'hec',re:/^High Elf Cantrip/,t:'High Elf Cantrip',n:()=>1,kind:'spell',opts:()=>spOptsD([0],'wizard')(),search:1,intro:'Choose one wizard cantrip. Intelligence is your spellcasting ability for it. It is added to your Spells page.'});
+const _dco56=decCtxOf;decCtxOf=function(name,list){const r=_dco56(name,list);if(r)return r;const ri=raceOf(C().v);return ri&&name===ri[0].toUpperCase()?{race:true,rn:ri[0],ck:'race',l:0,sub:'',k:'race',isSub:false}:null};
+const _df56=decFind;decFind=function(ctx,lv,item){const r=_df56(ctx,lv,item);if(!r)return r;if(r.d.rn&&(!ctx.race||ctx.rn!==r.d.rn))return null;
+ if(ctx.race){const rec=decRec(r.key);if(rec.rn&&rec.rn!==ctx.rn){r.ch=[];r.done=false;r.text=r.lab+'*'}}return r};
+decWalk=function(txt,cb){const list=decCtxList();let ctx=null;return String(txt||'').split('\n').map(l=>{
+ if(l.startsWith('══')){ctx=decCtxOf(l.replace(/═/g,'').trim(),list);return cb('h',l)??l}
+ const m=l.match(/^Lv (\d+): (.*)$/);
+ if(m&&ctx){const lv=+m[1];return 'Lv '+lv+': '+m[2].split(' • ').map(it=>{const r=decFind(ctx,lv,it);const o=cb('i',it,r);return o??(r?r.text:it)}).join(' • ')}
+ if(ctx&&ctx.race&&l.startsWith('• ')){const it=l.slice(2),r=decFind(ctx,0,it),o=cb('i',it,r);return '• '+(o??(r?r.text:it))}
+ return cb('l',l)??l}).join('\n')};
+decAsiApply=function(v){const rn=(raceOf(v)||[])[0],act=new Set(decActive().filter(r=>r.d.kind==='asi'||r.d.rasi||r.d.kind==='srace').map(r=>r.key)),t={};
+ Object.entries(decAll()).forEach(([k,r])=>{if(act.has(k)&&r.asi&&(!r.rn||r.rn===rn))Object.entries(r.asi).forEach(([a,n])=>t[a]=(t[a]||0)+n)});
+ AB.forEach(a=>{const o=+v['asi_'+a]||0,n=t[a]||0;if(o!==n){v[a]=(+v[a]||8)-o+n;v['asi_'+a]=n}})};
+const _ds56=decSave;decSave=function(){if(!DCS)return;const d=DCS.d,ctx=DCS.ctx,key=DCS.key,vals=[...DCS.sel];
+ if(ctx&&ctx.race){DCS=null;closeM();const ex={rn:ctx.rn};if(d.rasi){ex.asi={};vals.forEach(n=>{const a=AB.find(x=>AN[x]===n);if(a)ex.asi[a]=1})}
+  if(d.kind==='srace'){const S=RSUB[ctx.rn]&&RSUB[ctx.rn][vals[0]];if(S&&S.asi)ex.asi=Object.assign({},S.asi)}decSet(key,vals,ex);return}
+ _ds56()};
+const _ft56=featText;featText=function(ck,ri,l){const t=_ft56(ck,ri,l);if(!ri||!RSUB[ri[0]])return t;const L=t.split('\n'),i=L.indexOf('══ '+ri[0].toUpperCase()+' ══');if(i<0)return t;
+ let e=L.findIndex((x,k)=>k>i&&(x===''||/^══/.test(x)));if(e<0)e=L.length;const rec=decRec('race|sr|0'),ch=rec.v&&rec.rn===ri[0]?rec.v[0]:'',S=ch&&RSUB[ri[0]][ch];
+ L.splice(e,0,'• Subrace',...(S?S.f.map(x=>'• '+x):[]));return L.join('\n')};
+const dragCh=()=>{const r=decRec('race|da|0');return r.v&&r.rn===(raceOf(C().v)||[])[0]?String(r.v[0]):''};
+const _af56r=af55;af55=function(){_af56r();const v=C().v,ri=raceOf(v),rec=decRec('race|sr|0');
+ if(ri&&rec.v&&rec.rn===ri[0]&&/wood elf/i.test(rec.v[0]))v.spd='35 ft.';
+ /* breath weapon and resistance show the chosen dragon */
+ const dc=dragCh();if(dc&&v.auto){const ty=(dc.match(/\(([a-z]+)\)/)||[])[1];if(ty)v.auto=v.auto.replace(/Damage Resistance \((?:ancestry type|[a-z]+)\)/,'Damage Resistance ('+ty+')').replace(/Breath Weapon \((\d+d6)(?: [a-z]+)?, DC/,'Breath Weapon ($1 '+ty+', DC')}
+ /* a race you dropped takes its choices (skills, spells) with it */
+ const all=decAll(),rn=ri&&ri[0];Object.keys(all).forEach(k=>{if(k.startsWith('race|')&&all[k].rn&&all[k].rn!==rn){decUndo(all[k]);delete all[k]}});
+ try{acRecalc()}catch(e){console.warn(e)}save()};
+BM_CF.push(bmF('breath weapon','Breath Weapon','act','Dragonborn · racial','Exhale destructive energy once per short or long rest. Each creature in the area makes a Dex save: full damage on a failure, half on a success.',{ex:()=>{const c=dragCh(),ty=(c.match(/\(([a-z]+)\)/)||[])[1],col=c.split(' ')[0],line=['Black','Blue','Brass','Bronze','Copper'].includes(col),L=Math.max(1,+C().v.lvl||1);return (ty?ty+' · ':'')+(c?(line?'5×30 ft line':'15 ft cone')+' · ':'')+'DC '+(8+mod('con')+pb())+' Dex · '+(L<6?2:L<11?3:L<16?4:5)+'d6'}}));
+
+
+/* ---------- Features & Traits: race decisions get the star too ---------- */
+const decChip=r=>!r.done?`<a class="chip dn" role="button" tabindex="0" data-k="${esc(r.key)}" onclick="decOpen(this.dataset.k)" title="Decision needed">${esc(r.ch.length?r.lab+': '+r.ch.join(', '):r.lab)} <b class="dst" aria-hidden="true">✱</b><span class="dnt">Decision needed</span></a>`:`<a class="chip dc" role="button" tabindex="0" data-k="${esc(r.key)}" onclick="decOpen(this.dataset.k)" title="Change">${esc(r.lab)}: <b>${esc(r.ch.join(', '))}</b></a>`;
+renderFeat=function(){const el=$('fl');if(!el)return;const v=C().v;if(v.auto){const t=decTransform(v);if(t!==v.auto){v.auto=t;save()}}let h='',pend=0;const list=decCtxList();let ctx=null;
+ String(v.auto||'').split('\n').forEach(l=>{if(l.startsWith('══')){const nm=l.replace(/═/g,'').trim();ctx=decCtxOf(nm,list);h+=`<h4>${esc(nm)}</h4>`;return}
+  const m=l.match(/^(Lv (\d+)): (.*)$/);if(m){h+=`<div class="fr"><small>${m[1]}</small>${m[3].split(' • ').map(x=>{const r=decFind(ctx,+m[2],x);if(!r)return chip(x);if(!r.done)pend++;return decChip(r)}).join('')}</div>`;return}
+  if(l.startsWith('• ')){const r=ctx&&ctx.race?decFind(ctx,0,l.slice(2)):null;if(r){if(!r.done)pend++;h+=`<div>${decChip(r)}</div>`}else h+=`<div>${chip(l.slice(2))}</div>`}else if(l.trim())h+=`<div><small>${esc(l)}</small></div>`});
+ if(pend)h=`<button type="button" class="dnb" onclick="decGo()">✱ ${pend} decision${pend>1?'s':''} needed</button>`+h;
+ el.innerHTML=h||'<div class="empty"><svg class="art"><use href="#dr"/></svg><br>Pick a Class, Level and Race above to fill in your features and traits.</div>'};
+
+/* ---------- spell slots: tap to use / restore, ✎ to edit; the DM tracks his own marks ---------- */
+slroHtml=function(){const v=C().v,s=slotsCalc(),use=[1,2,3,4,5,6,7,8,9].map(l=>+v['se'+l]||0);
+ const row=(lab,arr,cls)=>{const ls=arr.map((n,i)=>[i+1,n]).filter(x=>x[1]);if(!ls.length)return '';return `<div class="slrr${cls?' '+cls:''}"><span class="slrt">${lab}</span>${ls.map(([l,n])=>{const u=Math.min(n,use[l-1]||0);use[l-1]-=u;return `<span class="sll" title="${n-u} of ${n} ${ORD(l)}-level slots left"><small>${ORD(l)}</small>${Array.from({length:n},(_,k)=>{const on=k<n-u;return `<button type="button" class="gem${on?' on':''}" aria-label="${ORD(l)} level slot ${k+1} of ${n}, ${on?'available. Tap to use':'used. Tap to restore'}" onclick="slUse(${l},${on?1:0})"></button>`}).join('')}</span>`}).join('')}</div>`};
+ let h='';
+ if(!s||v.stMan){const a=[1,2,3,4,5,6,7,8,9].map(l=>+v['st'+l]||0);h=a.some(Boolean)?row('Spell Slots',a):''}
+ else h=row('Spell Slots',s.norm)+row(s.hasEE&&!s.hasPact?'Earth Magic':'Pact Magic',s.pact,'pm');
+ const ed=v._sled?`<div class="sled">${[1,2,3,4,5,6,7,8,9].map(l=>`<label class="sle"><b>${ORD(l)}</b><input class="nm" type="number" min="0" max="9" inputmode="numeric" value="${+v['st'+l]||0}" title="Total ${ORD(l)}-level slots" aria-label="Total ${ORD(l)}-level slots" onchange="slSet(${l},this.value)"></label>`).join('')}${v.stMan?'<button type="button" class="sm slauto" onclick="slAuto()">↺ Automatic</button>':''}</div>`:'';
+ const cast=!!(s&&s.casters.length)||h;if(!cast&&!v._sled)return '';
+ return `<button type="button" class="sm sleb${v._sled?' on':''}" aria-label="Edit spell slots" aria-expanded="${!!v._sled}" title="Edit spell slots" onclick="slEd()">✎</button>`+(h||'<div class="slrr"><span class="slrt">Spell Slots</span><small>none yet</small></div>')+ed};
+function slUse(l,on){const v=C().v,t=+v['st'+l]||0,u=Math.min(t,+v['se'+l]||0);set('se'+l,Math.max(0,Math.min(t,u+(on?1:-1))));slroDraw()}
+function slEd(){const v=C().v;v._sled=v._sled?0:1;save();slroDraw()}
+function slSet(l,val){const v=C().v;v['st'+l]=Math.max(0,Math.min(9,+val||0));v.stMan=1;v['se'+l]=Math.min(+v['se'+l]||0,v['st'+l]);save();draw()}
+function slAuto(){const v=C().v;delete v.stMan;save();autoFill()}
+const _af56m=autoFill;autoFill=function(){const v=C().v,m=v.stMan?[1,2,3,4,5,6,7,8,9].map(i=>v['st'+i]):null;_af56m.apply(this,arguments);if(m){const w=C().v;m.forEach((n,i)=>{w['st'+(i+1)]=n;w['se'+(i+1)]=Math.min(+w['se'+(i+1)]||0,+n||0)});save();draw()}};
+const _sa56=slotsApply;slotsApply=function(v){if(v.stMan){for(let i=1;i<=9;i++)v['se'+i]=Math.min(+v['se'+i]||0,+v['st'+i]||0);return}_sa56(v)};
+/* DM Party: his marks are his own tracking. They never change the player's sheet */
+dmSlot=function(id,l,k){const ch=chOf(id);if(!ch)return;const t=withChar(id,()=>N('st'+l)),d=dmS();d.slm=d.slm||{};const m=d.slm[id]=d.slm[id]||{},cur=Math.min(t,m[l]!==undefined?+m[l]:withChar(id,()=>N('se'+l))),rem=t-cur,nr=k<rem?rem-1:rem+1;m[l]=t-nr;save();dmToolsDraw()};
+function dmSlReset(id){const d=dmS();if(d.slm)delete d.slm[id];save();dmToolsDraw()}
+const _pcs56=pcStats;pcStats=function(id){const s=_pcs56(id),m=(dmS().slm||{})[id];s.slo=!!(m&&Object.keys(m).length);if(s.slo)s.sl=s.sl.map(([l,t,e])=>[l,t,m[l]!==undefined?Math.min(t,+m[l]):e]);return s};
+
+/* ---------- spells to choose (2014 class tables) ---------- */
+const cntAt=(L,a)=>a.reduce((n,[l,x])=>L>=l?x:n,0);
+const SPREQ={
+ Bard:L=>({c:cntAt(L,[[1,2],[4,3],[10,4]]),k:[4,5,6,7,8,9,10,11,12,14,15,15,16,18,19,19,20,22,22,22][L-1]}),
+ Sorcerer:L=>({c:cntAt(L,[[1,4],[4,5],[10,6]]),k:[2,3,4,5,6,7,8,9,10,11,12,12,13,13,14,14,15,15,15,15][L-1]}),
+ Warlock:L=>({c:cntAt(L,[[1,2],[4,3],[10,4]]),k:[2,3,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15][L-1]}),
+ Ranger:L=>({k:[0,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11][L-1]}),
+ Cleric:L=>({c:cntAt(L,[[1,3],[4,4],[10,5]]),p:Math.max(1,L+mod('wis'))}),
+ Druid:L=>({c:cntAt(L,[[1,2],[4,3],[10,4]]),p:Math.max(1,L+mod('wis'))}),
+ Wizard:L=>({c:cntAt(L,[[1,3],[4,4],[10,5]]),p:Math.max(1,L+mod('int')),b:6+2*(L-1)}),
+ Paladin:L=>({p:L<2?0:Math.max(1,Math.floor(L/2)+mod('cha'))}),
+ Artificer:L=>({c:cntAt(L,[[1,2],[10,3],[14,4]]),p:Math.max(1,Math.floor(L/2)+mod('int'))}),
+ EK:L=>({c:L<3?0:L<10?2:3,k:[0,0,3,4,4,4,5,6,6,7,8,8,9,10,10,11,11,11,12,13][L-1]}),
+ AT:L=>({c:L<3?0:L<10?3:4,k:[0,0,3,4,4,4,5,6,6,7,8,8,9,10,10,11,11,11,12,13][L-1]})};
+function sreqState(){const c=C(),E=decCtxList().filter(e=>e.l>0),fx=new Set();Object.values(decAll()).forEach(r=>((r.fx&&r.fx.sp)||[]).forEach(n=>fx.add(String(n).toLowerCase())));
+ const sp=(c.spells||[]).filter(s=>s.n&&String(s.n).trim()&&!fx.has(String(s.n).toLowerCase())),haveC=sp.filter(s=>+s.l===0).length,haveS=sp.filter(s=>+s.l>0).length;
+ let nC=0,nS=0,names=[],kind='';
+ E.forEach(e=>{const L=Math.min(e.l,20);let f=SPREQ[e.ck];if(e.ck==='Fighter')f=/eldritch knight/i.test(e.sub)?SPREQ.EK:null;if(e.ck==='Rogue')f=/arcane trickster/i.test(e.sub)?SPREQ.AT:null;if(!f)return;const r=f(L);
+  const cc=r.c||0,ss=(r.k!==undefined?r.k:r.p)||0;if(!cc&&!ss)return;nC+=cc;nS+=ss;kind=r.k!==undefined?'known':'prepared';names.push(e.ck+' '+L+': '+[cc?cc+' cantrip'+(cc>1?'s':''):'',ss?ss+(r.k!==undefined?' spell'+(ss>1?'s':'')+' known':' prepared'):''].filter(Boolean).join(' + ')+(r.b?' (spellbook: '+r.b+')':''))});
+ const lowC=nC>0&&haveC<nC,lowS=nS>0&&haveS<nS;return{nC,nS,haveC,haveS,kind,names,missing:lowC||lowS,txt:[nC?'cantrips '+haveC+'/'+nC:'',nS?(kind==='prepared'?'prepared ':'spells ')+haveS+'/'+nS:''].filter(Boolean).join(', ')}}
+function sreqDraw(){const q=sreqState();let e=document.getElementById('sreq');if(!q.nC&&!q.nS){if(e)e.remove();return}
+ const chip=(lab,have,need)=>{if(!need)return '';const st=have<need?'low':have>need?'hi':'ok';return `<span class="sqc ${st}" title="${st==='low'?'Choose '+(need-have)+' more':st==='hi'?have-need+' too many':'Done'}">${lab} <b>${have}/${need}</b> ${st==='ok'?'✓':st==='low'?'<i>✱</i>':'!'}</span>`};
+ const h=`<b class="sqh">Spells to choose</b><div class="sqr">${chip('Cantrips',q.haveC,q.nC)}${chip(q.kind==='prepared'?'Prepared':'Spells known',q.haveS,q.nS)}</div><small class="sqn">${q.names.map(esc).join(' · ')}${q.kind==='prepared'?' · you can swap prepared spells after a long rest':''}</small>`;
+ if(!e){e=document.createElement('div');e.id='sreq';e.className='sreq';const a=document.getElementById('slro')||document.querySelector('#p2 .slots');if(!a)return;a.after(e)}e.className='sreq'+(q.missing?' need':'');e.innerHTML=h}
+const _rd56=rowsDraw;rowsDraw=function(){_rd56.apply(this,arguments);try{sreqDraw()}catch(e){}};
+const _dp56=decPending;decPending=function(){const o=_dp56();try{const q=sreqState();if(q.missing)o.push('Spells page: '+q.txt)}catch(e){}return o};
+
+/* ---------- armor and shields → AC ---------- */
+const ARM={
+ 'padded':['Padded','Light',11,null,0,1],'leather':['Leather','Light',11,null,0,0],'studded leather':['Studded Leather','Light',12,null,0,0],
+ 'hide':['Hide','Medium',12,2,0,0],'chain shirt':['Chain Shirt','Medium',13,2,0,0],'scale mail':['Scale Mail','Medium',14,2,0,1],'breastplate':['Breastplate','Medium',14,2,0,0],'half plate':['Half Plate','Medium',15,2,0,1],
+ 'ring mail':['Ring Mail','Heavy',14,0,0,1],'chain mail':['Chain Mail','Heavy',16,0,13,1],'splint':['Splint','Heavy',17,0,15,1],'plate':['Plate','Heavy',18,0,15,1],
+ 'shield':['Shield','Shield',2,null,0,0]};
+const armKey=n=>String(n||'').toLowerCase().replace(/\s*\+\d+\s*$/,'').replace(/\s*(armor|armour)\s*$/,'').trim();
+const armOf=it=>it&&ARM[armKey(it.n)]||null;
+const armBon=it=>{if(it.mb!==undefined&&it.mb!=='')return +it.mb||0;const m=String(it.n||'').match(/\+(\d+)\s*$/);return m?+m[1]:0};
+[['Padded Armor','Light armor · AC 11 + Dex · stealth disadvantage'],['Leather Armor','Light armor · AC 11 + Dex'],['Studded Leather Armor','Light armor · AC 12 + Dex'],['Hide Armor','Medium armor · AC 12 + Dex (max 2)'],['Chain Shirt','Medium armor · AC 13 + Dex (max 2)'],['Scale Mail','Medium armor · AC 14 + Dex (max 2) · stealth disadvantage'],['Breastplate','Medium armor · AC 14 + Dex (max 2)'],['Half Plate Armor','Medium armor · AC 15 + Dex (max 2) · stealth disadvantage'],['Ring Mail','Heavy armor · AC 14 · stealth disadvantage'],['Chain Mail','Heavy armor · AC 16 · Str 13 · stealth disadvantage'],['Splint Armor','Heavy armor · AC 17 · Str 15 · stealth disadvantage'],['Plate Armor','Heavy armor · AC 18 · Str 15 · stealth disadvantage'],['Shield','+2 AC while held']].forEach(a=>{if(!ITEMS.some(x=>armKey(x[0])===armKey(a[0])))ITEMS.push(a)});
+function acNow(){const v=C().v,items=ITM().filter(i=>i.worn&&armOf(i)),body=items.find(i=>armOf(i)[1]!=='Shield'),sh=items.find(i=>armOf(i)[1]==='Shield'),dex=mod('dex'),parts=[];let ac;
+ if(body){const a=armOf(body);ac=a[2]+armBon(body)+(a[1]==='Heavy'?0:a[3]===null?dex:Math.min(dex,a[3]));parts.push(a[0]+(armBon(body)?' +'+armBon(body):''))}
+ else{const L=mcLv(),opts=[10+dex];if(L.Barbarian)opts.push(10+dex+mod('con'));if(L.Monk&&!sh)opts.push(10+dex+mod('wis'));if(decCtxList().some(e=>e.ck==='Sorcerer'&&/draconic/i.test(e.sub)))opts.push(13+dex);ac=Math.max(...opts);parts.push('No armor')}
+ if(sh){ac+=2+armBon(sh);parts.push('Shield'+(armBon(sh)?' +'+armBon(sh):''))}
+ if(body&&decActive().some(r=>(r.ch||[]).includes('Defense')&&/^(fs|afs)$/.test(r.d.id))){ac+=1;parts.push('Defense +1')}
+ return{ac,parts}}
+function acRecalc(){const v=C().v;if(!v.acAuto)return;const n=acNow().ac;if(+v.ac!==n){v.ac=n;save()}const i=document.querySelector('input[aria-label="Armor Class"]');if(i&&+i.value!==n)i.value=n;acMark()}
+function acMark(){const v=C().v,l=document.querySelector('.stat label');const lab=[...document.querySelectorAll('.stat label')].find(x=>/^Armor Class/.test(x.textContent));if(!lab)return;const on=!!v.acAuto;lab.innerHTML='Armor Class'+(on?' <small class="acat" title="Calculated from your worn armor and shield. Type a number to set it yourself.">auto</small>':'')}
+const _set56=set;set=function(k,val,re){if(k==='ac')C().v.acAuto=0;return _set56.apply(this,arguments)};
+const _calc56=calc;calc=function(){_calc56.apply(this,arguments);try{acRecalc()}catch(e){}};
+const _id56=itemsDraw;itemsDraw=function(){_id56.apply(this,arguments);const a=ITM();document.querySelectorAll('#eql .eqr').forEach((r,i)=>{const it=a[i],ar=armOf(it);if(!ar)return;const nb=r.querySelector('.eqnb');if(!nb)return;nb.insertAdjacentHTML('beforebegin',`<button type="button" class="sm eqarm${it.worn?' on':''}" title="${esc(ar[0])}: stats, wear" aria-label="${esc(ar[0])} stats" onclick="armOpen(${i})">🛡</button>`)})};
+function armOpen(i){const it=ITM()[i],ar=armOf(it);if(!it||!ar)return;const sh=ar[1]==='Shield',b=armBon(it),str=+N('str')||10;
+ const rows=[['Type',sh?'Shield':ar[1]+' armor'],['Armor Class',sh?'+2 while held':ar[2]+(ar[1]==='Heavy'?'':' + Dex'+(ar[3]!==null?' (max '+ar[3]+')':''))],...(ar[4]?[['Strength needed',ar[4]+(str<ar[4]?' — yours is '+str+': speed −10 ft':'')]]:[]),...(ar[5]?[['Stealth','Disadvantage']]:[])];
+ const w=!!it.worn;modal(`<div class="dcm"><h3>${esc(it.n||ar[0])}</h3><table class="hlt">${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table><p class="dcc">Magic bonus <button type="button" class="sm" aria-label="Less" onclick="armBonus(${i},-1)">−</button> <b>${b>=0?'+':''}${b}</b> <button type="button" class="sm" aria-label="More" onclick="armBonus(${i},1)">+</button></p><p class="dci">${w?'Worn now. Your Armor Class is '+acNow().ac+' ('+acNow().parts.join(', ')+').':'Wear it and your Armor Class is calculated for you.'}</p><p class="dcb"><button type="button" onclick="armWear(${i})">${w?'Take off':'Wear'}</button> <button type="button" class="x" onclick="closeM()">Close</button></p></div>`,460)}
+function armBonus(i,d){const it=ITM()[i];if(!it)return;it.mb=Math.max(0,Math.min(5,armBon(it)+d));save();if(it.worn)acRecalc();armOpen(i)}
+function armWear(i){const a=ITM(),it=a[i],ar=armOf(it);if(!it||!ar)return;const sh=ar[1]==='Shield';if(!it.worn)a.forEach((x,k)=>{const o=armOf(x);if(k!==i&&x.worn&&o&&(o[1]==='Shield')===sh)x.worn=0});it.worn=it.worn?0:1;C().v.acAuto=1;save();acRecalc();closeM();itemsDraw();draw()}
+const _draw56=draw;draw=function(){_draw56.apply(this,arguments);try{acMark()}catch(e){}};
+
+/* ---------- help ---------- */
+{const k=HELP.findIndex(x=>x[1]=='Decisions (✱)'),cat=k>=0?HELP[k][0]:'app';
+ HELP.splice(k+1,0,[cat,'Armor & shields','In Equipment, armor and shields get a 🛡 button: it shows their stats and lets you wear them (and add a magic bonus). Your Armor Class is then calculated for you: armor, Dex (with the armor’s limit), shield, Unarmored Defense, Defense fighting style. Type your own number in Armor Class to switch the automatic calculation off.','Put on armor and your shield number goes up by itself!','armor shield ac armour wear']);
+ HE['Armor & shields']=['שריון ומגנים','לוחצים על 🛡 ליד הפריט.'];
+ HEN['Armor & shields']='בציוד, שריונות ומגנים מקבלים כפתור 🛡 שמציג את הסטטים ומאפשר ללבוש אותם (ולהוסיף בונוס קסם). ה-AC מחושב אוטומטית: שריון, Dex (עם המגבלה של השריון), מגן, Unarmored Defense וסגנון הלחימה Defense. הקלדה ידנית בשדה Armor Class מכבה את החישוב האוטומטי.'}
+{const k=HELP.findIndex(x=>x[1]=='Decisions (✱)');if(k>=0){HELP[k][2]+=' Race choices (Dragonborn ancestry, Half-Elf abilities and skills, subraces) work the same way. The Spells page shows how many cantrips and spells your class needs.'}}
+window.__r56=1;try{af55();draw()}catch(e){console.warn(e)}
+
+document.head.insertAdjacentHTML('beforeend','<style>'+'/* ===== v56 ===== */\n.sleb{float:right;width:36px;min-width:36px;height:36px;min-height:36px!important;padding:0;border-radius:50%}\n.sleb.on{background:var(--red)!important;color:#fff!important}\n.slro{overflow:hidden}\n.slro .gem{width:26px;height:28px;min-height:28px!important}\n.slrr.pm .gem.on::before{background:linear-gradient(135deg,#d7a8ff,#7a3fc0);border-color:#5a2a94;box-shadow:0 0 4px #9a5ad8aa}\n.sled{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:10px;clear:both}\n.sled .sle{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem}\n.sled .sle input{width:100%;min-width:0;text-align:center;padding:4px 0}\n.sled .slauto{grid-column:1/-1;margin-top:4px;min-height:40px}\n@media (max-width:520px){.sled{grid-template-columns:repeat(5,minmax(0,1fr))}}\n.sreq{margin:0 0 12px;padding:8px 10px;border:1px dashed var(--gold);border-radius:10px;text-align:center}\n.sreq.need{border:2px dashed var(--red)}\n.sreq .sqh{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}\n.sreq .sqr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 4px}\n.sreq .sqc{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;min-height:34px;border-radius:12px;border:2px solid var(--gold);background:var(--card);font-size:.9rem}\n.sreq .sqc.ok{border-color:#2a9d8f;background:color-mix(in srgb,#2a9d8f 12%,var(--card))}\n.sreq .sqc.low{border:2px dashed var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}\n.sreq .sqc.low i{color:var(--red);font-style:normal}\n.sreq .sqc.hi{border-color:#c77d00}\n.sreq .sqn{display:block;opacity:.85;line-height:1.35}\nbody.dark .sreq .sqc.low,body[data-theme=sandsnight] .sreq .sqc.low{border-color:#ff7a66;background:#3a1512;color:#ffd9d2}\nbody.dark .sreq.need,body[data-theme=sandsnight] .sreq.need{border-color:#ff7a66}\nbody.dark .sreq .sqc.ok,body[data-theme=sandsnight] .sreq .sqc.ok{background:#0f2a27;color:#d6f5f0}\n.eqarm{flex:none}\n.eqarm.on{background:linear-gradient(135deg,#7fe3d6,#1f8a7d)!important;border-color:#16695f!important}\n.acat{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:#2a9d8f;font-weight:700;margin-left:4px;cursor:help}\n.slrs{flex:none;min-width:28px;min-height:28px!important;padding:0}\n'+'</style>');
+
+
+document.head.insertAdjacentHTML('beforeend','<style>'+'/* ===== v55: decisions · read-only spell slots ===== */\n.dnb{display:block;width:100%;margin:0 0 10px;padding:10px 12px;min-height:44px;border:2px solid var(--red)!important;border-radius:10px;background:color-mix(in srgb,var(--red) 14%,var(--card))!important;color:var(--red);font-weight:700;letter-spacing:.03em;cursor:pointer;text-align:center}\n.chip.dn{border:2px dashed var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card));font-weight:700;text-align:center;vertical-align:top}\n.chip.dn .dst{color:var(--red);font-size:1.05em}\n.chip.dn .dnt{display:block;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:700;line-height:1.3}\n.chip.dc{border:2px solid #2a9d8f;background:color-mix(in srgb,#2a9d8f 10%,var(--card))}\n.chip.dc b{font-weight:700}\n.chip.pls{animation:dnpls .9s ease 2}\n@keyframes dnpls{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 35%,transparent)}}\nbody.dark .chip.dn,body[data-theme=sandsnight] .chip.dn{border-color:#ff7a66;color:#ffd9d2;background:#3a1512}\nbody.dark .chip.dn .dst,body.dark .chip.dn .dnt,body[data-theme=sandsnight] .chip.dn .dst,body[data-theme=sandsnight] .chip.dn .dnt{color:#ff9c8c}\nbody.dark .dnb,body[data-theme=sandsnight] .dnb{color:#ffd9d2;border-color:#ff7a66!important;background:#3a1512!important}\nbody.dark .chip.dc,body[data-theme=sandsnight] .chip.dc{border-color:#3cc4b4;background:#0f2a27;color:#d6f5f0}\n.dcm h3{text-align:center;font-size:1.3rem;margin:0 0 6px}\n.dcm .dci{text-align:center;margin:0 0 10px;font-size:.92rem;line-height:1.45}\n.dcm .dcc{text-align:center;margin:0 0 8px;font-size:.95rem}\n.dcm .dcc .ok{color:#2a9d8f;font-weight:700}\n.dcm .dcc.shk{animation:dcshk .35s}\n@keyframes dcshk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}\n.dcm input[type=search],.dcm .dccu input,.dcm #asif{width:100%;box-sizing:border-box;margin:0 0 8px;min-height:40px}\n.dcl{display:flex;flex-direction:column;gap:6px}\n.dco{display:flex!important;align-items:flex-start;gap:10px;width:100%;text-align:left!important;padding:9px 12px!important;min-height:44px;border:2px solid var(--gold)!important;border-radius:10px!important;background:var(--card)!important;color:inherit!important;cursor:pointer;box-shadow:none!important}\n.dco .dct{display:flex;flex-direction:column;gap:2px;min-width:0}\n.dco .dct b{font-size:1rem}\n.dco .dct small{opacity:.85;font-size:.8rem;line-height:1.35}\n.dco .dct em{font-size:.75rem;color:var(--red);font-style:normal;font-weight:700}\n.dco .dcg{flex:0 0 22px;height:22px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}\n.dco .dcg::before{content:"";width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--gold);border-radius:2px;background:#0001}\n.dco.on{border-color:#2a9d8f!important;background:color-mix(in srgb,#2a9d8f 14%,var(--card))!important}\n.dco.on .dcg::before{background:linear-gradient(135deg,#7fe3d6,#1f8a7d);border-color:#16695f;box-shadow:0 0 5px #2a9d8faa}\n.dco[disabled]{opacity:.45;cursor:not-allowed}\n.dccu{display:flex;gap:8px;margin-top:8px}.dccu input{margin:0!important}.dccu button{white-space:nowrap}\n.dcb{text-align:center;margin:14px 0 0}\n.asim{display:flex;gap:6px;justify-content:center;margin:0 0 10px}\n.asim .asib{flex:1;min-height:44px;font-weight:700}\n.asim .asib.on{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}\n.asig{display:grid;grid-template-columns:1fr 1fr;gap:6px}\n.slro{margin:0 0 12px;padding:8px 10px;border:1px dashed var(--gold);border-radius:10px;text-align:center}\n.slrr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px}\n.slrr+.slrr{margin-top:6px;padding-top:6px;border-top:1px dotted var(--gold)}\n.slrt{font-weight:700;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;flex-basis:100%}\n.sll{display:inline-flex;align-items:center;gap:1px}\n.sll small{font-weight:700;margin-right:4px}\n.sll i.g{width:16px;height:18px;display:inline-flex;align-items:center;justify-content:center}\n.sll i.g::before{content:"";width:9px;height:9px;transform:rotate(45deg);border:2px solid var(--gold);border-radius:2px;background:#0001}\n.sll i.g.on::before{background:linear-gradient(135deg,#9fe0ff,#2a86c9);border-color:#1d5f9a;box-shadow:0 0 4px #3aa0d8aa}\n.slrr.pm i.g.on::before{background:linear-gradient(135deg,#d7a8ff,#7a3fc0);border-color:#5a2a94;box-shadow:0 0 4px #9a5ad8aa}\n.slrn{display:block;margin-top:4px;opacity:.85}\n@media (prefers-reduced-motion:reduce){.chip.pls,.dcm .dcc.shk{animation:none}}\n'+'</style>');
+
 </script></body></html>
