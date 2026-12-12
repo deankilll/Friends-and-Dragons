@@ -1777,7 +1777,7 @@ const blank=()=>({id:uid(),v:{},atk:[],inv:[],items:[],spells:[],rolls:[],cb:[],
 let S;try{S=JSON.parse(localStorage.fdData)}catch(e){}
 if(!S||!S.chars||!S.chars.length){const c=blank();c.v.name='New Hero';S={cur:c.id,chars:[c]}}
 
-const APP_VER='1.70';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
+const APP_VER='1.76';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
 const SN_COL={NPC:'#2f5d8a',Loot:'#8a5a14',Quest:'#7a1a14',Clue:'#3d6b3a',Rule:'#5b4a7a'},SN_TAGS=Object.keys(SN_COL);
 let snOpen=false,snTab='notes',snFil='All',snTag='Quest',snView=null;
 const $=id=>document.getElementById(id);
@@ -3325,7 +3325,7 @@ function bsTog(){const d=dmS();d.bsc=d.bsc?0:1;save();battleDraw()}
 /* in a shared campaign only the DM moves turns and rounds */
 const rdLocked=()=>{try{const c=CL();return !!(c&&c.code&&!c.dm)}catch(e){return false}};
 function bsRound(dl){if(rdLocked())return;const d=dmS(),o=+d.rd||1;d.rd=Math.max(1,o+dl);if(d.rd>o)fxTick(d.rd-o);save();battleDraw();try{cbDraw()}catch(e){}}
-function fxTick(n){const gone=[];S.chars.forEach(ch=>{const a=ch.v.fx;if(!Array.isArray(a))return;ch.v.fx=a.filter(f=>{if(f.r===''||f.r==null)return true;f.r=Math.max(0,+f.r-n);if(f.r>0)return true;if(ch.id==S.cur)gone.push(f.n);return false})});if(gone.length)bsToast('Ended: '+gone.join(', '));
+function fxTick(n){const gone=[];S.chars.forEach(ch=>{const a=ch.v.fx;if(!Array.isArray(a))return;ch.v.fx=a.filter(f=>{if(f.r===''||f.r==null)return true;f.r=Math.max(0,+f.r-n);if(f.r>0)return true;if(ch.id==S.cur)gone.push(f.n);return false})});if(gone.length)g75Gone=gone;
  {cnTick(n)}}
 function bsToast(t){const o=$('bstst');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div id="bstst" role="status">${esc(t)}</div>`);setTimeout(()=>{const e=$('bstst');if(e)e.remove()},2600)}
 function bsCond(n){const v=bS(),i=v.cond.indexOf(n);if(i<0)v.cond.push(n);else v.cond.splice(i,1);save();battleDraw()}
@@ -3333,7 +3333,7 @@ function bsExh(dl){const v=bS();v.exh=Math.max(0,Math.min(6,(+v.exh||0)+dl));sav
 function bsConc(){const v=bS(),sp=C().spells.filter(s=>s.n).map(s=>s.n);modal(`<h3>Concentration</h3><label for="bcn">Spell or effect</label><input id="bcn" list="bcl" value="${esc((v.conc||{}).n||'')}" placeholder="e.g. Hex"><datalist id="bcl">${sp.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><p style="text-align:center"><button type="button" onclick="bsConcSet()">Concentrate</button> <button type="button" class="x" onclick="closeM()">Cancel</button></p>`,420);setTimeout(()=>{const e=$('bcn');if(e)e.focus()},0)}
 function bsConcSet(){const n=($('bcn').value||'').trim(),v=bS();closeM();if(!n)return;const old=v.conc&&v.conc.n;v.conc={n,r:+dmS().rd||1};if(old&&old!==n)bsToast('Dropped '+old);save();battleDraw()}
 function bsDrop(){const v=bS(),n=v.conc&&v.conc.n;delete v.conc;v.fx=v.fx.filter(f=>!(f.c&&f.cn&&f.cn===n));save();battleDraw();if(n)bsToast('Dropped '+n)}
-function bsTgt(){const v=bS(),cb=dmS().cb.filter(x=>!x.pc).map(x=>x.n);modal(`<h3>Marked target</h3><label for="btn2">Creature</label><input id="btn2" list="btl" value="${esc(v.tgt||'')}" placeholder="Name"><datalist id="btl">${cb.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>${cb.length?'<p class="small" style="opacity:.75">Pick a creature from the DM tracker to see its HP.</p>':''}<p style="text-align:center"><button type="button" onclick="bsTgtSet()">Mark</button> <button type="button" class="x" onclick="bsTgtSet(1)">Clear</button></p>`,420);setTimeout(()=>{const e=$('btn2');if(e)e.focus()},0)}
+function bsTgt(){const v=bS(),cb=dmS().cb.filter(x=>!x.pc).map(x=>x.n);modal(`<h3>Marked target</h3><label for="btn2">Creature</label><input id="btn2" list="btl" value="${esc(v.tgt||'')}" placeholder="Name"><datalist id="btl">${cb.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>${cb.length?'<p class="small" style="opacity:.75">Pick a creature from the DM tracker to see the damage it took.</p>':''}<p style="text-align:center"><button type="button" onclick="bsTgtSet()">Mark</button> <button type="button" class="x" onclick="bsTgtSet(1)">Clear</button></p>`,420);setTimeout(()=>{const e=$('btn2');if(e)e.focus()},0)}
 function bsTgtSet(clr){const v=bS();v.tgt=clr?'':($('btn2').value||'').trim();closeM();save();battleDraw()}
 const tgtOf=n=>{if(!n)return null;for(const x of dmS().cb){if(x.n===n)return x;if(x.g){const m=x.g.find(m=>m.n===n);if(m)return m}}return null};
 function bsNote(){const e=$('bsnq'),x=(e&&e.value||'').trim();if(!x)return;const d=snD();d.n.unshift({id:Date.now()+Math.random(),t:Date.now(),g:snTag,x:'R'+(+dmS().rd||1)+' · '+x,s:snCur()});save();e.value='';snDraw();bsToast('Added to Session Notes')}
@@ -3353,7 +3353,7 @@ function bsCard(){const v=bS(),d=dmS(),tg=tgtOf(v.tgt),cs=v.cond,ex=+v.exh||0,ca
  const bn=buffs.map(f=>f.n+(f.r!==''&&f.r!=null?' '+f.r+'r':'')),dn=[...cs,...(ex?['Exhaustion '+ex]:[]),...debs.map(f=>f.n)];
  const btn=(cls,ic,t,sum,n,on)=>`<button type="button" class="bsfb ${cls}${n?' has':''}" onclick="${on}"><span class="bsfi" aria-hidden="true">${ic}</span><span class="bsft">${t}${n?`<em>${n}</em>`:''}</span><span class="bsfs">${sum}</span></button>`;
  return `<div class="bsr2" role="group" aria-label="Combat round"><span></span><span class="bsrc${rdLocked()?' lk':''}">${rdLocked()?'':'<button type="button" class="bsrb" aria-label="Previous round" onclick="bsRound(-1)">−</button>'}<span class="bsrn"><small>Round</small><b>${+d.rd||1}</b></span>${rdLocked()?'':'<button type="button" class="bsrb" aria-label="Next round" onclick="bsRound(1)">+</button>'}</span><span class="bsrx"><button type="button" class="bsnb" title="Quick note for Session Notes" aria-label="Quick note" onclick="bsNoteM()">📝</button></span></div>
- <div class="bsfx">${btn('pos','✨','Buffs',bn.length?esc(bn.join(' · ')):'None',bn.length,"bsPanel('pos')")}${btn('neg','☠','Debuffs',dn.length?esc(dn.join(' · ')):'None',dn.length,"bsPanel('neg')")}${cast?btn('conc','🔮','Concentration',v.conc?esc(v.conc.n):'Not concentrating',v.conc?1:0,'bsConcM()'):''}${tgu?btn('tgt','🎯','Target',v.tgt?esc(v.tgt)+(tg&&+tg.mhp>0?` · ${tg.hp??'?'}/${tg.mhp} HP`:''):'No target',v.tgt?1:0,'bsTgt()'):''}</div>`}
+ <div class="bsfx">${btn('pos','✨','Buffs',bn.length?esc(bn.join(' · ')):'None',bn.length,"bsPanel('pos')")}${btn('neg','☠','Debuffs',dn.length?esc(dn.join(' · ')):'None',dn.length,"bsPanel('neg')")}${cast?btn('conc','🔮','Concentration',v.conc?esc(v.conc.n):'Not concentrating',v.conc?1:0,'bsConcM()'):''}${tgu?btn('tgt','🎯','Target',v.tgt?esc(v.tgt)+esc(g76TgInfo(tg,v.tgt)):'No target',v.tgt?1:0,'bsTgt()'):''}</div>`}
 const _battleDraw=battleDraw;battleDraw=function(){_battleDraw();const el=$('battle');if(!el||el.hidden)return;
  const tabs=el.querySelector('.btabs');if(tabs)tabs.insertAdjacentHTML('beforebegin',bsCard());
  const bt=dmS().bt||'atk';
@@ -3493,7 +3493,7 @@ function luShow(b,n){const v=C().v,a={auto:String(v.auto||''),pb:+v.pb||2,sl:[1,
  /* numbers */
  const num=[];if(a.pb!==b.pb)num.push(['Proficiency bonus',sg(b.pb)+' → <b>'+sg(a.pb)+'</b>']);
  const sd=a.sl.map((x,i)=>[i+1,b.sl[i],x]).filter(x=>x[1]!==x[2]);if(sd.length)num.push(['Spell slots',sd.map(x=>`${x[0]}${['st','nd','rd'][x[0]-1]||'th'}: ${x[1]} → <b>${x[2]}</b>${!x[1]?' <em>new!</em>':''}`).join('<br>')]);
- ups.forEach(([k,o,nw])=>{const d=CI[k]?CI[k][0]:8,cm=mod('con');num.push(['Hit points ('+esc(k)+')',`${nw-o>1?(nw-o)+' × ':''}1d${d} ${sg(cm)} <small>or ${Math.floor(d/2)+1} ${sg(cm)} each</small>`]);num.push(['Hit Dice ('+esc(k)+')','+'+(nw-o)+' d'+d])});
+ ups.forEach(([k,o,nw])=>{const d=CI[k]?CI[k][0]:8,cm=mod('con');num.push(['Hit points ('+esc(k)+')',`${nw-o>1?(nw-o)+' × ':''}1d${d} ${sg(cm)} <small>or ${Math.floor(d/2)+1} ${sg(cm)} each</small>`]);num.push(['Hit Dice ('+esc(k)+')','+'+(nw-o)+' d'+d])});num.push(...g72LvHp(ups));
  if(num.length)h+=`<h4>Numbers</h4><table class="hlt">${num.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>`;
  const asi=ups.some(([k,o,nw])=>ASI_LV(k).some(L=>L>o&&L<=nw));
  const sp=ups.some(([k])=>CI[k]&&CI[k][2]!=='-');
@@ -3610,7 +3610,7 @@ function ptyAllGo(){const d=dmS(),on=new Set([...document.querySelectorAll('#cbs
  cbSheetClose();cbSort();dmSetTab('init');if(n)bsToast(n+' joined initiative')}
 
 /* player side: Export → PDF or Send to DM */
-function expChoice(){modal(`<h3>Export</h3><p class="ptyw2"><button type="button" onclick="closeM();exportPDF()">📄 Character sheet PDF</button><button type="button" onclick="closeM();sendToDM()">📤 JSON file for the DM</button></p><p style="font-size:.85rem;opacity:.8">“JSON file for the DM” makes a small .json file with your whole character (effects, slots and HP included) — send it in WhatsApp and the DM loads it into the party.</p><p style="text-align:center"><button type="button" class="x" onclick="closeM()">Cancel</button></p>`,420)}
+function expChoice(){modal(`<h3>Export</h3><p class="ptyw2"><button type="button" onclick="closeM();g71Sheet()">📄 Character sheet PDF</button><button type="button" onclick="closeM();exportPDF()">📄 Classic sheet PDF</button><button type="button" onclick="closeM();sendToDM()">📤 JSON file for the DM</button></p><p style="font-size:.85rem;opacity:.8">“JSON file for the DM” makes a small .json file with your whole character (effects, slots and HP included) — send it in WhatsApp and the DM loads it into the party.</p><p style="text-align:center"><button type="button" class="x" onclick="closeM()">Cancel</button></p>`,420)}
 async function sendToDM(){const c=JSON.parse(JSON.stringify(C()));c.v._shared=Date.now();delete c.cb;const nm=(c.v.name||'character').replace(/[^\w֐-׿ -]+/g,'').trim().replace(/\s+/g,'-')||'character',fn=nm+'-for-DM.json',blob=new Blob([JSON.stringify({fdShare:1,app:APP_VER,char:c})],{type:'application/json'});
  try{const f=new File([blob],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:(c.v.name||'Character')+' for the DM'});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();bsToast('Saved '+fn+' — send it to the DM')}
@@ -4133,7 +4133,7 @@ const _clPull44=clPull;clPull=async function(){clLastPull=null;await _clPull44()
    if(!c.ack)c.ack={};const done=c.ack[x.id]||0,nw=x.patches.filter(p=>+p.id>done);if(!nw.length)continue;
    let sum=0;nw.forEach(p=>{const d=+p.dhp||0;const[h,t]=hp44(ch.v,d);ch.v.hp=h;ch.v.thp=t;sum+=d});
    const up=Math.max(...nw.map(p=>+p.id));c.ack[x.id]=up;_save0();
-   bsToast('❤ DM: '+sgn44(sum)+' HP · '+(ch.v.name||'')+' '+ch.v.hp+(ch.v.mhp?'/'+ch.v.mhp:''));try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}
+   g73HpToast(sum,ch);try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}
    try{draw();if(dmS().bm)battleDraw()}catch(e){}
    try{const pl=clPayload(ch),r2=await _clRpc44('fd_push_char',{p_code:c.code,p_char_id:x.id,p_tok:c.tok[x.id],p_name:ch.v.name||'',p_data:pl});clLast[x.id]=JSON.stringify(pl);c.known[x.id]=r2.rev}catch(e){}
    try{await _clRpc44('fd_ack',{p_code:c.code,p_char_id:x.id,p_tok:c.tok[x.id],p_upto:up})}catch(e){}}
@@ -5813,4 +5813,441 @@ document.head.insertAdjacentHTML('beforeend','<style>'+'/* ===== v56 ===== */\n.
 
 document.head.insertAdjacentHTML('beforeend','<style>'+'/* ===== v55: decisions · read-only spell slots ===== */\n.dnb{display:block;width:100%;margin:0 0 10px;padding:10px 12px;min-height:44px;border:2px solid var(--red)!important;border-radius:10px;background:color-mix(in srgb,var(--red) 14%,var(--card))!important;color:var(--red);font-weight:700;letter-spacing:.03em;cursor:pointer;text-align:center}\n.chip.dn{border:2px dashed var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card));font-weight:700;text-align:center;vertical-align:top}\n.chip.dn .dst{color:var(--red);font-size:1.05em}\n.chip.dn .dnt{display:block;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:700;line-height:1.3}\n.chip.dc{border:2px solid #2a9d8f;background:color-mix(in srgb,#2a9d8f 10%,var(--card))}\n.chip.dc b{font-weight:700}\n.chip.pls{animation:dnpls .9s ease 2}\n@keyframes dnpls{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 35%,transparent)}}\nbody.dark .chip.dn,body[data-theme=sandsnight] .chip.dn{border-color:#ff7a66;color:#ffd9d2;background:#3a1512}\nbody.dark .chip.dn .dst,body.dark .chip.dn .dnt,body[data-theme=sandsnight] .chip.dn .dst,body[data-theme=sandsnight] .chip.dn .dnt{color:#ff9c8c}\nbody.dark .dnb,body[data-theme=sandsnight] .dnb{color:#ffd9d2;border-color:#ff7a66!important;background:#3a1512!important}\nbody.dark .chip.dc,body[data-theme=sandsnight] .chip.dc{border-color:#3cc4b4;background:#0f2a27;color:#d6f5f0}\n.dcm h3{text-align:center;font-size:1.3rem;margin:0 0 6px}\n.dcm .dci{text-align:center;margin:0 0 10px;font-size:.92rem;line-height:1.45}\n.dcm .dcc{text-align:center;margin:0 0 8px;font-size:.95rem}\n.dcm .dcc .ok{color:#2a9d8f;font-weight:700}\n.dcm .dcc.shk{animation:dcshk .35s}\n@keyframes dcshk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}\n.dcm input[type=search],.dcm .dccu input,.dcm #asif{width:100%;box-sizing:border-box;margin:0 0 8px;min-height:40px}\n.dcl{display:flex;flex-direction:column;gap:6px}\n.dco{display:flex!important;align-items:flex-start;gap:10px;width:100%;text-align:left!important;padding:9px 12px!important;min-height:44px;border:2px solid var(--gold)!important;border-radius:10px!important;background:var(--card)!important;color:inherit!important;cursor:pointer;box-shadow:none!important}\n.dco .dct{display:flex;flex-direction:column;gap:2px;min-width:0}\n.dco .dct b{font-size:1rem}\n.dco .dct small{opacity:.85;font-size:.8rem;line-height:1.35}\n.dco .dct em{font-size:.75rem;color:var(--red);font-style:normal;font-weight:700}\n.dco .dcg{flex:0 0 22px;height:22px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}\n.dco .dcg::before{content:"";width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--gold);border-radius:2px;background:#0001}\n.dco.on{border-color:#2a9d8f!important;background:color-mix(in srgb,#2a9d8f 14%,var(--card))!important}\n.dco.on .dcg::before{background:linear-gradient(135deg,#7fe3d6,#1f8a7d);border-color:#16695f;box-shadow:0 0 5px #2a9d8faa}\n.dco[disabled]{opacity:.45;cursor:not-allowed}\n.dccu{display:flex;gap:8px;margin-top:8px}.dccu input{margin:0!important}.dccu button{white-space:nowrap}\n.dcb{text-align:center;margin:14px 0 0}\n.asim{display:flex;gap:6px;justify-content:center;margin:0 0 10px}\n.asim .asib{flex:1;min-height:44px;font-weight:700}\n.asim .asib.on{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}\n.asig{display:grid;grid-template-columns:1fr 1fr;gap:6px}\n.slro{margin:0 0 12px;padding:8px 10px;border:1px dashed var(--gold);border-radius:10px;text-align:center}\n.slrr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px}\n.slrr+.slrr{margin-top:6px;padding-top:6px;border-top:1px dotted var(--gold)}\n.slrt{font-weight:700;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;flex-basis:100%}\n.sll{display:inline-flex;align-items:center;gap:1px}\n.sll small{font-weight:700;margin-right:4px}\n.sll i.g{width:16px;height:18px;display:inline-flex;align-items:center;justify-content:center}\n.sll i.g::before{content:"";width:9px;height:9px;transform:rotate(45deg);border:2px solid var(--gold);border-radius:2px;background:#0001}\n.sll i.g.on::before{background:linear-gradient(135deg,#9fe0ff,#2a86c9);border-color:#1d5f9a;box-shadow:0 0 4px #3aa0d8aa}\n.slrr.pm i.g.on::before{background:linear-gradient(135deg,#d7a8ff,#7a3fc0);border-color:#5a2a94;box-shadow:0 0 4px #9a5ad8aa}\n.slrn{display:block;margin-top:4px;opacity:.85}\n@media (prefers-reduced-motion:reduce){.chip.pls,.dcm .dcc.shk{animation:none}}\n'+'</style>');
 
+/* ===== v1.71: features that change numbers + custom character sheet PDF ===== */
+/* --- always-prepared subclass spells (Cleric domain, Paladin oath, Ranger and some Druid circles). Warlock lists are only options, so they stay out. --- */
+const G71_AT={Cleric:k=>2*k-1,Paladin:k=>[3,5,9,13,17][k-1],Ranger:k=>[3,5,9,13,17][k-1],Druid:k=>k===1?2:2*k-1};
+function g71Want(){const o=[];try{decCtxList().forEach(e=>{if(!e.sub||!G71_AT[e.ck])return;const sb=e.sub.toLowerCase();Object.keys(G70_SUB).forEach(k=>{const [ck,w]=k.split('|');if(ck!==e.ck||!sb.includes(w))return;const rows=G70_SUB[k].split('|'),off=k==='Druid|spores'?2:1;rows.forEach((r,i)=>{const sl=i+off;if(e.l>=G71_AT[ck](sl))r.split(',').forEach(n=>{n=n.trim();if(n&&!o.some(x=>x[0].toLowerCase()===n.toLowerCase()))o.push([n,sl])})})})})}catch(e){console.warn(e)}return o}
+function g71SubSync(){const c=C(),all=decAll(),K='auto|subspells|71';c.spells=c.spells||[];const want=g71Want(),wl=new Set(want.map(w=>w[0].toLowerCase()));let rec=all[K];
+ if(!rec){if(!want.length)return;rec=all[K]={v:[],fx:{sp:[],ad:[]}}}rec.fx=rec.fx||{};rec.fx.sp=rec.fx.sp||[];rec.fx.ad=rec.fx.ad||[];let ch=0;
+ /* drop spells that no longer apply (level or subclass changed); spells the player had picked before stay */
+ rec.fx.sp.slice().forEach(n=>{const l=n.toLowerCase();if(wl.has(l))return;rec.fx.sp=rec.fx.sp.filter(x=>x.toLowerCase()!==l);const ad=rec.fx.ad.some(x=>x.toLowerCase()===l);rec.fx.ad=rec.fx.ad.filter(x=>x.toLowerCase()!==l);const i=c.spells.findIndex(s=>(s.n||'').toLowerCase()===l);if(i>=0){if(ad)delete c.spells[i].ap;else c.spells.splice(i,1)}ch=1});
+ want.forEach(([n,lv])=>{const l=n.toLowerCase();if(rec.fx.sp.some(x=>x.toLowerCase()===l))return;const ex=c.spells.find(s=>(s.n||'').toLowerCase()===l);if(ex){rec.fx.sp.push(ex.n);rec.fx.ad.push(ex.n)}else decAddSpell(n,lv,rec.fx);ch=1});
+ rec.fx.sp.forEach(n=>{const s=c.spells.find(s=>(s.n||'').toLowerCase()===n.toLowerCase());if(s&&!s.ap){s.ap=1;ch=1}});
+ if(!rec.fx.sp.length)delete all[K];if(ch)save()}
+const _ds71=decSync;decSync=function(){_ds71.apply(this,arguments);try{g71SubSync()}catch(e){console.warn(e)}};
+/* --- bonus proficiencies from subclasses --- */
+const G71_PROF=[['Cleric','life','Heavy armor'],['Cleric','nature','Heavy armor'],['Cleric','tempest','Martial weapons, Heavy armor'],['Cleric','war','Martial weapons, Heavy armor'],['Cleric','forge',"Heavy armor, Smith's tools"],['Cleric','order','Heavy armor'],['Cleric','twilight','Martial weapons, Heavy armor'],['Warlock','hexblade','Medium armor, Shields, Martial weapons'],['Bard','valor','Medium armor, Shields, Martial weapons'],['Bard','swords','Medium armor, Scimitar'],['Wizard','bladesinging','Light armor'],['Rogue','assassin',"Disguise kit, Poisoner's kit"]];
+function g71Profs(){const o=[];try{decCtxList().forEach(e=>{const sb=(e.sub||'').toLowerCase();if(!sb)return;G71_PROF.forEach(([ck,w,p])=>{if(ck===e.ck&&sb.includes(w))p.split(', ').forEach(x=>{if(!o.includes(x))o.push(x)})})})}catch(e){}return o}
+function g71ProfMissing(){const t=String(C().v.prof||'').toLowerCase();return g71Profs().filter(p=>{const l=p.toLowerCase();if(t.includes(l))return false;if(/armor$/.test(l)&&(t.includes('all armor')||t.includes(l.replace(' armor',''))&&/armou?r/.test(t)&&new RegExp('\\b'+l.split(' ')[0]+'\\b').test(t)))return false;return true})}
+function g71ProfAdd(){const v=C().v,m=g71ProfMissing();if(!m.length)return;v.prof=(String(v.prof||'').trim()?String(v.prof).trim()+(/[,;.\n]$/.test(String(v.prof).trim())?' ':', '):'')+m.join(', ');save();draw()}
+/* --- extra max HP (Draconic Resilience, Dwarven Toughness, Tough feat) --- */
+function g71Hp(){const v=C().v,L=mcLv(),tot=Object.values(L).reduce((a,b)=>a+b,0)||Math.max(1,+v.lvl||1),o=[];
+ try{decCtxList().forEach(e=>{if(e.ck==='Sorcerer'&&/draconic/i.test(e.sub))o.push(['Draconic Resilience',e.l])})}catch(e){}
+ const blob=String(v.auto||'')+' '+String(v.race||'');if(/dwarven toughness|hill dwarf/i.test(blob))o.push(['Dwarven Toughness',tot]);
+ if((v.feats||[]).some(f=>/^tough$/i.test(String(f.n||'').trim()))||/(^|\n)\s*tough\b/i.test(String(v.feat||'')))o.push(['Tough',2*tot]);
+ return{n:o.reduce((a,x)=>a+x[1],0),parts:o}}
+function g71HpUi(){const v=C().v,hb=[...document.querySelectorAll('.hpb')].find(x=>x.querySelector('input[oninput^="set(\'mhp\'"]'));if(!hb)return;let el=hb.querySelector('.hpsug');
+ const h=g71Hp(),done=+v.hpb71||0,d=h.n-done;if(!d||!(+v.mhp>0)){if(el)el.remove();if(!h.n&&done){v.hpb71=0}return}
+ if(!el){const f=hb.querySelector('.f.big')||hb.firstElementChild;f.insertAdjacentHTML('afterend','<div class="acsug hpsug"></div>');el=hb.querySelector('.hpsug')}
+ el.innerHTML='<span>'+(d>0?'+':'−')+'<b>'+Math.abs(d)+'</b> max HP <small>('+esc(h.parts.map(p=>p[0]+' +'+p[1]).join(', ')||'removed')+')</small></span><button type="button" class="sm" onclick="g71HpApply(1)">Apply</button><button type="button" class="sm" onclick="g71HpApply(0)" title="Max HP already includes it">Included</button>'}
+function g71HpApply(add){const v=C().v,h=g71Hp(),d=h.n-(+v.hpb71||0);if(add&&d){v.mhp=Math.max(1,(+v.mhp||0)+d);if(+v.hp>0&&d>0)v.hp=(+v.hp||0)+d;else if(+v.hp>v.mhp)v.hp=v.mhp}v.hpb71=h.n;save();draw()}
+/* --- critical range (Champion) --- */
+function g71Crit(){const l=(()=>{try{const e=decCtxList().find(e=>e.ck==='Fighter'&&/champion/i.test(e.sub));return e?e.l:0}catch(x){return 0}})();return l>=15?18:l>=3?19:20}
+function g71CritUi(){const e=$('atk');if(!e)return;const r=g71Crit();let x=e.querySelector('.crit71');if(r===20){if(x)x.remove();return}if(!x){e.insertAdjacentHTML('afterbegin','<div class="crit71"></div>');x=e.querySelector('.crit71')}x.innerHTML='Weapon attacks crit on <b>'+r+'–20</b> <small>('+(r===18?'Superior':'Improved')+' Critical)</small>'}
+const _ra71=renderAtk;renderAtk=function(){_ra71.apply(this,arguments);try{g71CritUi()}catch(e){}};
+function g71ProfUi(){const ta=document.querySelector('textarea[oninput^="set(\'prof\'"]');const m=g71ProfMissing();let el=document.querySelector('.profsug');if(!ta||!m.length){if(el)el.remove();return}
+ if(!el){ta.insertAdjacentHTML('afterend','<div class="acsug profsug"></div>');el=document.querySelector('.profsug')}el.innerHTML='<span>Subclass adds <b>'+esc(m.join(', '))+'</b></span><button type="button" class="sm" onclick="g71ProfAdd()">Add</button>'}
+const _d71=draw;draw=function(){_d71.apply(this,arguments);try{g71HpUi()}catch(e){}try{g71ProfUi()}catch(e){}try{g71CritUi()}catch(e){}};
+
+/* ===== custom character sheet PDF (own layout, no official template) ===== */
+async function g71Sheet(){if(!await ensurePdfLib()){uiInfo('The PDF tool could not be loaded. Check your internet connection and reload the page.');return}
+try{const P=PDFLib,doc=await P.PDFDocument.create(),F=await doc.embedFont(P.StandardFonts.Helvetica),B=await doc.embedFont(P.StandardFonts.HelveticaBold),IT=await doc.embedFont(P.StandardFonts.HelveticaOblique);
+ const c=C(),v=c.v,W=612,H=792,M=30,rgb=P.rgb,ink=rgb(.12,.11,.13),mut=rgb(.40,.38,.42),acc=rgb(.52,.13,.12),ln=rgb(.70,.67,.70),soft=rgb(.965,.95,.93),p=pb(),q=x=>(x>=0?'+':'')+x,
+ S=t=>san(t).replace(/\t/g,' '),tw=(t,f,s)=>{try{return f.widthOfTextAtSize(t,s)}catch(e){return t.length*s*.5}};
+ doc.setTitle(S(v.name||'Character'));doc.setCreator('Friends & Dragons '+APP_VER);doc.setProducer('Friends & Dragons');
+ let pg,pn=0;const pages=[];
+ const np=()=>{pg=doc.addPage([W,H]);pn++;pages.push(pg);return pg};
+ const Y=t=>H-t;/* top-based y */
+ const txt=(t,x,top,s,f=F,col=ink)=>{t=S(t);if(t)pg.drawText(t,{x,y:Y(top)-s*.8,size:s,font:f,color:col})};
+ const fitTxt=(t,x,top,w,s,f=F,col=ink,al='l',min=5)=>{t=S(t);while(s>min&&tw(t,f,s)>w)s-=.5;while(t.length>1&&tw(t,f,s)>w)t=t.slice(0,-2)+'…';const xx=al==='c'?x+(w-tw(t,f,s))/2:al==='r'?x+w-tw(t,f,s):x;if(t)pg.drawText(t,{x:xx,y:Y(top)-s*.8,size:s,font:f,color:col});return s};
+ const box=(x,top,w,h,fill)=>pg.drawRectangle({x,y:Y(top+h),width:w,height:h,borderColor:ln,borderWidth:.8,color:fill||undefined});
+ const cap=(t,x,top,w)=>fitTxt(String(t).toUpperCase(),x,top,w,6.5,B,mut,'c');
+ const dot=(x,top,on,r=2.6)=>pg.drawCircle({x,y:Y(top),size:r,borderColor:ink,borderWidth:.7,color:on?ink:undefined});
+ const wrap=(t,f,s,w)=>{const out=[];S(t).split('\n').forEach(par=>{if(!par.trim()){out.push('');return}let cur='';par.split(/ +/).forEach(wd=>{while(tw(wd,f,s)>w&&wd.length>1){let k=wd.length;while(k>1&&tw(wd.slice(0,k),f,s)>w)k--;if(cur){out.push(cur);cur=''}out.push(wd.slice(0,k));wd=wd.slice(k)}const t2=cur?cur+' '+wd:wd;if(tw(t2,f,s)>w&&cur){out.push(cur);cur=wd}else cur=t2});out.push(cur)});while(out.length&&!out[out.length-1].trim())out.pop();return out};
+ /* fit text into a box, shrinking it; returns the text that did not fit */
+ const area=(t,x,top,w,h,s=8.5,min=6.5)=>{t=String(t||'').trim();if(!t)return'';let L;for(;;){L=wrap(t,F,s,w);if(L.length*s*1.22<=h||s<=min)break;s-=.25}const fit=Math.max(0,Math.floor(h/(s*1.22)));L.slice(0,fit).forEach((l,i)=>{const hd=/^══ (.*) ══$/.exec(l)||/^== (.*) ==$/.exec(l);hd?txt(hd[1],x,top+i*s*1.22,s,B,acc):txt(l,x,top+i*s*1.22,s)});return L.length>fit?L.slice(fit).join('\n'):''};
+ const panel=(title,x,top,w,h)=>{box(x,top,w,h);pg.drawRectangle({x,y:Y(top+13),width:w,height:13,color:soft});pg.drawLine({start:{x,y:Y(top+13)},end:{x:x+w,y:Y(top+13)},thickness:.6,color:ln});fitTxt(String(title).toUpperCase(),x+6,top+3.5,w-12,7,B,acc)};
+ const foot=()=>{fitTxt('Friends & Dragons · '+S(v.name||'Character'),M,H-22,300,7,F,mut);fitTxt('Page '+pn,W-M-100,H-22,100,7,F,mut,'r')};
+ /* ---------- data ---------- */
+ const lv=mcLv(),clsTxt=[(v.cls||'')+(v.sub?' ('+v.sub+')':'')+(v.lvl?' '+v.lvl:'')].concat(mcArr().filter(m=>ciKey(m.c)).map(m=>ciKey(m.c)+(m.sub?' ('+m.sub+')':'')+' '+Math.max(1,+m.l||1))).filter(x=>x.trim()).join(' / '),
+  n=k=>+v[k]||0,m=a=>Math.floor((n(a)-10)/2),crit=g71Crit(),
+  featTxt=(v.auto||'').replace(/\r/g,'')+(v.auto&&v.feat?'\n\n':'')+(v.feat||'')+((v.feats||[]).length?'\n\n══ Feats ══\n'+v.feats.map(f=>{const d=f.d||FD[String(f.n||'').toLowerCase()]||'';return f.n+(d?': '+d:'')}).join('\n'):''),
+  money=[['CP','cp'],['SP','sp'],['EP','ep'],['GP','gp'],['PP','pp2']],
+  equip=[v.equip||''].concat((c.items||[]).filter(it=>it.n).map(it=>(it.q!==''&&it.q!=null&&+it.q!==1?it.q+'× ':'')+it.n+(it.worn?' (worn)':'')+(it.d?' — '+it.d:''))).filter(x=>String(x).trim()).join('\n'),
+  sab=V('sab','int'),sb=p+mod(sab),sd=8+sb,
+  dm=o=>{const x=+o.x||0,m=+o.m||0;if(x<1)return m?q(m)+(o.k?' '+o.k:''):'';return x+(o.y||'d6')+(m?(m>0?'+':'-')+Math.abs(m):'')+(o.k&&o.k!=TY[0]?' '+o.k:'')},atk=(c.atk||[]).filter(a=>a.n||a.b||+a.x>0).map(a=>[a.n||'Attack',a.b||'',dm(a)]).concat((c.spells||[]).filter(s=>s.n&&+s.x>0&&spCat(s)=='dmg'&&spKind(s)!='reaction').map(s=>[s.n,s.sv?'DC '+sd+' '+String(AN[s.sv]||'').slice(0,3):q(sb),dm(spD(s))]));
+ /* ---------- page 1 ---------- */
+ np();
+ fitTxt('FRIENDS & DRAGONS',W-M-160,M,160,7,B,acc,'r');
+ fitTxt(v.name||'Unnamed hero',M,M+2,W-2*M-170,22,B);
+ fitTxt([clsTxt,v.race,v.bg,v.al].filter(x=>String(x||'').trim()).join('  ·  '),M,M+30,W-2*M,9.5,F,ink);
+ fitTxt([v.pl?'Player: '+v.pl:'',v.xp!==undefined&&v.xp!==''?'XP: '+v.xp:''].filter(Boolean).join('   '),W-M-200,M+13,200,8,F,mut,'r');
+ pg.drawLine({start:{x:M,y:Y(M+45)},end:{x:W-M,y:Y(M+45)},thickness:1.4,color:acc});
+ const T0=M+54;
+ /* abilities */
+ ABK.forEach((a,i)=>{const t=T0+i*66,x=M;box(x,t,66,60);cap(a[1],x,t+5,66);fitTxt(q(m(a[0])),x,t+16,66,20,B,ink,'c');pg.drawEllipse({x:x+33,y:Y(t+50),xScale:14,yScale:7,borderColor:ln,borderWidth:.8,color:rgb(1,1,1)});fitTxt(String(n(a[0])||'—'),x+19,t+46,28,8,F,ink,'c')});
+ /* prof bonus, inspiration, saves, skills */
+ const X2=M+74,W2=170;
+ box(X2,T0,W2/2-3,26);fitTxt(q(p),X2+4,T0+4,30,12,B);fitTxt('PROFICIENCY',X2+30,T0+5,W2/2-36,6.5,B,mut);fitTxt('BONUS',X2+30,T0+13,W2/2-36,6.5,B,mut);
+ box(X2+W2/2+3,T0,W2/2-3,26);dot(X2+W2/2+13,T0+13,!!v.insp,4);fitTxt('INSPIRATION',X2+W2/2+22,T0+9,W2/2-26,6.5,B,mut);
+ let t=T0+32;panel('Saving throws',X2,t,W2,13+6*10.5+6);ABK.forEach((a,i)=>{const y=t+17+i*10.5,on=!!v['sp_'+a[0]];dot(X2+9,y+4,on);fitTxt(q(m(a[0])+(on?p:0)),X2+15,y,22,8,B,ink,'r');fitTxt(AN[a[0]]||a[1],X2+42,y,W2-48,8)});
+ t+=13+6*10.5+6+6;const skH=13+SK.length*10.5+6;panel('Skills',X2,t,W2,skH);SK.forEach((s,i)=>{const y=t+17+i*10.5,pr=!!v['pr_'+i],ex=!!v['ex_'+i];dot(X2+9,y+4,pr||ex);if(ex)pg.drawCircle({x:X2+9,y:Y(y+4),size:4.2,borderColor:ink,borderWidth:.6});fitTxt(q(m(s[1])+(pr||ex?p:0)+(ex?p:0)),X2+15,y,22,8,B,ink,'r');fitTxt(s[0]+' ('+s[1].slice(0,3).toUpperCase()+')',X2+42,y,W2-48,8)});
+ t+=skH+6;const pp=v.ppO!==undefined&&v.ppO!==''?+v.ppO:10+m('wis')+(v.pr_11||v.ex_11?p:0)+(v.ex_11?p:0);box(X2,t,W2,22);fitTxt(String(pp),X2+4,t+5,26,11,B);fitTxt('PASSIVE PERCEPTION',X2+32,t+8,W2-36,6.5,B,mut);
+ /* combat */
+ const X3=X2+W2+8,W3=W-M-X3,cw=(W3-18)/4;
+ const stat=(lab,val,i,top,h=44)=>{const x=X3+i*(cw+6);box(x,top,cw,h);cap(lab,x,top+5,cw);fitTxt(String(val===undefined||val===null||val===''?'—':val),x+4,top+17,cw-8,16,B,ink,'c')};
+ stat('Armor Class',v.ac,0,T0);stat('Initiative',q(v.iniO!==undefined&&v.iniO!==''?+v.iniO:m('dex')),1,T0);stat('Speed',v.spd,2,T0);stat('Hit Dice',v.hd,3,T0);
+ const T1=T0+50;stat('Max HP',v.mhp,0,T1);
+ {const x=X3+cw+6,w=cw*2+6;box(x,T1,w,44);cap('Current HP',x,T1+5,w*.55);cap('Temp HP',x+w*.55,T1+5,w*.45);pg.drawLine({start:{x:x+w*.55,y:Y(T1+12)},end:{x:x+w*.55,y:Y(T1+40)},thickness:.5,color:ln});fitTxt(String(v.hp??''),x+4,T1+17,w*.55-8,16,B,ink,'c');fitTxt(String(v.thp??''),x+w*.55+4,T1+17,w*.45-8,16,B,ink,'c')}
+ {const x=X3+3*(cw+6);box(x,T1,cw,44);cap('Death saves',x,T1+5,cw);fitTxt('Success',x+4,T1+17,30,6.5,F,mut);fitTxt('Failure',x+4,T1+30,30,6.5,F,mut);[0,1,2].forEach(i=>{dot(x+cw-30+i*10,T1+20,!!v['ds'+i],3);dot(x+cw-30+i*10,T1+33,!!v['df'+i],3)})}
+ /* attacks */
+ const T2=T1+52,rowsN=Math.max(4,Math.min(9,atk.length)),more=atk.length>9?atk.length-8:0,aH=13+12+rowsN*12+(crit<20?16:4);panel('Attacks & spellcasting',X3,T2,W3,aH);
+ const ac1=X3+6,ac2=X3+W3*.52,ac3=X3+W3*.66;[['Name',ac1],['Atk / DC',ac2],['Damage / type',ac3]].forEach(([l,x])=>fitTxt(l.toUpperCase(),x,T2+17,90,6,B,mut));
+ for(let i=0;i<rowsN;i++){const y=T2+28+i*12,r=more&&i===8?null:atk[i];if(more&&i===8)fitTxt('+'+more+' more'+(atk.slice(8).every(a=>(c.spells||[]).some(s=>s.n===a[0]))?' on the spells page':' in the app'),ac1,y+1,W3-12,7.5,IT,mut);pg.drawLine({start:{x:X3+5,y:Y(y+10)},end:{x:X3+W3-5,y:Y(y+10)},thickness:.4,color:ln});if(r){fitTxt(r[0],ac1,y,ac2-ac1-6,8.5,B);fitTxt(r[1],ac2,y,ac3-ac2-6,8.5);fitTxt(r[2],ac3,y,X3+W3-ac3-6,8.5)}}
+  if(crit<20)fitTxt('Weapon attacks score a critical hit on '+crit+'–20.',ac1,T2+aH-12,W3-12,7.5,IT,acc);
+ /* features */
+ const T3=T2+aH+6,fH=H-M-18-T3;panel('Features & traits',X3,T3,W3,fH);let featRest=area(featTxt,X3+6,T3+18,W3-12,fH-22,8.5,6.5);
+ /* proficiencies + equipment (left, under skills) */
+ const T4=Math.max(T0+6*66,t+22)+8,L4=X2+W2-M,pH=Math.round((H-M-18-T4)*.42);
+ panel('Proficiencies & languages',M,T4,L4,pH);const pf=[String(v.prof||'').trim()].concat(g71ProfMissing().length?['Subclass: '+g71ProfMissing().join(', ')]:[]).filter(Boolean).join('\n');area(pf,M+6,T4+18,L4-12,pH-22,8,6);
+ const T5=T4+pH+6,eH=H-M-18-T5;panel('Equipment',M,T5,L4,eH);{const mw=(L4-12)/5;money.forEach(([l,k],i)=>{const x=M+6+i*mw;box(x,T5+17,mw-4,22);fitTxt(l,x,T5+19,mw-4,6,B,mut,'c');fitTxt(String(v[k]??''),x+2,T5+27,mw-8,9,B,ink,'c')})}
+ let eqRest=area(equip,M+6,T5+45,L4-12,eH-49,8,6);
+ foot();
+ /* ---------- page 2 and on: flowing text in two columns ---------- */
+ const fl={col:0,y:0,x:0,w:0,top:0},GAP=16,CW=(W-2*M-GAP)/2,BOT=H-M-22;
+ const fpage=(title)=>{np();fitTxt(S(v.name||'Character')+(title?'  ·  '+title:''),M,M,W-2*M,11,B,acc);pg.drawLine({start:{x:M,y:Y(M+17)},end:{x:W-M,y:Y(M+17)},thickness:.8,color:acc});fl.col=0;fl.top=M+26;fl.y=fl.top;fl.x=M;fl.w=CW;fl.y2=fl.top;foot()};
+ const fnext=()=>{if(fl.col===0){fl.col=1;fl.x=M+CW+GAP;fl.y=fl.y2||fl.top}else fpage(fl.title)};
+ const fhead=t=>{if(fl.y+30>BOT)fnext();if(fl.y>fl.top+2)fl.y+=6;fitTxt(String(t).toUpperCase(),fl.x,fl.y,fl.w,8,B,acc);pg.drawLine({start:{x:fl.x,y:Y(fl.y+11)},end:{x:fl.x+fl.w,y:Y(fl.y+11)},thickness:.5,color:ln});fl.y+=15};
+ const fpara=(t,s=8.8,f=F,col=ink)=>{wrap(t,f,s,fl.w).forEach(l=>{if(fl.y+s*1.25>BOT)fnext();const hd=/^══ (.*) ══$/.exec(l)||/^== (.*) ==$/.exec(l);if(hd){if(fl.y+s*2.6>BOT)fnext();fl.y+=3;txt(hd[1],fl.x,fl.y,s,B,acc)}else txt(l,fl.x,fl.y,s,f,col);fl.y+=s*1.25});fl.y+=3};
+ const sec=(h,t)=>{t=String(t||'').trim();if(!t)return;fhead(h);fpara(t)};
+ const app=[['Age','apAge'],['Height','apHeight'],['Weight','apWeight'],['Eyes','apEyes'],['Skin','apSkin'],['Hair','apHair']].filter(a=>String(v[a[1]]||'').trim()).map(a=>a[0]+': '+v[a[1]]).join('   ·   ');
+ const story=[['Personality traits','pers'],['Ideals','ideals'],['Bonds','bonds'],['Flaws','flaws']].some(a=>String(v[a[1]]||'').trim())||app||v.story||v.allies||v.addf||v.treas||featRest||eqRest||v.img;
+ if(story){fl.title='Story & notes';fpage(fl.title);
+  if(v.img){try{const bytes=await(await fetch(v.img)).arrayBuffer(),im=/png/i.test(String(v.img).slice(0,30))?await doc.embedPng(bytes):await doc.embedJpg(bytes),sc=Math.min(CW/im.width,170/im.height),w=im.width*sc,h=im.height*sc,x=M+CW+GAP+(CW-w)/2;pg.drawImage(im,{x,y:Y(fl.top+h),width:w,height:h});pg.drawRectangle({x,y:Y(fl.top+h),width:w,height:h,borderColor:ln,borderWidth:.8});fl.y2=fl.top+h+12}catch(e){console.warn(e)}}
+  if(featRest){fhead('Features & traits (continued)');fpara(featRest,8.5)}
+  [['Personality traits','pers'],['Ideals','ideals'],['Bonds','bonds'],['Flaws','flaws']].forEach(a=>sec(a[0],v[a[1]]));
+  sec('Appearance',app);if(eqRest){fhead('Equipment (continued)');fpara(eqRest,8.5)}
+  sec('Backstory',v.story);sec('Allies & organizations',v.allies);sec('Additional features & traits',v.addf);sec('Treasure',v.treas)}
+ /* ---------- spells ---------- */
+ const spl=(c.spells||[]).filter(s=>String(s.n||'').trim());const slots=[1,2,3,4,5,6,7,8,9].filter(L=>n('st'+L)>0);
+ if(spl.length||slots.length){fl.title='Spells';fpage(fl.title);
+  const sw=(W-2*M-18)/4,st=fl.top;[['Spellcasting class',v.scls||clsTxt.split(' / ')[0]],['Ability',String(sab).toUpperCase()],['Spell save DC',sd],['Spell attack',q(sb)]].forEach(([l,val],i)=>{const x=M+i*(sw+6);box(x,st,sw,34);cap(l,x,st+4,sw);fitTxt(String(val||'—'),x+4,st+15,sw-8,13,B,ink,'c')});
+  let y=st+42;if(slots.length){fitTxt('SPELL SLOTS',M,y+2,80,7,B,acc);let x=M+64;slots.forEach(L=>{const k=n('st'+L),lab=['','1st','2nd','3rd','4th','5th','6th','7th','8th','9th'][L],w=24+k*9;if(x+w>W-M){x=M+64;y+=14}fitTxt(lab,x,y+2,20,7.5,B);for(let j=0;j<k;j++)dot(x+24+j*9,y+5.5,false,3.2);x+=w+10});y+=16}
+  fl.top=y+4;fl.y=fl.top;fl.y2=fl.top;
+  for(let L=0;L<=9;L++){const g=spl.filter(s=>(+s.l||0)===L);if(!g.length)continue;fhead(L?'Level '+L+(n('st'+L)?' · '+n('st'+L)+' slots':''):'Cantrips');
+   g.forEach(s=>{const meta=[s.sv&&AN[s.sv]?'DC '+sd+' '+String(AN[s.sv]).slice(0,3):(+s.x>0&&spCat(s)=='dmg'?q(sb):''),+s.x>0?dm(spD(s)):''].filter(Boolean).join(' · ');
+    if(fl.y+11>BOT)fnext();const nm=S(s.n),fs=8.8;let w=fl.w;const ap=s.ap?'always prepared':'';const right=[meta,ap].filter(Boolean).join('  ·  ');const rw=right?Math.min(tw(S(right),F,7),fl.w*.55):0;
+    fitTxt(nm,fl.x,fl.y,w-rw-6,fs,s.ap?B:F);if(right)fitTxt(right,fl.x+fl.w-rw,fl.y+1.5,rw,7,s.ap?IT:F,s.ap?acc:mut,'r');fl.y+=fs*1.3})}
+ }
+ const out=await doc.save(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));a.download=(v.name||'character')+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);window._g71last=out;
+}catch(e){console.error(e);uiInfo('PDF export failed: '+e.message)}}
+
+document.head.insertAdjacentHTML('beforeend','<style>'+"/* v71 */.crit71{margin:0 0 6px;padding:5px 10px;border-radius:8px;font-size:.82rem;text-align:center;background:color-mix(in srgb,currentColor 7%,transparent)}\n.crit71 small{opacity:.7}\n@media (pointer:coarse){.hpsug button,.profsug button{min-height:40px;min-width:44px}}\n"+'</'+'style>');
+try{decSync();draw()}catch(e){console.warn(e)}
+/* ===== v1.72: armor proficiency warning · always-prepared label · HP bonus in Level Up ===== */
+const G72_ARM={Barbarian:'LMS',Bard:'L',Cleric:'LMS',Druid:'LMS',Fighter:'LMHS',Monk:'',Paladin:'LMHS',Ranger:'LMS',Rogue:'L',Sorcerer:'',Warlock:'L',Wizard:'',Artificer:'LMS'},
+ G72_MC={Barbarian:'S',Bard:'L',Cleric:'LMS',Druid:'LMS',Fighter:'LMS',Paladin:'LMS',Ranger:'LMS',Rogue:'L',Warlock:'L',Artificer:'LMS'};
+/* armor types the character is proficient with, or null when the class is not one we know (then nothing is checked) */
+function g72ArmProf(){const v=C().v,E=decCtxList();if(!E.length)return null;let s='';
+ for(const e of E){const t=e.k==='main'?G72_ARM[e.ck]:G72_MC[e.ck];if(t===undefined&&G72_ARM[e.ck]===undefined)return null;s+=t||''}
+ const add=t=>{t=String(t||'').toLowerCase();if(/all armou?r|heavy armou?r/.test(t))s+='LMH';if(/medium armou?r/.test(t))s+='LM';if(/light armou?r/.test(t))s+='L';if(/shields?\b/.test(t))s+='S'};
+ add(g71Profs().join(', '));add(v.prof);
+ (v.feats||[]).forEach(f=>{const n=String(f.n||'').toLowerCase();if(n==='lightly armored')s+='L';if(n==='moderately armored')s+='MS';if(n==='heavily armored')s+='H'});
+ if(/lightly armored/i.test(v.feat||''))s+='L';if(/moderately armored/i.test(v.feat||''))s+='MS';if(/heavily armored/i.test(v.feat||''))s+='H';
+ if(/mountain dwarf/i.test(String(v.race||'')+' '+String(v.auto||'')))s+='LM';
+ return s}
+function g72ArmWarn(){const o=[];try{const v=C().v,p=g72ArmProf(),worn=ITM().filter(i=>i.worn&&armOf(i));
+ worn.forEach(i=>{const a=armOf(i),k={Light:'L',Medium:'M',Heavy:'H',Shield:'S'}[a[1]];if(p!==null&&k&&!p.includes(k))o.push({t:'prof',n:a[1]==='Shield'?'Shields':a[1]+' armor'});
+  if(a[1]==='Heavy'&&a[4]&&N('str')<a[4]&&!/dwarf/i.test(String(v.race||'')))o.push({t:'str',n:a[0],r:a[4]})})}catch(e){}return o}
+function g72ArmUi(){const lab=[...document.querySelectorAll('.stat')].find(x=>x.querySelector('input[aria-label="Armor Class"]'));if(!lab)return;let el=lab.querySelector('.armwarn');const w=g72ArmWarn();
+ if(!w.length){if(el)el.remove();return}if(!el){lab.insertAdjacentHTML('beforeend','<div class="armwarn" role="note"></div>');el=lab.querySelector('.armwarn')}
+ const np=w.filter(x=>x.t==='prof').map(x=>x.n),st=w.find(x=>x.t==='str');
+ el.innerHTML=(np.length?'<span class="aw1">Not proficient: '+esc(np.join(', '))+'</span><span class="aw2">Disadvantage on Str/Dex rolls and attacks · can’t cast spells</span>':'')+(st?'<span class="aw1">'+esc(st.n)+' needs Str '+st.r+'</span><span class="aw2">Speed −10 ft</span>':'')}
+/* label on always-prepared spells in the spell list */
+function g72ApUi(){(C().spells||[]).forEach((s,i)=>{const c=document.getElementById('spc'+i);if(!c)return;let b=c.querySelector('.ap72');if(!s.ap){if(b)b.remove();return}if(!b)c.insertAdjacentHTML('afterbegin','<div class="ap72">Always prepared</div>')})}
+const _rd72=rowsDraw;rowsDraw=function(){_rd72.apply(this,arguments);try{g72ApUi()}catch(e){}};
+const _d72=draw;draw=function(){_d72.apply(this,arguments);try{g72ArmUi()}catch(e){}try{g72ApUi()}catch(e){}};
+
+/* #5 Level Up: fixed HP bonuses gained this level (no dice) */
+function g72LvHp(ups){try{const g=g71Hp(),P=g.parts.map(p=>p[0]);if(!P.length)return[];let tot=0,sor=0;(ups||[]).forEach(([k,o,nw])=>{const d=Math.max(0,nw-o);tot+=d;if(k==='Sorcerer')sor+=d});
+ const o=[];if(P.includes('Draconic Resilience')&&sor)o.push(['Draconic Resilience',sor]);if(P.includes('Dwarven Toughness')&&tot)o.push(['Dwarven Toughness',tot]);if(P.includes('Tough')&&tot)o.push(['Tough',2*tot]);
+ const n=o.reduce((a,x)=>a+x[1],0);if(!n)return[];
+ return[['Extra max HP','+'+n+' <small>('+esc(o.map(x=>x[0]+' +'+x[1]).join(', '))+')</small>'+(+C().v.mhp>0?' <button type="button" class="sm" onclick="g72LvHpAdd('+n+',this)">Add to max HP</button>':'')]]}catch(e){return[]}}
+function g72LvHpAdd(n,b){const v=C().v;v.mhp=(+v.mhp||0)+n;if(+v.hp>0)v.hp=(+v.hp||0)+n;v.hpb71=g71Hp().n;save();draw();if(b)b.outerHTML='<small>Added</small>'}
+
+/* #4 crit range in Battle Mode: Champion (weapon attacks), Hexblade's Curse (any attack roll vs the cursed target, while the curse is on) */
+function g72Hex(){try{return mcLv().Warlock&&bS().fx.some(f=>/hexblade.s curse/i.test(String(f.n||'')))}catch(e){return false}}
+function g72CritUi(){const el=$('battle');if(!el||el.hidden)return;const champ=g71Crit(),hex=g72Hex(),tg=String(bS().tgt||'').trim();if(champ>=20&&!hex)return;
+ const g=el.querySelector('.bgrid.act');if(!g)return;let sec='';
+ [...g.children].forEach(r=>{if(r.classList.contains('bsub')){sec=r.textContent.trim();return}if(!r.classList.contains('brow')||r.classList.contains('bnote'))return;
+  const bn=r.querySelector('.bn'),at=r.querySelector('[data-l="Attack"]');if(!bn||r.querySelector('.cr72'))return;const hasAtk=at&&at.textContent.trim()!=='—';
+  const t=[];if(sec==='Weapons'&&champ<20)t.push('Crit '+champ+'–20');if(hex&&hasAtk&&(sec==='Weapons'||sec==='Spells'))t.push('Crit 19–20 vs '+(tg?esc(tg):'cursed'));
+  if(!t.length)return;const best=t.find(x=>/18/.test(x))||t[0];r.insertAdjacentHTML('beforeend','<small class="cr72">'+(t.length>1&&champ<=18?esc(best):t.join(' · '))+'</small>')})}
+const _bd72=battleDraw;battleDraw=function(){_bd72.apply(this,arguments);try{g72CritUi()}catch(e){}};
+
+/* target marker + read-only initiative for players */
+const G72_TG='<svg class="tg72" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1" fill="currentColor"/></svg>';
+const g72Eq=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase()&&String(a||'').trim()!=='';
+/* who in the party targets this combatant (DM side: from synced characters) */
+function g72TgBy(name){const o=[];try{(S.chars||[]).forEach(ch=>{if(ch&&ch.v&&ch.v.tgt&&g72Eq(ch.v.tgt,name))o.push(ch.v.name||'Player')})}catch(e){}return o}
+function g72DmTg(){const d=dmS();(d.cb||[]).forEach((x,i)=>{if(x.pc)return;const r=$('cbr'+i+'_-1'),inp=$('cbn'+i);if(!r||!inp)return;const by=g72TgBy(x.n);r.classList.toggle('tgt72',!!by.length);inp.title=by.length?'Target of '+by.join(', '):'';inp.onfocus=by.length?()=>{try{bsToast('🎯 Target of '+by.join(', '))}catch(e){}}:null})}
+const _cbd72=cbDraw;cbDraw=function(){_cbd72.apply(this,arguments);try{g72DmTg()}catch(e){}};
+function g72IniHtml(){const c=CL(),s=c.init;if(!s||!s.list||!s.list.length)return '<p class="empty">No initiative yet.</p>';const live=+s.bs>=+s.ask,tg=C().v.tgt;
+ return '<div class="ini72h">'+(live?'Round <b>'+(+s.rd||1)+'</b>':'Waiting for the DM to start')+'</div><div class="ini72">'+s.list.map((x,k)=>{const now=live&&k===s.turn,me=x.pc&&c.push&&c.push[x.pc],t=!x.pc&&g72Eq(tg,x.n);
+  let st='';if(x.t==='PC'&&x.mhp>0&&x.hp!=null){const p=Math.max(0,Math.min(100,Math.round(x.hp/x.mhp*100)));st='<span class="ini72hp">'+x.hp+' / '+x.mhp+'</span><div class="hpbar"><i class="'+(p<=25?'lo':'')+'" style="width:'+p+'%"></i></div>'}
+  else if(x.dn)st='<span class="ini72b dn">Down</span>';else if(x.bl)st='<span class="ini72b">Bloodied</span>';
+  return '<div class="ini72r'+(now?' now':'')+(me?' me':'')+(t?' tgt':'')+'"><b class="ini72t">'+(now?'▶':'')+'</b><span class="ini72i">'+(+x.i||0)+'</span><span class="ini72n">'+(t?G72_TG:'')+esc(x.n||'?')+'<small>'+esc(x.t||'')+(me?' · you':'')+'</small></span><span class="ini72s">'+st+'</span></div>'}).join('')+'</div>'}
+function g72IniOpen(){modal('<h3>Initiative</h3><div id="ini72w">'+g72IniHtml()+'</div><p><button type="button" onclick="closeM()">Close</button></p>')}
+const _cob72=clOrderBar;clOrderBar=function(){_cob72.apply(this,arguments);try{const b=$('clob');if(b){if(!b.dataset.g72){b.dataset.g72=1;b.setAttribute('role','button');b.tabIndex=0;b.title='Show initiative';b.addEventListener('click',g72IniOpen);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g72IniOpen()}})}
+  const s=CL().init,tg=C().v.tgt;b.querySelectorAll('.clobc').forEach((ch,k)=>{const x=s&&s.list&&s.list[k];const on=!!(x&&!x.pc&&g72Eq(tg,x.n));ch.classList.toggle('tgt',on);if(on&&!ch.querySelector('.tg72'))ch.insertAdjacentHTML('afterbegin',G72_TG)})}
+  const w=$('ini72w');if(w)w.innerHTML=g72IniHtml()}catch(e){}};
+/* players in a campaign: pick the marked target from the shared initiative too */
+const _bst72=bsTgt;bsTgt=function(){_bst72.apply(this,arguments);try{const dl=$('btl'),s=CL().init;if(!dl||!s||!s.list)return;const have=new Set([...dl.options].map(o=>o.value.toLowerCase()));
+ s.list.filter(x=>!x.pc&&x.t!=='PC'&&x.n&&!have.has(x.n.toLowerCase())).forEach(x=>{have.add(x.n.toLowerCase());dl.insertAdjacentHTML('beforeend','<option value="'+esc(x.n)+'">')})}catch(e){}};
+const _bts72=bsTgtSet;bsTgtSet=function(){_bts72.apply(this,arguments);try{clOrderBar()}catch(e){}};
+/* always-prepared spells count as prepared (Battle Mode and exports show only prepared spells once any is ticked) */
+function g72ApPrep(){let ch=0;(C().spells||[]).forEach(s=>{if(s.ap&&!s.p){s.p=1;s.pap=1;ch=1}else if(!s.ap&&s.pap){delete s.pap;delete s.p;ch=1}});return ch}
+const _ds72=decSync;decSync=function(){const r=_ds72.apply(this,arguments);try{if(g72ApPrep())save()}catch(e){}return r};
+try{if(g72ApPrep())save()}catch(e){}
+
+/* campaign: player characters synced to the DM's device are copies, so they open view-only and automatic sheet changes skip them */
+const g72Cl=()=>String((C()||{}).id||'').startsWith('cl_');
+const _ss72=g71SubSync;g71SubSync=function(){if(g72Cl())return;return _ss72.apply(this,arguments)};
+const _ap72=g72ApPrep;g72ApPrep=function(){if(g72Cl())return 0;return _ap72.apply(this,arguments)};
+function g72Ro(){const ro=g72Cl();document.body.classList.toggle('ro72',ro);
+ ['p0','p1','p2'].forEach(id=>{const p=$(id);if(!p)return;p.querySelectorAll('input,select,textarea,button').forEach(e=>{if(ro){if(!e.dataset.ro72){e.dataset.ro72=e.disabled?'d':'1';e.disabled=true}}else if(e.dataset.ro72){e.disabled=e.dataset.ro72==='d';delete e.dataset.ro72}})});
+ let b=$('ro72b');if(!ro){if(b)b.remove();return}const t=document.querySelector('main>.tabs');if(!t)return;
+ if(!b){t.insertAdjacentHTML('beforebegin','<div id="ro72b" class="ro72b" role="note"></div>');b=$('ro72b')}b.textContent=(C().v.name||'This character')+' · view only, synced from the player'}
+const _d72b=draw;draw=function(){_d72b.apply(this,arguments);try{g72Ro()}catch(e){}};
+const _rd72b=rowsDraw;rowsDraw=function(){_rd72b.apply(this,arguments);try{g72Ro()}catch(e){}};
+
+document.head.insertAdjacentHTML('beforeend','<style>'+"/* v72 */.armwarn{margin-top:6px;padding:6px 8px;border-radius:8px;font-size:.78rem;line-height:1.3;text-align:center;color:#b3261e;background:color-mix(in srgb,#b3261e 10%,transparent);border:1px solid color-mix(in srgb,#b3261e 35%,transparent)}\n.stat .armwarn .aw1,.stat .armwarn .aw2{display:block;font-family:inherit;font-size:.78rem;line-height:1.3;color:#b3261e;margin:0}\n.stat .armwarn .aw1{font-weight:700}.stat .armwarn .aw2{font-size:.7rem;opacity:.9}.stat .armwarn .aw2+.aw1{margin-top:4px}\nbody.dark .stat .armwarn .aw1,body.dark .stat .armwarn .aw2{color:#ff9e94}\n.ap72{display:inline-block;margin:0 0 4px;padding:1px 9px;border-radius:999px;font-size:.72rem;letter-spacing:.02em;border:1px solid currentColor;opacity:.8}\n\n.brow>.cr72{grid-column:1/-1;display:block;margin-top:-2px;font-size:.74rem;font-weight:700;color:var(--red);white-space:normal}\n.tg72{width:1em;height:1em;vertical-align:-.15em;margin-right:4px;color:#c62828;flex:none}\n#clob{cursor:pointer}#clob .clobc.tgt{border-color:#f5e6c0;box-shadow:0 0 0 2px #c62828 inset}#clob .clobc.tgt .tg72{color:#ffd0c9}#clob .clobc.now.tgt .tg72{color:#c62828}\n#cbl .row.tgt72 input[id^=cbn]{padding-right:26px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23c62828' stroke-width='1.6'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Ccircle cx='8' cy='8' r='3.2'/%3E%3C/g%3E%3Ccircle cx='8' cy='8' r='1' fill='%23c62828'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 6px center;background-size:16px}\n.ini72h{text-align:center;margin:-4px 0 8px;opacity:.85}\n.ini72{display:flex;flex-direction:column;gap:4px;text-align:left}\n.ini72r{display:grid;grid-template-columns:16px 34px minmax(0,1fr) minmax(80px,38%);align-items:center;gap:6px;padding:6px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--line) 55%,transparent)}\n.ini72r.now{border-left:4px solid var(--red);background:#d23a2a22}\n.ini72r.me .ini72n{font-weight:700}\n.ini72r.tgt{border-color:#c62828}\n.ini72t{color:var(--red);text-align:center}\n.ini72i{font-family:Cinzel,serif;font-weight:700;text-align:center;font-size:1.05rem}\n.ini72n{min-width:0;overflow-wrap:anywhere}.ini72n small{display:block;opacity:.7;font-size:.72rem}\n.ini72s{text-align:right;font-size:.8rem}.ini72s .hpbar{margin:3px 0 0}\n.ini72b{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.72rem;border:1px solid var(--cr,#b3261e);color:var(--cr,#b3261e)}\n.ini72b.dn{background:var(--cr,#b3261e);color:#fff}\n\n.ro72b{margin:8px auto 4px;max-width:640px;padding:6px 12px;border-radius:10px;text-align:center;font-size:.82rem;border:1px dashed var(--line);background:color-mix(in srgb,var(--gold) 12%,transparent)}\nbody.ro72 #p0 :disabled,body.ro72 #p1 :disabled,body.ro72 #p2 :disabled{opacity:1;cursor:default}\n.bgrid.act .brow:not(.bnote) .bn{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}\n@media (max-width:600px){.bgrid.act .brow:not(.bnote)>span[data-l]{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.bgrid.act .brow:not(.bnote)>span[data-l=\"Type\"]{font-size:.74rem}}\n"+'</'+'style>');
+try{draw();clOrderBar()}catch(e){console.warn(e)}
+/* ===== v1.73: monster conditions for players · soft "up next" · "You got hit!" ===== */
+function g73Toast(h,cls,ms){const o=$('g73t');if(o)o.remove();document.body.insertAdjacentHTML('beforeend','<div id="g73t" class="g73t '+(cls||'')+'" role="status">'+h+'</div>');const e=$('g73t');e.onclick=()=>e.remove();clearTimeout(g73Toast.t);g73Toast.t=setTimeout(()=>{const x=$('g73t');if(x)x.remove()},ms||3800)}
+/* #5: the DM changed your HP */
+function g73HpToast(sum,ch){const v=ch.v,hp=v.hp+(v.mhp?' / '+v.mhp:'');
+ if(sum<0)g73Toast('<b>💥 You got hit!</b><span>'+esc(sgn44(sum))+' HP · '+esc(v.name||'')+' '+esc(hp)+'</span>','hit');
+ else if(!sum)g73Toast('<b>❤ HP updated</b><span>'+esc(v.name||'')+' '+esc(hp)+'</span>','next');else g73Toast('<b>✨ Healed!</b><span>'+esc(sgn44(sum))+' HP · '+esc(v.name||'')+' '+esc(hp)+'</span>','heal')}
+/* #3: the DM's conditions on monsters and NPCs go to the players too */
+const _cis73=clInitState;clInitState=function(){const o=_cis73.apply(this,arguments);try{const d=dmS();(o.list||[]).forEach((e,k)=>{const x=d.cb[k];if(!x||x.t==='PC'||x.pc)return;const L=(x.cn||[]).filter(c=>!c.ex&&c.n).map(c=>String(c.n));if(L.length)e.mc=L})}catch(e){}return o};
+/* #2: soft heads-up when you are next */
+let g73Next='';
+function g73NextCheck(){const c=CL(),s=c.init;if(!c.code||c.dm||!s||!s.list||s.list.length<2)return;if(+s.ask&&!(+s.bs>=+s.ask))return;
+ const n=s.list.length,cur=s.list[s.turn],nx=s.list[((+s.turn||0)+1)%n];if(!nx||!nx.pc||!c.push[nx.pc]||(cur&&cur.pc&&c.push[cur.pc]))return;
+ const k=(+s.rd||1)+':'+s.turn+':'+(+s.bs||0);if(k===g73Next)return;g73Next=k;g73Toast('<b>⏭ You’re up next</b><span>'+esc(cur&&cur.n||'')+' is playing now</span>','next',3200)}
+const _ctc73=clTurnCheck;clTurnCheck=function(){_ctc73.apply(this,arguments);try{g73NextCheck()}catch(e){}};
+/* conditions as chips in the players' initiative window */
+const _ih73=g72IniHtml;g72IniHtml=function(){let h=_ih73.apply(this,arguments);try{const s=CL().init;if(!s||!s.list)return h;const box=document.createElement('div');box.innerHTML=h;
+ box.querySelectorAll('.ini72r').forEach((r,k)=>{const x=s.list[k];if(!x)return;const L=(x.mc||[]).concat((x.cn||[]).map(c=>c.n));if(!L.length)return;const n=r.querySelector('.ini72n');if(n)n.insertAdjacentHTML('beforeend','<span class="ini73c">'+L.map(t=>'<i>'+esc(t)+'</i>').join('')+'</span>')});return box.innerHTML}catch(e){return h}};
+
+document.head.insertAdjacentHTML('beforeend','<style>'+"/* v73 */.g73t{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:9999;min-width:220px;max-width:min(92vw,420px);padding:10px 18px;border-radius:14px;text-align:center;box-shadow:0 8px 24px #0006;border:2px solid var(--gold);background:var(--card,#fff);color:var(--ink,#222);cursor:pointer;animation:g73in .25s ease-out}\n.g73t b{display:block;font-family:Cinzel,serif;font-size:1.15rem}.g73t span{display:block;font-size:.85rem;opacity:.85;margin-top:2px}\n.g73t.hit{border-color:#c62828;background:#c62828;color:#fff;animation:g73in .25s ease-out,g73sh .4s .25s}\n.g73t.heal{border-color:#2e7d32}.g73t.heal b{color:#2e7d32}body.dark .g73t.heal b{color:#7bd389}\n.g73t.next b{color:var(--red)}body.dark .g73t.next b{color:var(--rt,#ffb066)}\n@keyframes g73in{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}\n@keyframes g73sh{0%,100%{margin-left:0}20%{margin-left:-8px}40%{margin-left:8px}60%{margin-left:-5px}80%{margin-left:5px}}\n@media (prefers-reduced-motion:reduce){.g73t,.g73t.hit{animation:none}}\n.ini73c{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.ini73c i{font-style:normal;font-size:.68rem;padding:0 7px;border-radius:999px;background:color-mix(in srgb,#8e44ad 18%,transparent);border:1px solid color-mix(in srgb,#8e44ad 55%,transparent)}\n"+'</'+'style>');
+/* v1.74: effect lines under each attack in Battle Mode */
+const G74_FX={
+ 'Hex':['👁','sp','vs target · weapon and spell attacks'],
+ 'Hunter’s Mark':['🏹','sp','vs target · weapon attacks'],
+ 'Hexblade’s Curse':['💀','sp','vs cursed target'],
+ 'Bless':['✨','up','to hit'],
+ 'Divine Favor':['☀','dm','radiant · weapon attacks'],
+ 'Rage':['💢','dm','melee with Strength'],
+ 'Magic Weapon':['🗡','dm','to hit and damage'],
+ 'Enlarge':['⬆','dm','weapon damage'],
+ 'Spirit Shroud':['👻','dm','attacks within 10 ft'],
+ 'Frenzied Attacks':['🩸','dm','melee with Strength'],
+ 'Reckless Attack':['⚡','up','Strength melee'],
+ 'Steady Aim':['🎯','up','next attack'],
+ 'Steady Focus':['🎯','up','this turn'],
+ 'Bane':['⬇','dn','to hit'],'Bane (on me)':['⬇','dn','to hit'],
+ 'Reduce':['⬇','dn','weapon damage'],
+ 'Ray of Enfeeblement':['⬇','dn','Strength weapon damage']};
+const G74_ANY=/^(Hex|Hexblade’s Curse|Spirit Shroud|Bless|Bane|Bane \(on me\))$/; /* also spell attacks */
+const G74_MSP=/shocking grasp|inflict wounds|vampiric touch|primal savagery|steel wind|thorn whip|green-flame|booming blade/i;
+function g74Rng(n){n=String(n||'').toLowerCase();let best=null;(typeof WP!=='undefined'?WP:[]).forEach(w=>{if(!Array.isArray(w)||typeof w[0]!='string')return;const k=w[0].toLowerCase();if(n.includes(k)&&(!best||k.length>best[0].length))best=w});
+ if(best)return /ranged/i.test(best[1]);return /bow|crossbow|sling|blowgun|dart|ranged|gun|musket|pistol/.test(n)}
+function g74TgCn(){const t=String(bS().tgt||'').trim();if(!t)return[];const lo=t.toLowerCase(),out=new Set();
+ try{const x=tgtOf(t);(x&&x.cn||[]).forEach(c=>{if(!c.ex)out.add(c.n)})}catch(e){}
+ try{const L=(CL()&&CL().init&&CL().init.list)||[];L.forEach(e=>{if(String(e.n||'').trim().toLowerCase()===lo){(e.mc||[]).forEach(n=>out.add(n));(e.cn||[]).forEach(c=>out.add(typeof c=='string'?c:c.n))}})}catch(e){}
+ return[...out]}
+function g74Chip(ic,cls,txt,tip){return`<span class="c74 k${cls}" role="button" tabindex="0" title="${esc(tip)}" data-tip="${esc(tip)}"><i>${ic}</i>${esc(txt)}</span>`}
+function g74Line(kind,melee){/* kind: 'w' weapon, 's' spell attack */
+ const v=bS(),ch=[],adv=[],dis=[],rs=[],tg=String(v.tgt||'').trim(),tgS=tg?' vs '+tg:'';
+ /* own conditions */
+ const cs=v.cond||[],ex=+v.exh||0;
+ const no=cs.filter(c=>/^(Incapacitated|Paralyzed|Petrified|Stunned|Unconscious)$/.test(c));
+ if(no.length)return g74Chip('⛔','dn','Can’t attack ('+no.join(', ')+')',no.join(', ')+': you can’t take actions, so no attacks this turn.');
+ v.fx.forEach(f=>{const d=G74_FX[f.n],ok=kind=='w'||G74_ANY.test(f.n);if(!ok)return;
+  const ic=d?d[0]:(f.neg?'⬇':'✦'),cl=d?d[1]:(f.neg?'dn':'dm'),why=d?d[2]:'';
+  if(f.dmg){if(/melee/i.test(f.dmg+why)&&!melee)return;const sp=/vs|target/.test(why);ch.push(g74Chip(ic,cl,f.n+' '+String(f.dmg).replace(/ ?\(?melee[^)]*\)?|vs cursed/gi,'').trim()+(sp?tgS:''),f.n+': '+f.dmg+' damage'+(why?' · '+why:'')+(sp&&!tg?' · pick a target to mark who':'')))}
+  if(f.hit){if(/advantage/i.test(f.hit)){if(/Str melee/i.test(f.hit)&&!melee)return;adv.push(f.n);rs.push(f.n+': '+f.hit+'.')}
+   else ch.push(g74Chip(ic,cl==='dn'||/^[−-]/.test(f.hit)?'dn':'up',f.n+' '+f.hit+' hit',f.n+': '+f.hit+' to hit'+(why&&why!='to hit'?' · '+why:'')))}});
+ cs.forEach(c=>{if(c==='Invisible'){adv.push('Invisible');rs.push('You are invisible: your attacks have advantage.')}
+  else if(/^(Blinded|Frightened|Poisoned|Prone|Restrained)$/.test(c)){dis.push(c);rs.push('You are '+c.toLowerCase()+': your attacks have disadvantage.')}
+  else if(c==='Charmed')ch.push(g74Chip('💞','dn','Charmed','You can’t attack the creature that charmed you.'))});
+ if(ex>=3){dis.push('Exhaustion '+ex);rs.push('Exhaustion '+ex+': disadvantage on attacks and saving throws.')}
+ /* target conditions */
+ g74TgCn().forEach(c=>{
+  if(/^(Blinded|Paralyzed|Petrified|Restrained|Stunned|Unconscious)$/.test(c)){adv.push(tg+' '+c.toLowerCase());rs.push(tg+' is '+c.toLowerCase()+': attacks against it have advantage.')}
+  else if(c==='Prone'){if(melee){adv.push(tg+' prone');rs.push(tg+' is prone: melee attacks within 5 ft have advantage.')}else{dis.push(tg+' prone');rs.push(tg+' is prone: ranged attacks have disadvantage.')}}
+  else if(c==='Invisible'){dis.push(tg+' invisible');rs.push(tg+' is invisible: attacks against it have disadvantage.')}
+  if(melee&&/^(Paralyzed|Unconscious)$/.test(c))ch.push(g74Chip('💥','tg','Hit within 5 ft = crit',tg+' is '+c.toLowerCase()+': any hit from within 5 ft is a critical hit.'))});
+ const W=rs.join(' ');if(adv.length&&dis.length)ch.unshift(g74Chip('⚖','nt','Normal roll (advantage and disadvantage cancel)',W+' They cancel out: roll one d20.'));else if(adv.length)ch.unshift(g74Chip('▲','up','Advantage: '+adv.join(', '),W));else if(dis.length)ch.unshift(g74Chip('▼','dn','Disadvantage: '+dis.join(', '),W));
+ return ch.join('')}
+function g74Ui(){const el=$('battle');if(!el||el.hidden)return;const g=el.querySelector('.bgrid.act');if(!g)return;let sec='';
+ const atk=(C().atk||[]);let wi=0;
+ g.querySelectorAll('.fx74').forEach(x=>x.remove());[...g.children].forEach(r=>{if(r.classList.contains('bsub')){sec=r.textContent.trim();return}
+  if(!r.classList.contains('brow')||r.classList.contains('bnote'))return;let h='';
+  if(sec==='Weapons'){const a=atk[wi++]||{};h=g74Line('w',!g74Rng(a.n))}
+  else if(sec==='Spells'){const at=r.querySelector('[data-l="Attack"]');if(!at||at.textContent.trim()==='—')return;const nm=(r.querySelector('.bn')||{}).firstChild;h=g74Line('s',G74_MSP.test(nm?nm.textContent:''))}
+  if(!h)return;const d=document.createElement('div');d.className='fx74';d.innerHTML=h;const cr=r.querySelector('.cr72');r.insertBefore(d,cr||null)})}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.c74');if(c)bsToast(c.dataset.tip)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('c74')){e.preventDefault();bsToast(e.target.dataset.tip)}});
+const _bd74=battleDraw;battleDraw=function(){_bd74.apply(this,arguments);try{g74Ui()}catch(e){console.warn(e)}};
+
+function g74Mv(){const el=$('battle');if(!el||el.hidden)return;const m=el.querySelector('.mvs');if(!m)return;m.querySelectorAll('.fx74').forEach(x=>x.remove());
+ const v=bS(),cs=v.cond||[],ex=+v.exh||0,ch=[];
+ const z=cs.filter(c=>/^(Grappled|Restrained|Paralyzed|Petrified|Stunned|Unconscious)$/.test(c));if(ex>=5)z.push('Exhaustion '+ex);
+ if(z.length)ch.push(g74Chip('⛔','dn','Speed 0 ('+z.join(', ')+')',z.join(', ')+': your speed is 0, you can’t move.'));
+ else{if(ex>=2)ch.push(g74Chip('😩','dn','Speed halved (Exhaustion '+ex+')','Exhaustion level 2 or more: your speed is halved.'));}
+ if(!ch.length)return;const d=document.createElement('div');d.className='fx74';d.innerHTML=ch.join('');const g=m.querySelector('.mvg');(g||m).insertAdjacentElement(g?'afterend':'beforeend',d)}
+const _bd74b=battleDraw;battleDraw=function(){_bd74b.apply(this,arguments);try{g74Mv()}catch(e){console.warn(e)}};
+
+document.head.insertAdjacentHTML('beforeend','<style>'+"/* v74 */.fx74{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 2px}\n.fx74 .c74{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:600;line-height:1.2;border:1px solid;cursor:pointer;white-space:normal;flex:0 0 auto;max-width:100%}\n.c74 i{font-style:normal;font-size:.95rem}\n.c74:focus-visible{outline:2px solid currentColor;outline-offset:2px}\n.c74.kdm{color:#0b6e63;background:#e0f5f1;border-color:#9fd8cd}\n.c74.kup{color:#2e6b1f;background:#e6f4dd;border-color:#a9d495}\n.c74.ksp,.c74.ktg{color:#6a2fa0;background:#f1e7fb;border-color:#cdb1ea}\n.c74.kdn{color:#b3261e;background:#fdeceb;border-color:#f0b3ae}\n.c74.knt{color:#555;background:#f1f1f1;border-color:#d0d0d0}\nbody.dark .c74.kdm{color:#7fe0d1;background:#123b36;border-color:#2b6b62}\nbody.dark .c74.kup{color:#a7e08f;background:#1f3418;border-color:#3d6a2e}\nbody.dark .c74.ksp,body.dark .c74.ktg{color:#d6b8ff;background:#2e2142;border-color:#5b4385}\nbody.dark .c74.kdn{color:#ff9e94;background:#3d1b19;border-color:#7a3430}\nbody.dark .c74.knt{color:#ccc;background:#2a2a2a;border-color:#555}\n@media (pointer:fine){.c74{min-height:28px;padding:2px 9px}}\n"+'</'+'style>');
+/* ===== v1.75 ===== */
+/* 1. Concentration check after damage */
+function g75ConcTxt(dmg,v){const c=v&&v.conc;if(!c||!(dmg>0))return'';return'🔮 Concentration check: Con save DC '+Math.max(10,Math.floor(dmg/2))+' ('+c.n+')'}
+const _hp75=hp;hp=function(d,amt){const a=amt!==undefined?+amt:(+(($('hpa')||{}).value)||0),r=_hp75.apply(this,arguments);
+ try{const v=C().v;if(d<0&&a>0&&v.conc){if(+v.hp<=0)g73Toast('<b>🔮 '+esc(v.conc.n)+' ends</b><span>You dropped to 0 HP, so concentration is lost.</span>','conc',6000);
+  else g73Toast('<b>'+esc(g75ConcTxt(a,v))+'</b><span>Roll it now. If you fail, the spell ends.</span>','conc',6000)}}catch(e){}return r};
+const _hpt75=g73HpToast;g73HpToast=function(sum,ch){_hpt75.apply(this,arguments);try{const t=$('g73t'),v=ch.v;if(sum<0&&v.conc&&t)t.insertAdjacentHTML('beforeend','<span class="c75">'+esc(+v.hp<=0?'🔮 '+v.conc.n+' ends: you dropped to 0 HP':g75ConcTxt(-sum,v))+'</span>')}catch(e){}};
+/* 2. Effect ending: soft alert, last-round warning, concentration cleared */
+let g75Gone=[];
+const _fxt75=fxTick;fxTick=function(n){const pre=S.chars.map(ch=>[ch,(ch.v.fx||[]).filter(f=>f.c).map(f=>f.cn||f.n)]);g75Gone=[];_fxt75.apply(this,arguments);
+ let dropped='';try{pre.forEach(([ch,cs])=>{const v=ch.v;if(!v.conc)return;const still=(v.fx||[]).some(f=>f.c&&(f.cn||f.n)===v.conc.n);if(cs.includes(v.conc.n)&&!still){if(ch.id==S.cur)dropped=v.conc.n;delete v.conc}});
+  const last=(C().v.fx||[]).filter(f=>+f.r===1).map(f=>f.n),L=[];
+  if(g75Gone.length)L.push('<b>⌛ Ended: '+esc(g75Gone.join(', '))+'</b>');if(dropped)L.push('<span>You are no longer concentrating.</span>');
+  if(last.length)L.push((L.length?'<span>':'<b>')+'⏳ Last round: '+esc(last.join(', '))+(L.length?'</span>':'</b>'));
+  if(L.length){save();g73Toast(L.join(''),'next',5000)}}catch(e){}};
+/* 3. DM: active effects of each player in the initiative tracker */
+function g75DmFx(){const d=dmS();(d.cb||[]).forEach((x,i)=>{if(!x.pc)return;const r=$('cbr'+i+'_-1');if(!r)return;const host=r.parentElement;host.querySelectorAll(':scope>.dmfx75').forEach(e=>e.remove());
+ const ch=chOf(x.pc);if(!ch)return;const v=ch.v,fx=(v.fx||[]),h=[];
+ if(v.conc)h.push(g74Chip('🔮','sp','Concentrating: '+v.conc.n,(v.name||'Player')+' is concentrating on '+v.conc.n+'.'));
+ fx.forEach(f=>{const dd=G74_FX[f.n],ic=dd?dd[0]:(f.neg?'⬇':'✨'),det=FXK.filter(k=>f[k[0]]!==undefined&&f[k[0]]!=='').map(k=>k[1]+' '+f[k[0]]).join(' · ');
+  if(f.c&&v.conc&&(f.cn||f.n)===v.conc.n&&f.n===v.conc.n)return;
+  h.push(g74Chip(ic,f.neg?'dn':'up',f.n,(v.name||'Player')+': '+f.n+(det?' · '+det:'')+(f.r!==''&&f.r!=null?' · '+f.r+' round'+(f.r==1?'':'s')+' left':'')))});
+ if(!h.length)return;const L=host.querySelector(':scope>.cnl'),e=document.createElement('div');e.className='fx74 dmfx75';e.innerHTML=h.join('');(L||r).insertAdjacentElement('afterend',e)})}
+/* 4. A synced player copy can't be deleted by the DM (it comes back at the next sync) */
+const _dc75=delChar;delChar=function(){const c=C(),k=CL();if(String(c.id).startsWith('cl_')&&k&&k.code&&k.dm&&k.ros&&k.ros[c._cloud]){
+ modal(`<div class="m75"><h3>Synced character</h3><p>${esc(c.v.name||'This character')} comes from the player’s device. If you delete it here it comes back at the next sync, and the player’s own character doesn’t change.</p><p><button type="button" onclick="closeM()">OK</button></p></div>`,420);return}
+ return _dc75.apply(this,arguments)};
+/* 5. Pick the target from a list */
+let g75Tg=[];
+function g75TgList(){const out=[],seen=new Set(),add=(n,info)=>{n=String(n||'').trim();if(!n||seen.has(n.toLowerCase()))return;seen.add(n.toLowerCase());out.push([n,info])};
+ const hp=t=>{const a=[];if(t.hp!==''&&t.hp!=null)a.push(t.hp+(t.mhp?' / '+t.mhp:'')+' HP');(t.cn||[]).filter(c=>!c.ex).forEach(c=>a.push(c.n));return a.join(' · ')};
+ (dmS().cb||[]).forEach(x=>{if(x.pc||x.t==='PC')return;if(x.g)x.g.forEach(m=>add(m.n,hp(m)));else add(x.n,hp(x))});
+ try{const c=CL();(c&&c.init&&c.init.list||[]).forEach(x=>{if(x.pc||x.t==='PC')return;const a=[];if(x.dn)a.push('down');else if(x.bl)a.push('bloodied');(x.mc||[]).forEach(m=>a.push(m));add(x.n,a.join(' · '))})}catch(e){}
+ return out}
+const _bst75=bsTgt;bsTgt=function(){g75Tg=g75TgList();if(!g75Tg.length)return _bst75.apply(this,arguments);const cur=String(bS().tgt||'').trim().toLowerCase();
+ modal(`<div class="m75"><h3>Marked target</h3><div class="tg75">${g75Tg.map(([n,info],k)=>`<button type="button" class="${n.toLowerCase()===cur?'on':''}" onclick="g75TgPick(${k})"><b>${n.toLowerCase()===cur?'🎯 ':''}${esc(n)}</b>${info?`<small>${esc(info)}</small>`:''}</button>`).join('')}</div><p><button type="button" class="x" onclick="bsTgtSet(1)">Clear target</button></p></div>`,420)};
+function g75TgPick(k){const t=g75Tg[k];if(!t)return;bS().tgt=t[0];closeM();save();battleDraw();try{clOrderBar()}catch(e){}}
+/* 6. Column names in the DM initiative list */
+function g75CbHead(){const L=$('cbl');if(!L)return;L.querySelectorAll('.cbh75').forEach(x=>x.remove());const box=L.getBoundingClientRect();if(!box.width)return;
+ const r=L.querySelector('.cbi:not(.grp)>.row')||L.querySelector('.cbi.grp>.row');if(!r)return;
+ const nm=r.querySelector(':scope>input:not(.nm)'),ty=r.querySelector(':scope>span:not(.hpb2)'),ini=r.querySelector(':scope>input.nm'),hb=r.querySelector(':scope>.hpb2');
+ let it=[[nm,'Name'],[ty,'Type'],[ini,'Initiative'],[hb&&hb.children[0],'HP'],[hb&&hb.children[2],'Max HP']].filter(a=>a[0]).map(([e,t])=>{const b=e.getBoundingClientRect();return{t,x:b.left-box.left,w:b.width,y:Math.round(b.top+b.height/2)}});
+ if(!it.length)return;const ys=[];it.forEach(i=>{let k=ys.findIndex(y=>Math.abs(y-i.y)<16);if(k<0){ys.push(i.y);k=ys.length-1}i.l=k});
+ const h=document.createElement('div');h.className='cbh75';h.setAttribute('aria-hidden','true');h.style.height=(ys.length*16+4)+'px';
+ h.innerHTML=it.map(i=>`<span style="left:${i.x}px;width:${Math.max(i.w,40)}px;top:${i.l*16}px">${i.t}</span>`).join('');L.prepend(h)}
+let g75Rz=0;window.addEventListener('resize',()=>{clearTimeout(g75Rz);g75Rz=setTimeout(()=>{try{g75CbHead()}catch(e){}},150)});
+const _cbd75=cbDraw;cbDraw=function(){_cbd75.apply(this,arguments);try{g75DmFx()}catch(e){}try{g75CbHead()}catch(e){}};
+/* 7. Enter your initiative from the Initiative box */
+function g75IniOpen(){const ch=C(),m=chIni(ch),k=CL();
+ if(k&&k.code&&!k.dm&&k.init&&+k.init.ask&&!(+k.init.bs>=+k.init.ask)){try{clAskOpen();return}catch(e){}}
+ const inI=(typeof inInit==='function')&&inInit(ch.id);
+ modal(`<div class="m75"><h3>Initiative</h3><p class="ini75b">Your bonus: <b>${sg(m)}</b></p><label for="ini75">Your d20 roll</label><input id="ini75" type="number" inputmode="numeric" min="1" max="30" oninput="$('ini75t').textContent=this.value===''?'= –':'= '+((+this.value||0)+${m})"><p class="ini75t" id="ini75t" aria-live="polite">= –</p><p><button type="button" onclick="g75IniGo()">${inI?'Update initiative':'Join initiative'}</button></p>${k&&k.code&&!k.dm?'<p class="small">In the campaign, the DM asks everyone for initiative. Until then this only goes into the initiative list on this device.</p>':''}</div>`,380);
+ setTimeout(()=>{const e=$('ini75');if(e)e.focus()},60)}
+function g75IniGo(){const e=$('ini75'),ch=C();if(!e||e.value===''){if(e)e.focus();return}const n=(+e.value||0)+chIni(ch),d=dmS();
+ const x=(d.cb||[]).find(z=>z.pc==ch.id);if(x){x.i=n;x.ia=d.ask||0;try{cbSort()}catch(er){}save();bsToast((ch.v.name||'You')+': initiative '+n)}else pcToInit(ch.id,n);
+ ch.v.ini75=n;save();closeM();try{battleDraw()}catch(er){}try{cbDraw()}catch(er){}}
+function g75IniUi(){document.querySelectorAll('.inib').forEach(b=>{if(b.dataset.i75)return;b.dataset.i75=1;b.setAttribute('role','button');b.tabIndex=0;b.title='Tap to enter your initiative roll';b.onclick=g75IniOpen;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g75IniOpen()}}});
+ document.querySelectorAll('#p0 .stat').forEach(s=>{const l=s.querySelector('label');if(!l||!/^\s*initiative/i.test(l.textContent)||s.dataset.i75)return;s.dataset.i75=1;s.classList.add('i75');s.setAttribute('role','button');s.tabIndex=0;s.title='Tap to enter your initiative roll';s.onclick=e=>{if(e.target.closest('input,select,button'))return;g75IniOpen()};s.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();g75IniOpen()}}})}
+const _bd75=battleDraw;battleDraw=function(){_bd75.apply(this,arguments);try{g75IniUi()}catch(e){}};
+const _dr75=draw;draw=function(){const r=_dr75.apply(this,arguments);try{g75IniUi()}catch(e){}return r};
+
+document.head.insertAdjacentHTML('beforeend','<style>'+"/* v75 */.g73t.conc{background:#3a2357;color:#fff;border-color:#7d55b5}\n.g73t .c75{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.35);font-weight:700}\n.dmfx75{padding:2px 0 4px 22px}\n.m75{text-align:center}.m75 p{text-align:center}\n.tg75{display:grid;gap:8px;margin:10px 0}\n.tg75 button{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;text-align:center}\n.tg75 button small{font-size:.74rem;opacity:.8;font-weight:400}\n.tg75 button.on{outline:3px solid #7d55b5;outline-offset:1px}\n.cbh75{position:relative;margin:2px 0 2px}\n.cbh75 span{position:absolute;text-align:center;font-family:Cinzel,serif;font-size:.62rem;text-transform:uppercase;letter-spacing:.03em;opacity:.7;white-space:nowrap;line-height:16px}\n.i75{cursor:pointer}.inib[role=button]{cursor:pointer}\n.ini75b{margin:4px 0 10px}.ini75t{font-size:1.3rem;font-weight:700;margin:8px 0}\n#ini75{text-align:center;font-size:1.2rem;max-width:140px;margin:6px auto 0;display:block}\n/* centering */\n#p0 label:not([class]),#p1 label:not([class]),#p2 label:not([class]),.cmb>label{text-align:center}\n#p0 div:not([class])>input:not([type=checkbox]):not([type=radio]),#p1 div:not([class])>input:not([type=checkbox]):not([type=radio]),#p2 div:not([class])>input:not([type=checkbox]):not([type=radio]),#p1 .box>input,.cmbw>input,.subw>select,#p2 div:not([class])>select,#p2 div:not([class])>.mod{text-align:center;text-align-last:center}\n.inib small,.bsrn small,.bsub,.bhint,#p2 .empty,.bsfb .bsft,.bsfb .bsfs{text-align:center}\n#cn,#ci{text-align:center}\n#cbl .row>input,#cbl .hpb2 input{text-align:center}\n#p0 .f>div>input:not([type=checkbox]):not([type=radio]),#p2 .f>div>input:not([type=checkbox]):not([type=radio]),#p2 .f>div>select,.spdw>input,#splv{text-align:center;text-align-last:center}\n#p0 .f>div>label,#p2 .f>div>label{text-align:center}\n"+'</'+'style>');
+/* ===== v1.76 ===== */
+/* 1. Actions this turn: Action, Bonus action, Reaction, Movement (player taps when used; resets at the start of the turn) */
+const G76_AE=[['a','⚔','Action'],['b','✦','Bonus'],['r','↺','Reaction'],['m','👣','Move']];
+function g76Ae(){const v=bS();if(!v.ae76||typeof v.ae76!=='object')v.ae76={};return v.ae76}
+function g76AeHtml(){const u=g76Ae();return '<div class="ae76" role="group" aria-label="Used this turn"><div class="ae76h"><span>This turn</span><button type="button" class="ae76x" onclick="g76AeReset(1)" title="Start a new turn: everything is available again">↻ New turn</button></div><div class="ae76r">'+
+ G76_AE.map(([k,ic,l])=>`<button type="button" class="${u[k]?'used':''}" aria-pressed="${!!u[k]}" onclick="g76AeTog('${k}')" title="${l}: ${u[k]?'used this turn (tap to undo)':'available (tap when you use it)'}"><i aria-hidden="true">${u[k]?'✓':ic}</i><span>${l}</span></button>`).join('')+'</div></div>'}
+function g76AeTog(k){const u=g76Ae();u[k]=u[k]?0:1;save();g76AeUi()}
+function g76AeReset(manual){const v=C().v;if(v.ae76&&Object.values(v.ae76).some(Boolean)){v.ae76={};save()}if(manual){g76AeUi();bsToast('↻ New turn: all actions are available')}}
+function g76AeUi(){const el=$('battle');if(!el||el.hidden)return;el.querySelectorAll('.ae76').forEach(x=>x.remove());const t=el.querySelector('.btabs');if(t)t.insertAdjacentHTML('beforebegin',g76AeHtml())}
+const _bd76=battleDraw;battleDraw=function(){_bd76.apply(this,arguments);try{g76AeUi()}catch(e){}};
+/* reset: your turn in a campaign; otherwise each new round */
+const g76CampLive=()=>{try{const c=CL(),s=c.init;return !!(c.code&&!c.dm&&s&&s.list&&s.list.length&&+s.ask&&+s.bs>=+s.ask)}catch(e){return false}};
+const _ctp76=clTurnPop;clTurnPop=function(){try{g76AeReset();battleDraw()}catch(e){}return _ctp76.apply(this,arguments)};
+const _fxt76=fxTick;fxTick=function(n){const r=_fxt76.apply(this,arguments);try{if(!g76CampLive()&&+n>0){g76AeReset();battleDraw()}}catch(e){}return r};
+
+/* 2. Reaction reminder when you take damage */
+const G76_REA=[['hellish rebuke','Hellish Rebuke']];
+function g76Reacts(){const out=[],seen=new Set(),add=n=>{const k=n.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(n)}};
+ try{const blob=bmBlob();bmHas(BM_REA,blob).forEach(f=>{if(!/cutting words/i.test(f[1]))add(f[1])});bmHas(G76_REA,blob).forEach(f=>add(f[1]))}catch(e){}
+ try{bmSpells().filter(s=>spKind(s)=='reaction'&&!/feather fall|counterspell|silvery barbs/i.test(s.n)).forEach(s=>add(s.n))}catch(e){}return out}
+function g76ReaTxt(ch){try{const v=ch.v;if(+v.hp<=0)return'';const prev=S.cur;let L;if(ch.id!=S.cur){S.cur=ch.id;try{L=g76Reacts()}finally{S.cur=prev}}else L=g76Reacts();if(!L.length)return'';
+ if(v.ae76&&v.ae76.r)return'↺ Reaction already used this turn';return'↺ Reaction: '+L.join(' · ')}catch(e){return''}}
+const _hp76=hp;hp=function(d,amt){const a=amt!==undefined?+amt:(+(($('hpa')||{}).value)||0),hadC=!!C().v.conc,r=_hp76.apply(this,arguments);
+ try{if(d<0&&a>0){const t=g76ReaTxt(C());if(t){const box=$('g73t');if(hadC&&box)box.insertAdjacentHTML('beforeend','<span class="r76">'+esc(t)+'</span>');else g73Toast('<b>'+esc(t)+'</b>'+(/already/.test(t)?'':'<span>Tap Reaction in Battle Mode if you use it.</span>'),'rea',5000)}}}catch(e){}return r};
+const _hpt76=g73HpToast;g73HpToast=function(sum,ch){_hpt76.apply(this,arguments);try{if(sum<0){const t=g76ReaTxt(ch),box=$('g73t');if(t&&box)box.insertAdjacentHTML('beforeend','<span class="r76">'+esc(t)+'</span>')}}catch(e){}};
+
+/* 3. Monsters: players see damage taken, not HP */
+const g76Dt=t=>{const h=t.hp===''||t.hp==null?null:+t.hp,m=+t.mhp||0;return m>0&&h!=null?Math.max(0,m-h):0};
+const g76DtX=x=>x.g?x.g.reduce((a,m)=>a+g76Dt(m),0):g76Dt(x);
+const _cis76=clInitState;clInitState=function(){const o=_cis76.apply(this,arguments);try{const d=dmS();(o.list||[]).forEach((e,k)=>{const x=d.cb[k];if(!x||x.pc||x.t==='PC')return;const dt=g76DtX(x);if(dt>0)e.dt=dt})}catch(e){}try{g76Track()}catch(e){}return o};
+const g76DtTxt=n=>n>0?n+' damage taken':'';
+g75TgList=function(){const out=[],seen=new Set(),add=(n,info)=>{n=String(n||'').trim();if(!n||seen.has(n.toLowerCase()))return;seen.add(n.toLowerCase());out.push([n,info])};
+ const inf=t=>{const a=[];const dt=g76Dt(t);if(+t.mhp>0&&t.hp!==''&&t.hp!=null){if(+t.hp<=0)a.push('down');else if(+t.hp<=+t.mhp/2)a.push('bloodied')}if(dt)a.push(g76DtTxt(dt));(t.cn||[]).filter(c=>!c.ex).forEach(c=>a.push(c.n));return a.join(' · ')};
+ (dmS().cb||[]).forEach(x=>{if(x.pc||x.t==='PC')return;if(x.g)x.g.forEach(m=>add(m.n,inf(m)));else add(x.n,inf(x))});
+ try{const c=CL();(c&&c.init&&c.init.list||[]).forEach(x=>{if(x.pc||x.t==='PC')return;const a=[];if(x.dn)a.push('down');else if(x.bl)a.push('bloodied');if(+x.dt>0)a.push(g76DtTxt(+x.dt));(x.mc||[]).forEach(m=>a.push(m));add(x.n,a.join(' · '))})}catch(e){}
+ return out};
+/* the Target button in Battle Mode */
+function g76TgInfo(tg,name){try{if(tg){const dt=g76Dt(tg);if(+tg.mhp>0&&tg.hp!==''&&tg.hp!=null&&+tg.hp<=0)return' · down';return dt?' · '+g76DtTxt(dt):''}
+ const c=CL(),e=(c&&c.init&&c.init.list||[]).find(x=>!x.pc&&g72Eq(x.n,name));if(!e)return'';if(e.dn)return' · down';return +e.dt>0?' · '+g76DtTxt(+e.dt):''}catch(e){return''}}
+const _ini76=g72IniHtml;g72IniHtml=function(){const h=_ini76.apply(this,arguments);try{const s=CL().init;if(!s||!s.list)return h;const box=document.createElement('div');box.innerHTML=h;
+ box.querySelectorAll('.ini72r').forEach((r,k)=>{const x=s.list[k];if(!x||x.pc||x.t==='PC'||!(+x.dt>0))return;const st=r.querySelector('.ini72s');if(st)st.insertAdjacentHTML('beforeend','<span class="ini76d" title="Damage taken">💥 '+(+x.dt)+' damage</span>')});return box.innerHTML}catch(e){return h}};
+
+/* 4. Battle summary for the DM (damage taken, healing, who went down) */
+let g76TT=0;
+const _sv76=save;save=function(){const r=_sv76.apply(this,arguments);clearTimeout(g76TT);g76TT=setTimeout(()=>{try{g76Track()}catch(e){}},1200);return r};
+function g76Units(){const d=dmS(),u=[];(d.cb||[]).forEach(x=>{if(x.g)x.g.forEach(m=>u.push(['g:'+x.n+':'+m.n,m.n,x.t||'Monster',m]));else u.push([x.pc?'pc:'+x.pc:'n:'+x.n,x.n||(x.pc&&chOf(x.pc)&&chOf(x.pc).v.name)||'?',x.t||'',x])});return u}
+function g76Track(){const d=dmS();if(!d.cb||!d.cb.length)return;let m=d.sm76,ch=0;if(!m||typeof m!=='object'){m=d.sm76={t:Date.now(),it:{},last:{}};ch=1}
+ g76Units().forEach(([k,n,t,x])=>{const h=x.hp===''||x.hp==null?null:+x.hp;if(h==null||isNaN(h))return;const it=m.it[k]||(m.it[k]={n:'',t:'',dmg:0,heal:0,dn:0});if(it.n!==n||it.t!==t){it.n=n;it.t=t;ch=1}
+  let p=m.last[k];if(p==null&&t!=='PC'&&+x.mhp>0&&h<+x.mhp)p=+x.mhp;if(p!=null&&h!==p){if(h<p)it.dmg+=p-h;else it.heal+=h-p;if(h<=0&&p>0)it.dn++;ch=1}if(p!==h){m.last[k]=h;ch=1}});
+ if(ch)_save0()}
+function g76SumHtml(){g76Track();const d=dmS(),m=d.sm76||{it:{}},L=Object.values(m.it).filter(x=>x.dmg||x.heal||x.dn).sort((a,b)=>b.dmg-a.dmg);
+ const pcs=L.filter(x=>x.t==='PC'),foes=L.filter(x=>x.t!=='PC'),top=L[0];
+ const row=x=>`<div class="sm76r"><span class="sm76n">${x.dn?'💀 ':''}${esc(x.n)}</span><span class="sm76d">${x.dmg?'−'+x.dmg:'—'}</span><span class="sm76h">${x.heal?'+'+x.heal:'—'}</span></div>`;
+ const tbl=(h,a)=>a.length?`<div class="sm76t"><div class="sm76r sm76k"><span>${h}</span><span>Damage</span><span>Healed</span></div>${a.map(row).join('')}</div>`:'';
+ return `<div class="sm76"><div class="sm76s"><span><b>${+d.rd||1}</b><small>Rounds</small></span><span><b>${L.filter(x=>x.dn).length}</b><small>Went down</small></span><span><b>${L.reduce((a,x)=>a+x.dmg,0)}</b><small>Total damage</small></span></div>`+
+ (top&&top.dmg?`<p class="sm76top">Took the most damage: <b>${esc(top.n)}</b> (${top.dmg})</p>`:'')+tbl('Party',pcs)+tbl('Monsters & NPCs',foes)+(L.length?'':'<p class="empty">No damage was recorded in this battle.</p>')+'</div>'}
+function g76End(mode){const d=dmS(),has=(d.cb||[]).some(x=>!x.pc&&x.t!=='PC');
+ const b=mode===2?'<button type="button" onclick="g76EndGo(2)">🏁 End and clear the tracker</button>':'<button type="button" onclick="g76EndGo(0)">🏁 End battle</button>'+(has?'<button type="button" onclick="g76EndGo(1)">End and remove monsters</button>':'');
+ modal(`<div class="m75"><h3>End the battle?</h3>${g76SumHtml()}<p class="sm76b">${b}<button type="button" class="x" onclick="closeM()">Keep fighting</button></p></div>`,460)}
+const _ecb76=endCb;endCb=function(){const d=dmS();if(!(d.cb||[]).length)return _ecb76.apply(this,arguments);g76End(2)};
+function g76EndGo(clear){const d=dmS(),c=CL(),camp=!!(c.code&&c.dm);if(clear===2){cfmOK.add('End combat and clear the tracker?');closeM();delete d.sm76;_ecb76();bsToast('🏁 The battle is over');return}if(camp){d.bs=0;d.ask=0}d.rd=1;d.turn=0;
+ if(clear)d.cb=d.cb.filter(x=>x.pc||x.t==='PC');delete d.sm76;closeM();save();cbDraw();if(camp)try{clTick()}catch(e){}bsToast('🏁 The battle is over')}
+const _csb76=clStartBattle;clStartBattle=function(){const d=dmS();delete d.sm76;const r=_csb76.apply(this,arguments);try{g76Track()}catch(e){}return r};
+const _cai76=clAskInit;clAskInit=function(){const d=dmS();delete d.sm76;return _cai76.apply(this,arguments)};
+/* Start battle becomes End battle once the battle is on */
+function g76BtnUi(){const rb=$('rdbar');if(!rb)return;const R=rb.querySelector('.rdR');if(!R)return;const c=CL(),camp=!!(c.code&&c.dm),d=dmS();
+ const s=$('clstart');if(s){const live=+d.bs>0&&+d.bs>=+d.ask;if(live){s.innerHTML=ri('🏁','End battle','End');s.onclick=()=>g76End(0);s.title='End the battle and see the summary';s.classList.add('end76');s.classList.remove('go')}
+  else if(s.classList.contains('end76')){s.innerHTML=ri('⚔','Start battle','Start');s.onclick=clStartBattle;s.title='Start the battle';s.classList.remove('end76')}}
+}
+const _cbd76=cbDraw;cbDraw=function(){_cbd76.apply(this,arguments);try{g76BtnUi()}catch(e){}};
+/* players: a soft note when the DM ends the battle */
+let g76WasLive=null;
+const _clf76=clFlow;clFlow=function(){_clf76.apply(this,arguments);try{const c=CL(),s=c.init;if(!c.code||c.dm||!s)return;const live=+s.bs>0&&+s.bs>=+s.ask;
+ if(g76WasLive&&!live&&!(+s.ask)){g73Toast('<b>🏁 The battle is over</b><span>The DM ended the battle.</span>','next',4500);g76AeReset();battleDraw()}g76WasLive=live}catch(e){}};
+
+document.head.insertAdjacentHTML('beforeend','<style>'+"/* v76 */.ae76{margin:.5rem 0 .6rem;text-align:center}\n.ae76h{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:.35rem}\n.ae76h>span{font-family:Cinzel,serif;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}\n.ae76x{min-height:32px;padding:.2rem .7rem;font-size:.78rem}\n.ae76r{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}\n.ae76r>button{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.3rem .2rem;border:2px solid #2a9d8f;background:rgba(42,157,143,.12);color:inherit;border-radius:10px;font-size:.8rem;line-height:1.1}\n.ae76r>button i{font-style:normal;font-size:1.05rem}\n.ae76r>button.used{border-color:rgba(128,128,128,.45);background:rgba(128,128,128,.12);opacity:.6}\n.ae76r>button.used span{text-decoration:line-through}\n#g73t.rea{border-color:#2a9d8f}\n#g73t .r76{display:block;margin-top:.3rem;padding-top:.25rem;border-top:1px solid currentColor;font-size:.85rem;font-weight:600}\n.ini76d{display:inline-block;margin-left:.3rem;font-size:.78rem;font-weight:600;color:#b3261e;white-space:nowrap}\nbody.dark .ini76d{color:#ff8a80}\n.end76{background:#5b2c83!important;color:#fff!important;border-color:#5b2c83!important}\n.sm76{text-align:center}\n.sm76s{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.4rem 0 .6rem}\n.sm76s>span{display:flex;flex-direction:column;align-items:center;padding:.4rem;border:1px solid rgba(128,128,128,.35);border-radius:10px}\n.sm76s b{font-size:1.4rem}\n.sm76s small{font-size:.7rem;opacity:.75;text-transform:uppercase;letter-spacing:.05em}\n.sm76top{margin:.3rem 0 .6rem}\n.sm76t{margin:.4rem 0 .7rem}\n.sm76r{display:grid;grid-template-columns:1fr 4.5rem 4.5rem;align-items:center;gap:.3rem;padding:.3rem .2rem;border-bottom:1px dashed rgba(128,128,128,.35)}\n.sm76k{font-family:Cinzel,serif;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;opacity:.8}\n.sm76n{text-align:left;overflow-wrap:anywhere}\n.sm76d{color:#b3261e;font-weight:600}\n.sm76h{color:#2a9d8f;font-weight:600}\nbody.dark .sm76d{color:#ff8a80}\nbody.dark .sm76h{color:#5fd3c4}\n.sm76b{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}\n.sm76b>button{min-height:44px}\n"+'</'+'style>');
 </script></body></html>
