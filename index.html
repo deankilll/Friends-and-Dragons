@@ -2280,6 +2280,24 @@ select:not([multiple])::-ms-expand{display:none}
 #cbl .cbi>.row>b{flex:0 0 18px;text-align:center}
 #spcs{min-width:72px!important;width:auto!important}
 .box select:not([multiple]):not(.hdsel select){background-color:transparent!important}
+/* v1.78: centered labels, breathing room */
+#p0 .hdrf label,#p1 .f label{display:block;text-align:center}
+.featadd{margin-bottom:12px}
+#p0 .atkb>button,#p1 .box>button.x{display:block;margin:10px auto 0}
+.eqitems+label{margin-top:10px}
+#dc,#sab2{margin-left:auto;margin-right:auto}
+@media (min-width:768px) and (max-width:1100px){#dmi .dmadd{flex-wrap:wrap}#dmi .dmadd>button{flex:0 0 auto}}
+#p2 #spl{margin-bottom:10px}
+@media (max-width:430px){.dmtab{font-size:.7rem;padding:0 2px;flex:1 1 auto}}
+@media (min-width:768px){
+#spl:not(.spl-list) .spc .r1{display:grid;grid-template-columns:minmax(0,1fr) auto 44px 44px;grid-template-areas:"lv pp i x" "nm nm nm nm";gap:8px 6px;align-items:center}
+#spl:not(.spl-list) .spc .lv{grid-area:lv;width:100%}
+#spl:not(.spl-list) .spc .nmI{grid-area:nm;width:100%;min-width:0}
+#spl:not(.spl-list) .spc .pp{grid-area:pp;justify-content:center;min-height:44px;gap:8px}
+#spl:not(.spl-list) .spc .r1>button:nth-of-type(1){grid-area:i}
+#spl:not(.spl-list) .spc .r1>button:nth-of-type(2){grid-area:x}
+}
+.hpc input[type=number]{appearance:textfield;-moz-appearance:textfield}.hpc input::-webkit-inner-spin-button,.hpc input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="dr" viewBox="0 0 120 70"><path d="M58 40L14 4l14 22L4 20l22 16L2 40l34 6zM56 44C60 30 70 24 82 24l14-6-4 10 16 3-14 6c-2 10-16 16-30 16l-24 10 12-14zM82 24L76 8l14 14z"/><circle cx="95" cy="28" r="2.2" fill="#ff3b2a"/></symbol></svg><div class="brand"><svg class="art" style="color:var(--gold)"><use href="#dr"/></svg><h1>Friends &amp; Dragons</h1><span class="ver" id="appver" title="File version"></span></div>
@@ -2303,20 +2321,25 @@ const blank=()=>({id:uid(),v:{},atk:[],inv:[],items:[],spells:[],rolls:[],cb:[],
 let S;try{S=JSON.parse(localStorage.fdData)}catch(e){}
 if(!S||!S.chars||!S.chars.length){const c=blank();c.v.name='New Hero';S={cur:c.id,chars:[c]}}
 
-const APP_VER='1.77';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
+const APP_VER='1.78';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
 const SN_COL={NPC:'#2f5d8a',Loot:'#8a5a14',Quest:'#7a1a14',Clue:'#3d6b3a',Rule:'#5b4a7a'},SN_TAGS=Object.keys(SN_COL);
 let snOpen=false,snTab='notes',snFil='All',snTag='Quest',snView=null;
 const $=id=>document.getElementById(id);
 {const e=document.getElementById('appver');if(e)e.textContent='v'+APP_VER}
 const C=()=>S.chars.find(c=>c.id==S.cur)||S.chars[0];
-let save=()=>localStorage.fdData=JSON.stringify(S);
+let saveBad=0;
+let save=()=>{const j=JSON.stringify(S);try{localStorage.fdData=j;saveBad=0;return}catch(e){}
+ /* storage is full: drop the downloaded spell cache (it reloads from the net) and try again */
+ try{localStorage.removeItem('fdDB');localStorage.fdData=j;saveBad=0}catch(e){if(!saveBad){saveBad=1;setTimeout(()=>uiInfo('Not saved: the storage on this device is full. Make a backup (☁ → Backup all), then remove a portrait or an old character.'),0)}}};
 const V=(k,d='')=>C().v[k]??d,N=k=>+V(k,0)||0;
 const mod=k=>Math.floor((N(k)-10)/2),sg=n=>(n>=0?'+':'')+n,pb=()=>N('pb')||2;
-const inp=(k,l,t='text',cls='')=>`<div class="${cls}"><label>${l}</label><input type="${t}" value="${String(V(k)).replace(/"/g,'&quot;')}" oninput="set('${k}',this.value,${t=='number'})"></div>`;
-const ta=(k,l)=>`<label>${l}</label><textarea oninput="set('${k}',this.value)">${V(k)}</textarea>`;
+const inp=(k,l,t='text',cls='')=>`<div class="${cls}"><label>${l}</label><input type="${t}" value="${esc(V(k))}" oninput="set('${k}',this.value,${t=='number'})"></div>`;
+const ta=(k,l)=>`<label>${l}</label><textarea oninput="set('${k}',this.value)">${esc(V(k))}</textarea>`;
 const chk=k=>`<input type="checkbox" ${V(k)?'checked':''} onchange="set('${k}',this.checked?1:0,1)">`;
 function syncKey(k,v){document.querySelectorAll('input[oninput^="set(\''+k+'\'"],input[onchange^="set(\''+k+'\'"]').forEach(e=>{if(e===document.activeElement)return;if(e.type==='checkbox')e.checked=!!+v;else if(e.value!=v)e.value=v??''})}
-function set(k,v,re){C().v[k]=v;save();if(re)calc();syncKey(k,v);if(k==='hp'||k==='mhp'||k==='name')cbSyncPC();
+/* regaining HP at 0 ends death saves (failures stay with the Wasteland option) */
+function dsUp(v,o){if(+o>0||!(+v.hp>0))return;[0,1,2].forEach(i=>{if(+v['ds'+i])v['ds'+i]=0;if(+v['df'+i]&&!sodPds())v['df'+i]=0;if(v===C().v){syncKey('ds'+i,v['ds'+i]||0);syncKey('df'+i,v['df'+i]||0)}})}
+function set(k,v,re){const o=C().v[k];C().v[k]=v;if(k==='hp')dsUp(C().v,o);save();if(re)calc();syncKey(k,v);if(k==='hp'||k==='mhp'||k==='name')cbSyncPC();
  {if(k=='hp'||k=='mhp'||k=='thp')hudR();if(/^s[te]\d$/.test(k))orbsR()}}
 function calc(){const c=C();abNote();spAutoZ();
 AB.forEach(a=>{$('m_'+a).textContent=sg(mod(a));const s=mod(a)+(V('sp_'+a)?pb():0);$('s_'+a).textContent=sg(s)});
@@ -2327,7 +2350,7 @@ let persShow=false,persId=null,spFil=null,spLv=null;
 const persBox=()=>`<div class="wide pers"><button type="button" class="ptog" id="ptog" aria-expanded="${persShow}" aria-controls="pbody" onclick="persTog()">${persShow?'Hide':'Show'} Personality &amp; Proficiencies</button><div class="box" id="pbody" ${persShow?'':'hidden'}><h3>Personality &amp; Proficiencies</h3>${tb('pers','Personality Traits')}${tb('ideals','Ideals')}${tb('bonds','Bonds')}${tb('flaws','Flaws')}${tb('prof','Other Proficiencies & Languages')}</div></div>`;
 function persTog(){persShow=!persShow;const b=$('pbody'),t=$('ptog');if(!b||!t)return;b.hidden=!persShow;t.setAttribute('aria-expanded',persShow);t.innerHTML=(persShow?'Hide':'Show')+' Personality &amp; Proficiencies';if(persShow)growAll()}
 function draw(){abMig();const c=C();if(persId!==c.id){persId=c.id;persShow=false;spFil=null;spLv=null}
-$('sel').innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${x.v.name||'Unnamed'}</option>`).join('');selDM();
+$('sel').innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${esc(x.v.name||'Unnamed')}</option>`).join('');selDM();
 
 $('p0').innerHTML=`<div class="box"><div class="f hdrf">${inp('name','Character Name')}${cbx('cls','Class','dl-cls')}${subBox()}<div class="cmb"><label>Level (1–99)</label>${cmbH('cmlvl',V('lvl',1),'lvl','Lv','inputmode="numeric" maxlength="2"')}</div><div class="cmb"><label>Background</label>${cmbH('cmbg',V('bg'),'bg','Pick or type…')}</div>${inp('pl','Player Name')}${cbx('race','Race','dl-rc')}${inp('al','Alignment')}</div>${mcBox()}</div><div class="dv"><svg class="art"><use href="#dr"/></svg></div>
 <div class="grid"><div class="box abbox"><h3>Abilities</h3><div class="ab abh" style="font-size:.7rem;font-family:Cinzel"><span style="width:42px"></span><span style="flex:1">Ability</span><span style="width:60px;text-align:center">Base</span><span style="width:46px;text-align:center">Final</span><span style="width:40px;text-align:center">Bonus</span></div>${AB.map(a=>`<div class="ab"><div class="mod" id="m_${a}"></div><div style="flex:1"><label>${AN[a]}</label><br><small id="rb_${a}" style="color:var(--gold)"></small></div>${abCell(a)}</div>`).join('')}
@@ -2365,7 +2388,7 @@ function hdSet(){const xe=$('hdx'),ye=$('hdy');let x=xe.value,y=ye.value;if(x||y
 function parseHD(raw,tot){raw=String(raw||'').trim();tot=String(tot||'').trim();let m=raw.match(/(\d+)\s*d\s*(\d+)/i);if(m)return m[1]+'d'+m[2];const n=parseInt(tot)||0;m=raw.match(/d\s*(\d+)/i);if(m)return(n||1)+'d'+m[1];const r=parseInt(raw);if(r&&n&&[4,6,8,10,12,20].includes(r))return n+'d'+r;if(r)return String(r);return n?String(n):''}
 function hp(d,amt){const c=C(),a=amt!==undefined?amt:(+$('hpa').value||0);let h=N('hp'),t=N('thp');
 if(d<0){const ab=Math.min(t,a);t-=ab;h=Math.max(0,h-(a-ab))}else h=Math.min(N('mhp')||h+a,h+a);
-c.v.hp=h;c.v.thp=t;save();draw();tab(0)}
+const o=c.v.hp;c.v.hp=h;c.v.thp=t;dsUp(c.v,o);save();draw();tab(0)}
 function sl(l,d){const c=C();c.v['se'+l]=Math.max(0,Math.min(N('st'+l),N('se'+l)+d));save();draw();tab(2)}
 function rest(){const c=C();c.v.res={};for(let l=1;l<=9;l++)c.v['se'+l]=0;c.v.hp=N('mhp');c.v.thp=0;[0,1,2].forEach(i=>{c.v['ds'+i]=0;c.v['df'+i]=0});save();draw()}
 function shortRest(){const v=C().v,df=bmResDefs(),nm=[];v.res=v.res||{};Object.values(df).forEach(d=>{if(d.rec==='short'){v.res[d.id]=d.max;nm.push(d.n)}});save();modal('<h3>Short Rest</h3><p>'+(nm.length?'Restored: '+nm.map(esc).join(', ')+'.':'No short-rest abilities to restore.')+'</p><p><button onclick="closeM()">OK</button></p>');battleDraw()}
@@ -2398,7 +2421,7 @@ function gmCopy(){const s=GM[0];GM.forEach((m,j)=>{if(j){m.mhp=s.mhp;m.hp=s.hp;m
 function addCb(){const n=$('cn').value.trim();if(!n)return;const x={n,t:$('ct').value,i:+$('ci').value||0};
 if(GRP)x.g=GM.map((m,j)=>{const o={n:n+' '+(j+1),hp:m.hp!==''?+m.hp:(m.mhp!==''?+m.mhp:''),mhp:m.mhp!==''?+m.mhp:''};if(m.ed)o.hl=false;return o});else{x.hp='';x.mhp=''}
 dmS().cb.push(x);['cn','ci'].forEach(id=>$(id).value='');GM=GM.map(()=>({hp:'',mhp:'',ed:false}));if(GRP)grpTog();cbSort()}
-function cbSort(){const d=dmS(),cur=d.cb[d.turn];d.cb.sort((a,b)=>b.i-a.i);if(cur)d.turn=Math.max(0,d.cb.indexOf(cur));save();cbDraw()}
+function cbSort(){const d=dmS(),cur=d.bs||d.rd>1||d.turn>0?d.cb[d.turn]:null;d.cb.sort((a,b)=>b.i-a.i);if(cur)d.turn=Math.max(0,d.cb.indexOf(cur));save();cbDraw()}
 function rdReset(){const s=dmS();if((+s.rd||1)>1&&!confirm('Reset to Round 1?'))return;s.rd=1;s.turn=0;save();cbDraw()}
 function turn(dir){if(rdLocked())return;const d=dmS(),n=d.cb.length;if(!n)return;d.turn+=dir;if(d.turn>=n){d.turn=0;d.rd++}if(d.turn<0){d.turn=n-1;d.rd=Math.max(1,d.rd-1)}save();cbDraw()}
 function endCb(){const d=dmS();if(cfm('End combat and clear the tracker?',()=>endCb(),'End')){d.cb=[];d.rd=1;d.turn=0;d.ask=0;d.bs=0;save();cbDraw()}}
@@ -2406,7 +2429,7 @@ function endCb(){const d=dmS();if(cfm('End combat and clear the tracker?',()=>en
 const chOf=id=>S.chars.find(c=>c.id==id);
 const chIni=ch=>{const v=ch.v;return v.iniO!==undefined&&v.iniO!==''?(+v.iniO||0):Math.floor(((+v.dex||10)-10)/2)};
 function cbPull(x){if(!x.pc)return;const ch=chOf(x.pc);if(!ch){delete x.pc;return}const h=ch.v.hp,m=ch.v.mhp;x.n=ch.v.name||'Unnamed';x.hp=h===undefined||h===''?'':+h;x.mhp=m===undefined||m===''?'':+m;x.hl=false}
-function pcPush(id,k,val){const ch=chOf(id);if(!ch)return;ch.v[k]=val;save();if(id==S.cur)syncKey(k,val)}
+function pcPush(id,k,val){const ch=chOf(id);if(!ch)return;const o=ch.v[k];ch.v[k]=val;if(k==='hp')dsUp(ch.v,o);save();if(id==S.cur)syncKey(k,val)}
 function cbSyncPC(){const d=dmS();let any=false;d.cb.forEach((x,i)=>{if(!x.pc)return;any=true;cbPull(x);const h=$('cbh'+i+'_-1'),m=$('cbm'+i+'_-1'),n=$('cbn'+i);if(h)h.value=x.hp;if(m)m.value=x.mhp;if(n)n.value=x.n;cbMeta(i,-1)});if(any)dmTabsDraw()}
 function dmTab(id){if(id!==S.cur){S.cur=id;save();draw()}else dmTabsDraw()}
 function dmTabsDraw(){if(dmS().on&&dmTab0()=='party')dmToolsDraw()}
@@ -2416,7 +2439,8 @@ return `<div class="pcc"><div class="pch"><b>${esc(v.name||'Unnamed')}</b><span>
 <div class="row">${inI?`<span>✓ In initiative — HP stays in sync with the sheet</span><button class="x" onclick="dmRemPC('${ch.id}')">Remove from initiative</button>`:`<span class="pcl">Init</span><input id="pci" class="nm" type="number" value="${chIni(ch)}" title="Initiative"><button onclick="dmAddPC('${ch.id}')">Add to Initiative</button>`}</div></div>`};
 function dmPcSet(id,k,v){pcPush(id,k,v===''?'':+v);cbSyncPC();dmTabsDraw()}
 function dmAddPC(id){const ch=chOf(id),d=dmS();if(!ch||d.cb.some(x=>x.pc==id))return;const e=$('pci'),ini=e&&e.value!==''?+e.value:chIni(ch),x={n:'',t:'PC',i:ini,pc:id};cbPull(x);d.cb.push(x);cbSort()}
-function dmRemPC(id){const d=dmS();d.cb=d.cb.filter(x=>x.pc!=id);if(d.turn>=d.cb.length)d.turn=0;save();cbDraw()}
+function cbCut(i){const d=dmS();d.cb.splice(i,1);if(i<d.turn)d.turn--;if(d.turn>=d.cb.length)d.turn=0}
+function dmRemPC(id){const d=dmS();for(let i=d.cb.length-1;i>=0;i--)if(d.cb[i].pc==id)cbCut(i);save();cbDraw()}
 /* ---- HP tracking ---- */
 const cbT=(i,j)=>j<0?dmS().cb[i]:dmS().cb[i].g[j];
 const cbPct=t=>(+t.mhp>0&&t.hp!==''&&t.hp!=null)?Math.max(0,Math.min(100,(+t.hp/+t.mhp)*100)):0;
@@ -2428,8 +2452,8 @@ function cbCur(i,j,v){const t=cbT(i,j);t.hp=v===''?'':+v;t.hl=false;save();if(j<
 function cbFix(i,j){const t=cbT(i,j);if(t.hp!==''&&+t.hp<0){t.hp=0;const e=$('cbh'+i+'_'+j);if(e)e.value=0;save();if(j<0&&t.pc)pcPush(t.pc,'hp',0);cbMeta(i,j)}}
 function cbMN(i,j,v){cbT(i,j).n=v;save()}
 function cbAddMem(i){const x=dmS().cb[i],l=x.g[x.g.length-1]||{};x.g.push({n:x.n+' '+(x.g.length+1),hp:l.mhp??'',mhp:l.mhp??''});save();cbDraw()}
-function cbDelMem(i,j){const d=dmS(),x=d.cb[i];x.g.splice(j,1);if(!x.g.length){d.cb.splice(i,1);if(d.turn>=d.cb.length)d.turn=0}save();cbDraw()}
-function cbDel(i){const d=dmS();d.cb.splice(i,1);if(d.turn>=d.cb.length)d.turn=0;save();cbDraw()}
+function cbDelMem(i,j){const d=dmS(),x=d.cb[i];x.g.splice(j,1);if(!x.g.length)cbCut(i);save();cbDraw()}
+function cbDel(i){cbCut(i);save();cbDraw()}
 function cbDraw(){const d=dmS();dmApply();bmApply();d.cb.forEach(cbPull);$('rdn').textContent=d.rd;
 const hpB=(i,j,t)=>`<span class="hpb2"><input class="hpn" type="number" id="cbh${i}_${j}" value="${t.hp??''}" placeholder="HP" title="Current HP" oninput="cbCur(${i},${j},this.value)" onchange="cbFix(${i},${j})"><span>/</span><input class="hpn" type="number" min="0" id="cbm${i}_${j}" value="${t.mhp??''}" placeholder="Max" title="Max HP — Current HP fills in automatically until you edit it" oninput="cbMax(${i},${j},this.value)"></span>`;
 const bar=(i,j,t)=>`<div class="hpbar"><i id="cbb${i}_${j}" class="${cbPct(t)<=25?'lo':''}" style="width:${cbPct(t)}%"></i></div>`;
@@ -2453,9 +2477,9 @@ const bmRe=p=>new RegExp('(^|[^a-z])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').re
 const bmTest=(p,blob)=>bmRe(p).test(blob);
 const bmHas=(list,blob)=>list.filter(f=>bmTest(f[0],blob));
 function bmSpells(){const c=C(),any=c.spells.some(s=>s.p);return c.spells.filter(s=>s.n&&(!any||+s.l===0||s.p))}
-function bmMove(){const v=C().v,spd=String(v.spd||''),lv=+v.lvl||1,cls=String(v.cls||''),walk=parseInt(spd)||0,mods=[];
- if(cls=='Barbarian'&&lv>=5)mods.push([10,'Fast Movement']);
- if(cls=='Monk'&&lv>=2)mods.push([lv<6?10:lv<10?15:lv<14?20:lv<18?25:30,'Unarmored Movement']);
+function bmMove(){const v=C().v,spd=String(v.spd||''),lc=mcLv(),lv=lc.Monk||0,walk=parseInt(spd)||0,mods=[];
+ if(lc.Barbarian>=5)mods.push([10,'Fast Movement']);
+ if(lv>=2)mods.push([lv<6?10:lv<10?15:lv<14?20:lv<18?25:30,'Unarmored Movement']);
  return{walk,tot:walk+mods.reduce((a,x)=>a+x[0],0),mods,spd}}
 const bmRow=(n,d,cnt)=>`<div class="brow bnote"><span class="bn">${n}</span><span class="bd">${d}${cnt?`<span class="rcw">${cnt}</span>`:''}</span></div>`;
 /* ===== v24: combat features in Battle Mode (Sneak Attack, subclass features, fighting styles, feats) ===== */
@@ -2537,7 +2561,7 @@ const BM_RES=[
  {id:'loh',p:'lay on hands',n:'Lay on Hands',cls:'Paladin',max:L=>5*L,rec:'long',step:5,unit:'HP pool'},
  {id:'rage',p:'rage',n:'Rage',cls:'Barbarian',max:L=>L<3?2:L<6?3:L<12?4:L<17?5:L<20?6:0,rec:'long',unit:'rages'},
  {id:'bi',p:'bardic inspiration',n:'Bardic Inspiration',cls:'Bard',max:()=>Math.max(1,mod('cha')),rec:L=>L>=5?'short':'long',unit:'dice'},
- {id:'cd',p:'channel divinity',n:'Channel Divinity',max:(L,c)=>c=='Cleric'?(L<6?1:L<18?2:3):c=='Paladin'?1:0,rec:'short',unit:'uses'},
+ {id:'cd',p:'channel divinity',n:'Channel Divinity',max:()=>{const m=mcLv(),k=m.Cleric||0;return k>=2?(k<6?1:k<18?2:3):m.Paladin>=3?1:0},rec:'short',unit:'uses'},
  {id:'sw',p:'second wind',n:'Second Wind',cls:'Fighter',max:()=>1,rec:'short',unit:'use'},
  {id:'as',p:'action surge',n:'Action Surge',cls:'Fighter',max:L=>L<17?1:2,rec:'short',unit:'uses'},
  {id:'ind',p:'indomitable',n:'Indomitable',cls:'Fighter',max:L=>L<13?1:L<17?2:3,rec:'long',unit:'uses'},
@@ -2557,8 +2581,8 @@ const BM_RES=[
  {id:'hx',p:"hexblade's curse",alt:'hexblade',n:"Hexblade's Curse",cls:'Warlock',max:()=>1,rec:'short',unit:'use'},
  {id:'hr',p:'infernal legacy',n:'Hellish Rebuke',min:3,max:()=>1,rec:'long',unit:'use'},
  {id:'dk',p:'infernal legacy',n:'Darkness',min:5,max:()=>1,rec:'long',unit:'use'}];
-function bmResDefs(){const v=C().v,L=+v.lvl||1,cls=bmCls()||String(v.cls||''),blob=bmBlob(),out={};
- const CLV=mcLv();BM_RES.forEach(d=>{const Lc=d.cls?CLV[d.cls]:L;if(d.cls&&!Lc)return;if(d.min&&Lc<d.min)return;if(!bmTest(d.p,blob)&&!(d.alt&&bmTest(d.alt,blob)))return;const max=d.max(Lc,d.cls||cls);if(!(max>0))return;out[d.id]=Object.assign({},d,{max,rec:typeof d.rec=='function'?d.rec(L):d.rec})});return out}
+function bmResDefs(){const v=C().v,L=mcTot(),cls=bmCls()||String(v.cls||''),blob=bmBlob(),out={};
+ const CLV=mcLv();BM_RES.forEach(d=>{const Lc=d.cls?CLV[d.cls]:L;if(d.cls&&!Lc)return;if(d.min&&Lc<d.min)return;if(!bmTest(d.p,blob)&&!(d.alt&&bmTest(d.alt,blob)))return;const max=d.max(Lc,d.cls||cls);if(!(max>0))return;out[d.id]=Object.assign({},d,{max,rec:typeof d.rec=='function'?d.rec(Lc):d.rec})});return out}
 const bmResCur=d=>{const r=C().v.res||{};return r[d.id]===undefined?d.max:Math.max(0,Math.min(d.max,+r[d.id]||0))};
 function bmCnt(id){const d=bmResDefs()[id];if(!d)return'';const st=d.step||1;
  return `<span class="rcnt" data-id="${id}"><button type="button" class="sm" aria-label="Spend ${st} of ${esc(d.n)}" onclick="bmRes('${id}',-${st})">−${st>1?st:''}</button><input class="rcn" type="number" min="0" max="${d.max}" value="${bmResCur(d)}" aria-label="${esc(d.n)} remaining" onchange="bmResSet('${id}',this.value)"><span class="rtot">/ ${d.max}</span><button type="button" class="sm" aria-label="Recover ${st} of ${esc(d.n)}" onclick="bmRes('${id}',${st})">+${st>1?st:''}</button><small>${esc(d.unit)} · ${d.rec==='manual'?'reload by hand':d.rec+' rest'}</small></span>`}
@@ -2570,7 +2594,7 @@ function bmShort(){const v=C().v,df=bmResDefs();v.res=v.res||{};Object.values(df
 function bmLong(){rest()}
 /* racial traits */
 const BM_RT={'relentless endurance':['def','re'],'damage resistance':['def'],'dwarven resilience':['def'],'fey ancestry':['def'],'gnome cunning':['def'],'brave':['def'],'hellish resistance':['def'],'celestial resistance':['def'],'lucky':['def'],"stone's endurance":['rea','se'],'infernal legacy':['special'],'breath weapon':['act','bw'],'healing hands':['act','hh'],'savage attacks':['act'],'fury of the small':['act','fs'],"cat's claws":['act'],'nimble escape':['bon'],'adrenaline rush':['bon','ar'],'feline agility':['mov'],'halfling nimbleness':['mov'],'speed not reduced by heavy armor':['mov']};
-function bmRace(){const v=C().v,r=raceOf(v);if(!r)return[];const L=+v.lvl||1,out=[];
+function bmRace(){const v=C().v,r=raceOf(v);if(!r)return[];const L=mcTot(),out=[];
  r[2].split(';').forEach(t=>{t=t.trim();if(!t)return;const name=t.replace(/\s*\(.*$/,'').split(':')[0].trim(),k=name.toLowerCase().replace(/’/g,"'"),m=BM_RT[k];if(!m)return;
   const det=(t.match(/\((.*)\)/)||[])[1]||'',desc=FD[name.toLowerCase()]||FD[name.toLowerCase().replace(/’/g,"'")]||det;let ex='';
   if(k=='breath weapon')ex=(L<6?2:L<11?3:L<16?4:5)+'d6 · save DC '+(8+mod('con')+pb());
@@ -3011,9 +3035,15 @@ if(ck){const mp={};CF[ck].split(';').forEach(e=>{const i=e.indexOf(':');mp[e.sli
 o.push(`══ ${ck.toUpperCase()} · LEVEL ${l} ══`);Object.keys(mp).map(Number).filter(n=>n<=L).sort((a,b)=>a-b).forEach(n=>o.push(`Lv ${n}: ${f(mp[n].join(' • '))}`))}
 if(ri){if(o.length)o.push('');o.push(`══ ${ri[0].toUpperCase()} ══`,'Speed '+ri[1]);ri[2].split(';').forEach(t=>o.push('• '+f(t.trim())))}
 return o.join('\n')}
+/* class saves are set when the class changes; saves ticked by hand stay. Diamond Soul (Monk 14) and Slippery Mind (Rogue 15) are added */
+function svAuto(v,ck,sv){const base=AB.filter(a=>sv.includes(a)),on=a=>!!+v['sp_'+a];
+if(v._svck!==ck){if(v._svck!==undefined||!base.every(on)){AB.forEach(a=>v['sp_'+a]=base.includes(a)?1:0);v._svx=''}v._svck=ck}
+const m=mcLv(),want=m.Monk>=14?AB:m.Rogue>=15?['wis']:[];let had=String(v._svx||'').split(' ').filter(Boolean);
+had.forEach(a=>{if(!want.includes(a))v['sp_'+a]=0});had=had.filter(a=>want.includes(a));
+want.forEach(a=>{if(!on(a)&&!had.includes(a)&&!base.includes(a)){v['sp_'+a]=1;had.push(a)}});if(had.length||v._svx)v._svx=had.join(' ')}
 function autoFill(){const c=C(),v=c.v,l=Math.max(1,Math.min(99,+v.lvl||1)),cn=(v.cls||'').toLowerCase().trim(),ck=Object.keys(CI).find(k=>k.toLowerCase()==cn)||Object.keys(CI).find(k=>cn&&cn.includes(k.toLowerCase())),rn=(v.race||'').toLowerCase().trim(),ri=RC.filter(r=>rn&&rn.includes(r[0].toLowerCase())).sort((a,b)=>b[0].length-a[0].length)[0];
 v.lvl=l;v.pb=2+Math.floor((Math.min(l,20)-1)/4);
-if(ck){const[d,sv,cs,ab]=CI[ck];v.hd=l+'d'+d;AB.forEach(a=>v['sp_'+a]=sv.includes(a)?1:0);
+if(ck){const[d,sv,cs,ab]=CI[ck];v.hd=l+'d'+d;svAuto(v,ck,sv);
 if(cs!='-'){slotsFor(cs,l).forEach((n,i)=>{v['st'+(i+1)]=n;v['se'+(i+1)]=Math.min(+v['se'+(i+1)]||0,n)});v.sab=ab;v.scls=ck}}
 if(ri)v.spd=ri[1];applyRace(v);
 if(ck||ri)v.auto=featText(ck,ri,l);
@@ -3588,7 +3618,7 @@ BM_RES.push({id:'eeb',p:'elemental barrier',n:'Elemental Barrier',cls:'Earth Ele
 {id:'gf',p:'grimfire pistol',n:'Grimfire Pistol',max:()=>1,rec:'manual',unit:'shot loaded'});
 
 /* Earth Magic (and Warlock pact slots) come back on a short rest */
-const _shortRest=shortRest;shortRest=function(){const v=C().v,ck=bmCls(),t=ck&&CI[ck]?CI[ck][2]:'',re=(t==='ee'||t==='pact')&&[1,2,3,4,5,6,7,8,9].some(l=>+v['se'+l]>0);if(re){for(let l=1;l<=9;l++)v['se'+l]=0;save();draw()}_shortRest();if(re){const p=document.querySelector('#mdl p');if(p)p.textContent=/^No short-rest/.test(p.textContent)?'Restored: spell slots.':p.textContent.replace(/\.$/,', spell slots.')}};
+const _shortRest=shortRest;shortRest=function(){const v=C().v,sc=slotsCalc(),all=sc&&!sc.norm.some(Boolean);let re=false;if(sc&&(sc.hasPact||sc.hasEE)){for(let l=1;l<=9;l++){const u=+v['se'+l]||0,k=all?0:sc.pact[l-1]?Math.min(u,Math.max(0,(+v['st'+l]||0)-sc.pact[l-1])):u;if(k<u){v['se'+l]=k;re=true}}}if(re){save();draw()}_shortRest();if(re){const p=document.querySelector('#mdl p');if(p)p.textContent=/^No short-rest/.test(p.textContent)?'Restored: spell slots.':p.textContent.replace(/\.$/,', spell slots.')}};
 
 /* --- Optional Wasteland rules (off by default) --- */
 const sodS=()=>{if(!S.sod||typeof S.sod!=='object')S.sod={ws:0,pds:0};return S.sod};
@@ -4066,12 +4096,12 @@ function adSum(){const v=Math.max(0,+($('adv')||{}).value||0),L=adList(),pick=L.
  b.disabled=!v||!pick.length;b.textContent=!pick.length?'Apply':`Apply to ${pick.length}: `+[...new Set(pick.map(([e,k])=>amt(k)))].join(' / ')}
 function adApply(){const v=Math.max(0,+($('adv')||{}).value||0),L=adList(),k0=($('adk')||{}).value||'',undo=[],names=[];if(!v)return;
  L.forEach((e,k)=>{if(!($('adc'+k)||{}).checked)return;const s=adSel[k]||'1',a=adMode!='dmg'?v:s=='1'?v:s=='h'?Math.floor(v/2):0;const t=e.t;
-  if(e.pc){const ch=chOf(e.pc);if(!ch)return;const w=ch.v;undo.push({pc:e.pc,hp:w.hp,thp:w.thp});let hp=+w.hp||0,th=+w.thp||0;if(adMode=='dmg'){const ab=Math.min(th,a);th-=ab;hp=Math.max(0,hp-(a-ab))}else hp=Math.min(+w.mhp||hp+a,hp+a);w.hp=hp;w.thp=th;t.hp=hp}
-  else{undo.push({i:e.i,j:e.j,hp:t.hp});const hp=t.hp===''||t.hp==null?(+t.mhp||0):+t.hp;t.hp=adMode=='dmg'?Math.max(0,hp-a):Math.min(+t.mhp||hp+a,hp+a);t.hl=false}
+  if(e.pc){const ch=chOf(e.pc);if(!ch)return;const w=ch.v;const sv={};['ds0','ds1','ds2','df0','df1','df2'].forEach(k=>sv[k]=w[k]||0);undo.push({pc:e.pc,hp:w.hp,thp:w.thp,sv});const o=w.hp;let hp=+w.hp||0,th=+w.thp||0;if(adMode=='dmg'){const ab=Math.min(th,a);th-=ab;hp=Math.max(0,hp-(a-ab))}else hp=Math.min(+w.mhp||hp+a,hp+a);w.hp=hp;w.thp=th;dsUp(w,o);t.hp=hp}
+  else{undo.push({t,hp:t.hp});const hp=t.hp===''||t.hp==null?(+t.mhp||0):+t.hp;t.hp=adMode=='dmg'?Math.max(0,hp-a):Math.min(+t.mhp||hp+a,hp+a);t.hl=false}
   names.push(e.n)});
- if(!undo.length)return;adUndo={u:undo,l:(adMode=='dmg'?v+' '+k0.toLowerCase()+' damage':'+'+v+' HP')+' → '+names.length};save();cbSheetClose();cbDraw();try{if(S.cur&&undo.some(x=>x.pc==S.cur)){syncKey('hp',C().v.hp);hudR()}}catch(e){}
+ if(!undo.length)return;adUndo={u:undo,l:(adMode=='dmg'?v+' '+k0.toLowerCase()+' damage':'+'+v+' HP')+' → '+names.length};save();cbSheetClose();cbDraw();try{if(S.cur&&undo.some(x=>x.pc==S.cur)){syncKey('hp',C().v.hp);syncKey('thp',C().v.thp);hudR()}}catch(e){}
  bsToast((adMode=='dmg'?'💥 ':'✚ ')+adUndo.l+(names.length<=3?' ('+names.join(', ')+')':''))}
-function adUndoGo(){if(!adUndo)return;adUndo.u.forEach(x=>{if(x.pc){const ch=chOf(x.pc);if(ch){ch.v.hp=x.hp;ch.v.thp=x.thp}}else{const t=cbAt(x.i,x.j);if(t)t.hp=x.hp}});const l=adUndo.l;adUndo=null;save();cbDraw();try{syncKey('hp',C().v.hp);hudR()}catch(e){}bsToast('Undone: '+l)}
+function adUndoGo(){if(!adUndo)return;adUndo.u.forEach(x=>{if(x.pc){const ch=chOf(x.pc);if(ch){ch.v.hp=x.hp;ch.v.thp=x.thp;Object.assign(ch.v,x.sv)}}else if(dmS().cb.some(c=>c===x.t||(c.g||[]).includes(x.t)))x.t.hp=x.hp});const l=adUndo.l;adUndo=null;save();cbDraw();try{['hp','thp','ds0','ds1','ds2','df0','df1','df2'].forEach(k=>syncKey(k,C().v[k]));hudR()}catch(e){}bsToast('Undone: '+l)}
 
 /* ---------- hook into the tracker render ---------- */
 
@@ -4173,7 +4203,7 @@ function monToInit(id,cnt,ini){const m=monGet(id);if(!m)return;const q=Math.max(
  cbSheet(`<h4>⚔ ${esc(m.n)}${q>1?' ×'+q:''} to initiative</h4><div class="adt"><label for="mini">Initiative roll</label><input id="mini" type="number" inputmode="numeric" placeholder="${sg(mAbM(m.ab[1]))}"><small>DEX ${sg(mAbM(m.ab[1]))}</small></div><div class="adt"><label for="mhpv">HP each</label><input id="mhpv" type="number" inputmode="numeric" value="${m.hp}"><small>${esc(m.hpd||'')}</small></div><p class="cbsb"><button type="button" class="x" onclick="monInitGo('${id}',${q})">Add</button> <button type="button" onclick="cbSheetClose()">Cancel</button></p>`);
  setTimeout(()=>{const e=$('mini');if(e)e.focus()},0)}
 function monInitGo(id,q){const m=monGet(id);if(!m)return;const iv=$('mini').value,i=iv===''?mAbM(m.ab[1]):+iv,hp=Math.max(1,+$('mhpv').value||m.hp),d=dmS();monCache[id]=m;
- const same=d.cb.filter(x=>x.mid===id).length,nm=m.n+(same?' '+String.fromCharCode(65+same):'');
+ const same=d.cb.filter(x=>x.mid===id).length,used=new Set(d.cb.map(x=>x.n));let nm=m.n;for(let k=same;(k||used.has(nm))&&k<26;k++){nm=m.n+' '+String.fromCharCode(65+(k||1));if(!used.has(nm))break}
  const x=q>1?{n:nm,t:m.isNpc?'NPC':'Monster',i,mid:id,g:Array.from({length:q},(_,j)=>({n:nm+' '+(j+1),hp,mhp:hp}))}:{n:nm,t:m.isNpc?'NPC':'Monster',i,mid:id,hp,mhp:hp};
  if(!monS().some(x=>x.id==id))x.mblk=m;d.cb.push(x);cbSheetClose();cbSort();bsToast(nm+(q>1?' ×'+q:'')+' joined initiative ('+i+')')}
 function monBlock(m){const ab=m.ab||[10,10,10,10,10,10],ln=(l,t)=>t?`<div class="mbl"><b>${l}</b> ${esc(t)}</div>`:'',para=t=>String(t||'').split('\n').filter(x=>x.trim()).map(p=>{const k=p.indexOf('. ');return k>0&&k<60?`<p><b><i>${esc(p.slice(0,k+1))}</i></b>${esc(p.slice(k+1))}</p>`:`<p>${esc(p)}</p>`}).join(''),sec=(t,x)=>x&&String(x).trim()?`<h5>${t}</h5>${para(x)}`:'';
@@ -4519,7 +4549,7 @@ async function clSend(){const c=CL(),el=$('cl_mt'),t=(el.value||'').trim();if(!t
  const a={p_code:c.code,p_tok:c.dm?c.dmTok:c.devTok,p_author:c.me||'',p_body:t};if(clTo==='dm')a.p_to_dm=true;else if(clTo.startsWith('c:'))a.p_to_char=clTo.slice(2);
  try{await clRpc('fd_send_msg',a);el.value='';await clPull()}catch(e){clChErr(clMsg(e))}}
 /* ---- Backup all / Restore ---- */
-const BK_KEYS=['fdDB','fdTheme','fdDark','fdHelpHe'];
+const BK_KEYS=['fdDB','fdSpellDesc','fdTheme','fdDark','fdHelpHe'];
 async function bkAll(){S.bkAt=Date.now();_save0();const o={fdBackup:1,app:APP_VER,at:new Date().toISOString(),data:JSON.stringify(S)};BK_KEYS.forEach(k=>{try{if(localStorage[k]!=null)o[k]=localStorage[k]}catch(e){}});
  const fn='friends-and-dragons-backup-'+new Date().toISOString().slice(0,10)+'.json',blob=new Blob([JSON.stringify(o)],{type:'application/json'});
  try{const f=new File([blob],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Friends & Dragons backup'});clDraw();return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -4639,7 +4669,7 @@ const _clPull44=clPull;clPull=async function(){clLastPull=null;await _clPull44()
   if(chg){_save0();dmS().cb.forEach(cbPull);try{if(dmS().on){dmToolsDraw();cbDraw()}}catch(e){}clRefresh()}}
  else{for(const x of r.chars||[]){if(!c.push[x.id]||!(x.patches||[]).length)continue;const ch=chOf(x.id);if(!ch)continue;
    if(!c.ack)c.ack={};const done=c.ack[x.id]||0,nw=x.patches.filter(p=>+p.id>done);if(!nw.length)continue;
-   let sum=0;nw.forEach(p=>{const d=+p.dhp||0;const[h,t]=hp44(ch.v,d);ch.v.hp=h;ch.v.thp=t;sum+=d});
+   let sum=0;nw.forEach(p=>{const d=+p.dhp||0;const[h,t]=hp44(ch.v,d),o=ch.v.hp;ch.v.hp=h;ch.v.thp=t;dsUp(ch.v,o);sum+=d});
    const up=Math.max(...nw.map(p=>+p.id));c.ack[x.id]=up;_save0();
    g73HpToast(sum,ch);try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}
    try{draw();if(dmS().bm)battleDraw()}catch(e){}
@@ -5057,7 +5087,12 @@ const _snToggle51=snToggle;snToggle=function(){if(window.__snOnly){window.close(
 if(location.hash==='#notes'){window.__snOnly=1;document.body.classList.add('snpage');snOpen=true;if(snTab==='players')snTab='notes';snDraw()}
 window.addEventListener('storage',e=>{if(e.key!=='fdData'||!e.newValue)return;let n;try{n=JSON.parse(e.newValue)}catch(x){return}
  if(window.__snOnly){S=n;snDraw();return}
- (n.chars||[]).forEach(nc=>{const ch=chOf(nc.id);if(ch&&nc.sn)ch.sn=nc.sn});if(n.snDM)S.snDM=n.snDM;if(snOpen)snDraw()});
+ if(!Array.isArray(n.chars)||!n.chars.length)return;
+ /* another tab saved: take its data so this tab can't write old data over it; the screen redraws when you come back to this tab */
+ const cur=S.cur,o=dmS(),cc=(S.cloud||{}).code||'',was=JSON.stringify(S);S=n;if(S.chars.some(c=>c.id==cur))S.cur=cur;dmS().on=o.on;dmS().bm=o.bm;if(JSON.stringify(S)===was)return;
+ if(((S.cloud||{}).code||'')!==cc)tabOld=2;else if(!tabOld)tabOld=1;if(snOpen)snDraw();if(document.hasFocus())tabSync()});
+let tabOld=0;function tabSync(){if(!tabOld)return;const k=tabOld;tabOld=0;if(k===2){location.reload();return}draw();dmApply();cbDraw()}
+window.addEventListener('focus',tabSync);
 if(snTab==='players')snTab='notes';
 
 /* ---------- Vows & Beliefs ---------- */
@@ -5476,8 +5511,9 @@ function slotsCalc(){const v=C().v,E=decCtxList();if(!E.length)return null;
  else if(sc.length>1){const cl=sc.reduce((a,e)=>{const t=ty(e);return a+(t==='full'?e.l:t==='halfup'?Math.ceil(e.l/2):t==='half'?Math.floor(e.l/2):Math.floor(e.l/3))},0);if(cl)slotsFor('full',cl).forEach((n,i)=>norm[i]=n)}
  E.forEach(e=>{if(['pact','ee'].includes(ty(e)))slotsFor(ty(e),e.l).forEach((n,i)=>pact[i]+=n)});
  return{norm,pact,casters:E.filter(e=>ty(e)!=='-'),third:E.find(e=>ty(e)==='third'),hasPact:E.some(e=>ty(e)==='pact'),hasEE:E.some(e=>ty(e)==='ee')}}
-function slotsApply(v){const s=slotsCalc();if(!s)return;for(let i=0;i<9;i++){const n=s.norm[i]+s.pact[i];v['st'+(i+1)]=n;v['se'+(i+1)]=Math.min(+v['se'+(i+1)]||0,n)}
- if(!s.casters.length)v.scls='';else if(s.third&&s.casters.length===1){v.sab='int';v.scls=s.third.ck+' ('+s.third.sub+')'}}
+let afBoot=true;/* page load: don't erase a hand-typed Spellcasting Class */
+function slotsApply(v){if(v.stMan)return;const s=slotsCalc();if(!s)return;for(let i=0;i<9;i++){const n=s.norm[i]+s.pact[i];v['st'+(i+1)]=n;v['se'+(i+1)]=Math.min(+v['se'+(i+1)]||0,n)}
+ if(!s.casters.length){if(!afBoot)v.scls=''}else if(s.third&&s.casters.length===1){v.sab='int';v.scls=s.third.ck+' ('+s.third.sub+')'}}
 function slroDraw(){const b=document.querySelector('#p2 .slots');if(!b)return;let e=document.getElementById('slro');const h=slroHtml();if(!h){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='slro';e.className='slro';b.after(e)}e.innerHTML=h}
 
 /* ---------- 2014: a spell adds your ability modifier only when the spell says so ---------- */
@@ -5513,7 +5549,7 @@ Object.assign(FD,{'magical secrets':'Learn two spells from any class (a level yo
 function af55(){const c=C(),v=c.v;try{slotsApply(v)}catch(e){console.warn(e)}try{decAsiApply(v)}catch(e){console.warn(e)}if(v.auto)v.auto=decTransform(v);try{decSync()}catch(e){console.warn(e)}save()}
 /* each class keeps its own subclass when you switch class */
 function subSwap(){const v=C().v,n=bmCls();if(v._subck===undefined){v._subck=n;return}if(v._subck===n)return;v.subs=v.subs||{};if(v._subck)v.subs[v._subck]={sub:v.sub||'',subf:v.subf||''};const r=v.subs[n]||{};v.sub=r.sub||'';v.subf=r.subf||'';v._subck=n}
-const _af55=autoFill;autoFill=function(){try{subSwap()}catch(e){}_af55.apply(this,arguments);af55();draw()};
+const _af55=autoFill;autoFill=function(){afBoot=false;try{subSwap()}catch(e){}_af55.apply(this,arguments);af55();draw()};
 const _draw55=draw;draw=function(){_draw55.apply(this,arguments);try{slroDraw()}catch(e){console.warn(e)}};
 
 /* ---------- help ---------- */
