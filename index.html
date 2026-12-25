@@ -2416,6 +2416,14 @@ body.dmon #sk80d{display:flex;justify-content:center;margin:0 0 10px}#sk80d butt
 .sg80 button{min-height:44px!important}
 .st80 button,.pk80 button:not(.on){background:transparent!important;color:var(--ink)!important}
 .st80 button.nx{background:color-mix(in srgb,var(--gold) 22%,transparent)!important}
+/* v81 */
+.spc .r3 .cs79{display:block;margin-top:6px}.spc .r3 .cast79{width:100%}
+.ef81{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ef81 button:only-child{grid-column:1/-1}
+.sm81{display:inline-block;margin-left:8px;vertical-align:middle}
+.rl81{font-family:Cinzel,serif;font-size:1.5rem;font-weight:700;margin:12px 0 4px}
+.so81{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.so81 button{min-width:56px;min-height:44px;margin:0}
+.ef81 button.on{background:#1b7468!important;color:#fff!important;border-color:#6fc7ba!important}
+.s79 .op79 button:not(.on){background:transparent!important;color:var(--ink)!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="dr" viewBox="0 0 120 70"><path d="M58 40L14 4l14 22L4 20l22 16L2 40l34 6zM56 44C60 30 70 24 82 24l14-6-4 10 16 3-14 6c-2 10-16 16-30 16l-24 10 12-14zM82 24L76 8l14 14z"/><circle cx="95" cy="28" r="2.2" fill="#ff3b2a"/></symbol></svg><div class="brand"><svg class="art" style="color:var(--gold)"><use href="#dr"/></svg><h1>Friends &amp; Dragons</h1><span class="ver" id="appver" title="File version"></span></div>
 <header id="nav"><div class="hl"><label class="sw" title="Battle Mode: streamlined Attack / Defense view of the open character"><input type="checkbox" id="bmt" onchange="battleMode()"><span class="tg"></span> Battle Mode</label></div><div class="hc"><select id="sel" title="Character name" aria-label="Character name"></select><button onclick="newC()">New</button><button class="x" onclick="delChar()" title="Delete this character">Delete</button><button onclick="imp.click()" title="Import a character sheet PDF">Import</button><input type="file" id="imp" hidden accept=".pdf,.json" onchange="impF(this)"><button onclick="exportPDF()" title="Download the filled official character sheet PDF">Export</button><div class="dd"><button onclick="ddT()">Design ▾</button><div id="ddm" class="ddm"></div></div></div><div class="hr"><label class="sw"><input type="checkbox" id="dmt" onchange="dmMode()"><span class="tg"></span> DM Mode</label></div></header>
@@ -2438,7 +2446,7 @@ const blank=()=>({id:uid(),v:{},atk:[],inv:[],items:[],spells:[],rolls:[],cb:[],
 let S;try{S=JSON.parse(localStorage.fdData)}catch(e){}
 if(!S||!S.chars||!S.chars.length){const c=blank();c.v.name='New Hero';S={cur:c.id,chars:[c]}}
 
-const APP_VER='1.80';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
+const APP_VER='1.81';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
 const SN_COL={NPC:'#2f5d8a',Loot:'#8a5a14',Quest:'#7a1a14',Clue:'#3d6b3a',Rule:'#5b4a7a'},SN_TAGS=Object.keys(SN_COL);
 let snOpen=false,snTab='notes',snFil='All',snTag='Quest',snView=null;
 const $=id=>document.getElementById(id);
@@ -2672,7 +2680,7 @@ function bmCFs(){const v=C().v,L=Math.max(1,+v.lvl||1),cls=bmCls(),blob=bmBlob()
   let x='';try{x=f.ex?f.ex(Lc,ka||cls,blob):''}catch(e){}
   out.push(Object.assign({},f,{x}))});
  return out.map((f,i)=>[f,i]).sort((a,b)=>(b[0].hl?1:0)-(a[0].hl?1:0)||a[1]-b[1]).map(a=>a[0])}
-const bmCFRows=tab=>bmCFs().filter(f=>f.tab===tab&&bmNew(f.n)).map(f=>{const r=bmRow(esc(f.n)+'<small>'+esc(f.k)+'</small>',(f.x?'<b class="bx">'+esc(f.x)+'</b> — ':'')+esc(f.d),f.res?bmCnt(f.res):'');return f.hl?r.replace('class="brow bnote"','class="brow bnote bhl"'):r}).join('');
+const bmCFRows=tab=>bmCFs().filter(f=>f.tab===tab&&bmNew(f.n)).map(f=>{const r=bmRow(esc(f.n)+'<small>'+esc(f.k)+'</small>',(f.x?'<b class="bx">'+esc(f.x)+'</b> — ':'')+esc(f.d)+g81SmB(f),f.res?bmCnt(f.res):'');return f.hl?r.replace('class="brow bnote"','class="brow bnote bhl"'):r}).join('');
 /* resource pools (X/Y) */
 const BM_RES=[
  {id:'loh',p:'lay on hands',n:'Lay on Hands',cls:'Paladin',max:L=>5*L,rec:'long',step:5,unit:'HP pool'},
@@ -3381,6 +3389,7 @@ put('addf',tx(['feattraits','additionalfeaturestraits','additionalfeatures']));p
 put('scls',tx(['spellcastingclass','spellcastingclass2'],['spellcastingclass'],1));
 const cl=tx(['classlevel','classandlevel','class','classlevels','classlvl'],['classlevel','classandlevel']),cm=cl.match(/^(.*?)[\s,]*(\d+)\b[\s,\/-]*(.*)$/),lf=num(tx(['level','charlevel','totallevel','characterlevel'],[],1));
 let subc='';if(cm){let cn=cm[1].trim(),sb=cm[3].trim();if(/^(level|lvl)$/i.test(cn)){cn=sb;sb=''}v.cls=cn;v.lvl=+cm[2];if(sb&&!/\d/.test(sb))subc=sb}else{v.cls=cl;v.lvl=lf||1}v.lvl=Math.max(1,Math.min(99,v.lvl||1));
+{const M=g81Cls(cl);if(M){v.cls=M[0].c;v.lvl=M[0].l;subc=M[0].sub;if(M.length>1)v.mc=M.slice(1).map(x=>Object.assign({c:x.c,l:x.l,sub:x.sub},x.sub?{subImp:1}:{}))}}
 if(subc){v.sub=subc;v.subImp=1}
 const nm=t=>String(t).toLowerCase().replace(/[^a-z]/g,''),canon=(list,t)=>{const x=nm(t);if(!x)return t;return list.find(o=>nm(o)==x)||list.find(o=>x.includes(nm(o)))||t};
 v.cls=canon(Object.keys(CI),v.cls||'');v.race=canon(RC.map(r=>r[0]).concat(DB.rc),v.race||'');
@@ -3407,8 +3416,8 @@ PM.s.forEach((names,L)=>names.forEach((nme,i)=>{const f=FL.find(x=>x.k==norm(nme
 FL.filter(x=>!used.has(x)&&x.t&&x.t.trim()&&/^spells?\d*[a-z]*\d*$/.test(x.k)&&!/(class|ability|dc|atk|attack|bonus|slots|total|remain|expend|prepared)/.test(x.k)).forEach(x=>add(x.t.trim(),null,null));
 c.spells=spl;c.inv=[];
 if(miss.length)console.warn('PDF import: fields not found in this PDF:',[...new Set(miss)]);
-impPlace(c);const impSpd=v.spd,impIni=num(tx(['initiative','init'],[],1));save();autoFill();{const cv=C().v;if(impSpd)cv.spd=impSpd;if(impIni!==null&&impIni!==Math.floor(((+cv.dex||10)-10)/2))cv.iniO=impIni;save();draw()}
-modal(`<h3>PDF imported</h3><p>“${esc(v.name||'Character')}” was loaded — Class: <b>${esc(v.cls||'—')}</b>, Race: <b>${esc(v.race||'—')}</b>, Level: <b>${v.lvl}</b>${spl.length?', '+spl.length+' spells':''}.</p><button onclick="closeM()">OK</button>`)}
+impPlace(c);const impSpd=v.spd,impIni=num(tx(['initiative','init'],[],1)),impSe=[1,2,3,4,5,6,7,8,9].map(l=>+v['se'+l]||0);save();autoFill();{const cv=C().v;impSe.forEach((n,i)=>{cv['se'+(i+1)]=Math.min(n,+cv['st'+(i+1)]||0)});if(impSpd)cv.spd=impSpd;if(impIni!==null&&impIni!==Math.floor(((+cv.dex||10)-10)/2))cv.iniO=impIni;save();draw()}
+modal(`<h3>PDF imported</h3><p>“${esc(v.name||'Character')}” was loaded — Class: <b>${esc(v.cls||'—')}</b>, Race: <b>${esc(v.race||'—')}</b>, Level: <b>${v.lvl}</b>${(v.mc||[]).filter(m=>m.c).map(m=>' + '+esc(m.c)+' <b>'+m.l+'</b>').join('')}${spl.length?', '+spl.length+' spells':''}.</p><button onclick="closeM()">OK</button>`)}
 function flatFromItems(items){const FL=[],ents=WG.map(g=>({g,k:norm(g[0]),full:norm(g[0]),its:[]}));
 items.forEach(it=>{let b=null,ba=1e9;ents.forEach(e=>{const g=e.g;if(g[2]===it.p&&it.x>=g[3]-2&&it.x<=g[5]+2&&it.y>=g[4]-2&&it.y<=g[6]+2){const a=(g[5]-g[3])*(g[6]-g[4]);if(a<ba){ba=a;b=e}}});if(b)b.its.push(it)});
 ents.forEach(e=>{const g=e.g;if(g[1]=='B'&&/^checkbox/.test(e.k)){FL.push({k:e.k,full:e.full,c:e.its.some(i=>/[●•✓✔■xX]/.test(i.s))});return}
@@ -3462,7 +3471,7 @@ function spAuto(i){const s=C().spells[i];delete s.mo;s.m=0;save();updSp(i);rende
 const spCard=(s,i)=>{const cat=spCat(s),dice=+s.x>0;
 return `<div class="spc c-${cat}" id="spc${i}"><div class="r1"><select class="lv" title="Spell level" onchange="sp(${i},'l',this.value,1);rowsDraw()">${[0,1,2,3,4,5,6,7,8,9,10].map(l=>`<option value="${l}" ${s.l==l?'selected':''}>${l?'Level '+l:'Cantrip / 0'}</option>`).join('')}</select><input class="nmI" list="dls${i}" value="${esc(s.n)}" placeholder="Spell name (pick or type)" oninput="sp(${i},'n',this.value)" onchange="spPick(${i},this.value)"><datalist id="dls${i}">${spOpts(s)}</datalist><label class="pp" title="Prepared">Prep <input type="checkbox" ${s.p?'checked':''} onchange="sp(${i},'p',this.checked)"></label><button class="sm" title="Spell info and description" onclick="spInfo(${i})">ℹ</button><button class="sm x" title="Remove spell" onclick="C().spells.splice(${i},1);save();rowsDraw()">×</button></div>
 <div class="r2"><div class="dmg ${dice?'':'dim'}" title="Dice formula: X d Y + Z"><input class="nm" type="number" min="0" value="${s.x||''}" placeholder="–" oninput="sp(${i},'x',this.value,1)"><select onchange="sp(${i},'y',this.value)">${op(DT,s.y||'d6')}</select><span>+</span><input class="nm zin" data-i="${i}" type="number" value="${dice?spZ(s):''}" placeholder="Z" title="Bonus Z: filled in from your spellcasting modifier; type to override" oninput="sp(${i},'m',this.value,1)"><button class="sm" title="Reset the bonus to automatic" onclick="spAuto(${i})">↺</button><select onchange="sp(${i},'k',this.value)">${op(TY,s.k||TY[0])}</select></div><select class="sv" title="Saving throw" onchange="sp(${i},'sv',this.value)"><option value="">Save: none</option>${AB.map(a=>`<option value="${a}" ${s.sv==a?'selected':''}>Save: ${AN[a]}</option>`).join('')}</select><select class="ct" title="Spell type (colour)" onchange="sp(${i},'cat',this.value)">${[['auto','Type: auto'],['dmg','Attack / Damage'],['heal','Healing'],['sum','Summoning'],['oth','Utility / Other']].map(x=>`<option value="${x[0]}" ${(s.cat||'auto')==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
-<div class="r3"><span class="bdg" id="spb${i}">${CATN[cat]}</span><b class="fm" id="spf${i}">${spFmt(s)}</b></div>
+<div class="r3"><span class="bdg" id="spb${i}">${CATN[cat]}</span><b class="fm" id="spf${i}">${spFmt(s)}</b>${s.n?g79Btn(s):''}</div>
 <textarea class="nt" placeholder="Notes: casting time, range, effects, duration…" oninput="sp(${i},'t',this.value)">${esc(s.t)}</textarea></div>`};
 
 /* ===== v28: Sands of Doom (desert spells, Pact of Bone and Bellow feats, backgrounds, Grimfire Pistol, optional Wasteland rules) + Monster Classes (Earth Elemental, Gnoll, Troll) ===== */
@@ -6898,12 +6907,13 @@ function g79Opts(s){const v=C().v,L=+s.l||0,k=bmN(s.n),o=[];if(!L)return{o:[{k:'
  try{decActive().filter(r=>r.d.kind==='inv').forEach(r=>r.ch.forEach(n=>{if(G79_INV[String(n).toLowerCase()]===k)o.push({k:'f',t:n,s:'no slot'})}))}catch(e){}
  const rd=G79_RES[k]&&bmResDefs()[G79_RES[k]];if(rd&&bmResCur(rd)>0)o.push({k:'r',id:rd.id,t:rd.p==='infernal legacy'?'Infernal Legacy':'Free use',s:'no slot'});
  for(let l=L;l<=9;l++){const i=l-1,a=g.n[i]-g.nu[i],b=g.p[i]-g.pu[i];if(b>0)o.push({k:'p',l,t:ORD(l)+' · '+g.pl,s:b+' of '+g.p[i]+' left'});if(a>0)o.push({k:'n',l,t:ORD(l)+(g.p.some(Boolean)?' · Spell slot':' level'),s:a+' of '+g.n[i]+' left'})}
+ if(L&&!dmS().bm&&o.length){const f=DB.sp.find(x=>bmN(x.n)===k),m=mcLv(),bk=/book of ancient secrets/i.test(bmBlob())||/ritual caster/i.test(bmBlob())||(()=>{try{return decActive().some(r=>r.ch.some(n=>/book of ancient secrets/i.test(n)))}catch(e){return false}})();if(/\britual\b/i.test(String((f&&f.t)||'')+' '+String(s.t||''))&&(bk||['Bard','Cleric','Druid','Wizard','Artificer'].some(c=>m[c])))o.push({k:'z',t:'Ritual',s:'no slot, 10 minutes longer'})}
  return{o,sp}}
 function g79Btn(s){if(!window.__r79)return'';const i=C().spells.indexOf(s);return g72Cl()||i<0?'':`<span class="cs79"><button type="button" class="cast79" onclick="g79Cast(${i})" aria-label="Cast ${esc(s.n)}">Cast</button></span>`};
 let C79=null;
-function g79Cast(i){const s=C().spells[i];if(!s)return;const v=bS(),q=g79Opts(s),k=bmN(s.n),b=g79Clb(s),con=g79IsConc(s),old=v.conc&&v.conc.n,mark=G79_MARK.includes(k);
- C79={i,q,con,mark,ally:G79_ALLY.includes(k)&&!!b,fl:k==='falselife',sel:q.o.length===1?0:-1,me:null,roll:'',tgt:'',tl:mark?g75TgList():[],drop:con&&old&&bmN(old)!==k&&!(b&&old===b.n)?old:''};
- if(C79.sel===0&&!C79.drop&&!C79.ally&&!C79.fl&&!mark)return g79Go();g79Sheet()}
+function g79Cast(i){const s=C().spells[i];if(!s)return;const v=bS(),q=g79Opts(s),k=bmN(s.n),b=g79Clb(s),con=g79IsConc(s),old=v.conc&&v.conc.n,mark=G79_MARK.includes(k),kd=spKind(s),bt=dmS().bm,ae=bt?g76Ae():{},a1=kd==='action'&&!(+s.l),bw=bt&&((kd==='bonus'&&ae.sn)||(ae.sb&&kd!=='reaction'&&!a1)),np=+s.l>0&&!s.fr&&!bmSpells().includes(s)&&['Cleric','Druid','Paladin','Wizard','Artificer'].some(c=>mcLv()[c]);
+ C79={i,q,con,mark,bw,np,ally:G79_ALLY.includes(k)&&!!b,fl:k==='falselife',sel:q.o.length===1?0:-1,me:null,roll:'',tgt:'',tl:mark?g75TgList():[],drop:con&&old&&bmN(old)!==k&&!(b&&old===b.n)?old:''};
+ if(C79.sel===0&&!C79.drop&&!C79.ally&&!C79.fl&&!mark&&!bw&&!np)return g79Go();g79Sheet()}
 function g79Sheet(){const x=C79,s=C().spells[x.i],kd={action:'Action',bonus:'Bonus action',reaction:'Reaction',long:'Longer than an action'}[spKind(s)],Q=x.q.o,
  op=(on,cls,js,t,sm)=>`<button type="button" class="${on?'on ':''}${cls}" aria-pressed="${!!on}" onclick="${js}">${esc(t)}${sm?`<small>${esc(sm)}</small>`:''}</button>`,cur=String(C().v.tgt||'');
  const ok=x.sel>=0&&(!x.ally||x.me!==null)&&(!x.fl||(+x.roll>=1&&+x.roll<=4));
@@ -6913,17 +6923,18 @@ function g79Sheet(){const x=C79,s=C().spells[x.i],kd={action:'Action',bonus:'Bon
  (x.mark?`<h5>Target</h5><div class="op79">${x.tl.map(([n,inf],j)=>op(x.tgt===n,'',`C79.tgt=C79.tl[${j}][0];g79Sheet()`,n,inf)).join('')}</div>${x.tl.length?'':`<input class="tg79" value="${esc(x.tgt)}" placeholder="${esc(cur||'Name (optional)')}" aria-label="Target name" oninput="C79.tgt=this.value">`}`:'')+
  (x.ally?`<h5>Who gets it?</h5><div class="op79">${op(x.me===1,'','C79.me=1;g79Sheet()','Me','adds the buff')}${op(x.me===0,'','C79.me=0;g79Sheet()','Someone else')}</div>`:'')+
  (x.fl?`<h5>Your d4 roll</h5><input type="number" inputmode="numeric" min="1" max="4" value="${esc(x.roll)}" aria-label="Your d4 roll" oninput="C79.roll=this.value;$('go79').disabled=!(C79.sel>=0&&+this.value>=1&&+this.value<=4)">`:'')+
+ (x.np?'<p class="wn79">Not marked as prepared</p>':'')+(x.bw&&!(x.sel>=0&&Q[x.sel].k==='mv')?'<p class="wn79">With a bonus action spell, the only other spell this turn is a cantrip that takes 1 action</p>':'')+
  (x.drop?`<p class="wn79">🔮 ${esc(x.drop)} will end</p>`:'')+
  `<div class="go79"><button type="button" id="go79" onclick="g79Go()" ${ok?'':'disabled'}>Cast</button><button type="button" class="x" onclick="cbSheetClose()">Cancel</button></div></div>`,p=document.querySelector('#cbsh .cbsp>.s79');if(p)p.outerHTML=H;else cbSheet(H)}
 function g79NoSlot(){C79.q.o.push({k:'z',t:'Without a slot',s:'item, ritual or feature'});C79.sel=C79.q.o.length-1;g79Sheet()}
 function g79Go(){const x=C79,c=C(),s=c.spells[x.i],o=x.q.o[x.sel];if(!s||!o)return;const pre=g79Snap(),v=bS(),k=bmN(s.n),b=g79Clb(s),kd=spKind(s),L=o.l||+s.l||0;cbSheetClose();
  if(o.k==='p'||o.k==='n')g79SlotSet(o.k,o.l,1);if(o.k==='a'){v.arcu=v.arcu||{};v.arcu[k]=o.r}
  if(o.k==='r')bmResStore(o.id,Math.max(0,bmResCur(bmResDefs()[o.id])-1));
- const ak={action:'a',bonus:'b',reaction:'r'}[kd],u=g76Ae(),was=ak&&u[ak];if(ak)u[ak]=1;
+ const ak={action:'a',bonus:'b',reaction:'r'}[kd],u=dmS().bm?g76Ae():{},was=ak&&u[ak];if(ak)u[ak]=1;if(o.k!=='mv'){if(kd==='bonus')u.sb=1;else if(kd==='action'&&+s.l>0)u.sn=1}
  if(x.mark&&x.tgt.trim())v.tgt=x.tgt.trim();
  if(o.k!=='mv'){if(b&&x.me!==0){const f=b.fx();if(k==='armorofagathys'){f.thp=5*L;f.xa='Melee attackers take '+5*L+' cold damage'}if(x.fl)f.thp=+x.roll+4+5*(L-1);
    fxAddObj(b.n,f,0)}
-  else if(x.con){if(v.conc&&bmN(v.conc.n)!==k)g79CcEnd(v);v.conc={n:s.n,r:+dmS().rd||1}}}
+  else if(x.con){if(v.conc&&bmN(v.conc.n)!==k)g79CcEnd(v);v.conc={n:s.n,r:+dmS().rd||1}}if(v.conc&&L&&(bmN(v.conc.n)===k||(b&&v.conc.n===b.n)))v.conc.l=L}
  C79=null;save();const pay=o.k==='p'||o.k==='n'?o.t:o.k==='c'?'':o.k==='mv'?'new target':o.s==='no slot'||o.k==='a'?o.t+', no slot':'no slot';
  g79Log(s.n,pre);try{slroDraw()}catch(e){}battleDraw();try{hudR();syncKey('thp',v.thp)}catch(e){}
  g79Toast('<b>'+esc(s.n)+'</b>'+(pay?' · '+esc(pay):'')+(was?'<br><small>'+{a:'Action',b:'Bonus action',r:'Reaction'}[ak]+' was already used this turn</small>':''))}
@@ -6948,20 +6959,20 @@ function g79ShortRes(){const v=C().v,out=[];Object.values(bmResDefs()).forEach(d
  const g=g79Slots(),s=slotsCalc();if(s&&(s.hasPact||s.hasEE)){if(!g.man){const n=g.pu.reduce((a,b)=>a+b,0);if(n)out.push([(g.pl==='Pact'?'Pact':g.pl)+' slots',()=>g.pu.forEach((u,i)=>{if(u)g79SlotSet('p',i+1,-u)})])}
   else{const all=!s.norm.some(Boolean),L=[];for(let l=1;l<=9;l++){const u=+v['se'+l]||0,k=all?0:s.pact[l-1]?Math.min(u,Math.max(0,(+v['st'+l]||0)-s.pact[l-1])):u;if(k<u)L.push([l,k])}if(L.length)out.push(['Pact slots',()=>L.forEach(([l,k])=>set('se'+l,k))])}}
  const a=Object.entries(v.arcu||{}).filter(x=>x[1]==='short');if(a.length)out.push(['Signature Spells',()=>a.forEach(x=>delete v.arcu[x[0]])]);return out}
-shortRest=function(){if(g72Cl())return;const L=g79Hd(),f=L.filter(x=>x.n>x.u);R79={L,h:0,die:f.length===1?f[0].d:'',log:[]};g79ShortUi()};
+shortRest=function(){if(g72Cl())return;const L=g79Hd(),f=L.filter(x=>x.n>x.u);R79={L,h:0,die:f.length===1?f[0].d:'',log:[],fx:{},sd:'',sv:'',so:0};g79ShortUi()};
 const g79ConM=()=>mod('con');
-function g79ShortUi(){const v=C().v,m=+v.mhp||0,h0=v.hp===''||v.hp==null?m:+v.hp||0,h=m?Math.min(m,h0+R79.h):h0+R79.h,con=g79ConM(),x=R79.L.find(l=>l.d===R79.die),left=x&&x.n>x.u,any=R79.L.some(l=>l.n>l.u),res=g79ShortRes();
- modal(`<div class="r79 s79"><h3>↺ Short Rest</h3><p class="pv79">${h0}${R79.h?' → <em>'+h+'</em>':''} / ${m||'—'} HP</p><h4>Hit Dice</h4><div class="hd79">${R79.L.map((l,j)=>`<div class="hd79r${l.d===R79.die?' on':''}"><button type="button" class="dt79" aria-pressed="${l.d===R79.die}" ${l.n>l.u?'':'disabled'} onclick="R79.die='${l.d}';g79ShortUi()">${l.d}</button><span class="gm79${l.n>8?' many':''}">${Array.from({length:l.n},(_,i)=>{const on=i<l.n-l.u;return `<button type="button" class="gem${on?' on':''}" aria-label="${l.d} Hit Die ${i+1}, ${on?'available. Tap to mark as spent':'spent. Tap to restore'}" onclick="g79Gem(${j},${on?1:-1})"></button>`}).join('')}</span><b>${l.n-l.u} / ${l.n}</b></div>`).join('')||'<p>Set your class and level first.</p>'}</div>`+
+function g79ShortUi(){const v=C().v,m=+v.mhp||0,h0=v.hp===''||v.hp==null?m:+v.hp||0,con=g79ConM(),x=R79.L.find(l=>l.d===R79.die),left=x&&x.n>x.u,any=R79.L.some(l=>l.n>l.u),res=g79ShortRes();
+ modal(`<div class="r79 s79"><h3>↺ Short Rest</h3><p class="pv79" id="r81h"></p><h4>Hit Dice</h4><div class="hd79">${R79.L.map((l,j)=>`<div class="hd79r${l.d===R79.die?' on':''}"><button type="button" class="dt79" aria-pressed="${l.d===R79.die}" ${l.n>l.u?'':'disabled'} onclick="R79.die='${l.d}';g79ShortUi()">${l.d}</button><span class="gm79${l.n>8?' many':''}">${Array.from({length:l.n},(_,i)=>{const on=i<l.n-l.u;return `<button type="button" class="gem${on?' on':''}" aria-label="${l.d} Hit Die ${i+1}, ${on?'available. Tap to mark as spent':'spent. Tap to restore'}" onclick="g79Gem(${j},${on?1:-1})"></button>`}).join('')}</span><b>${l.n-l.u} / ${l.n}</b></div>`).join('')||'<p>Set your class and level first.</p>'}</div>`+
  (any&&!left?`<p>Choose a die to spend.</p>`:left?`<div class="ro79"><label for="r79n">Your ${x.d} roll</label><input id="r79n" type="number" inputmode="numeric" min="1" max="${x.d.slice(1)}" oninput="g79Rp()" onkeydown="if(event.key==='Enter')g79Spend()"><b id="r79t">${sg(con)} Con</b><button type="button" id="r79b" disabled onclick="g79Spend()">Spend ${x.d}</button></div>`:R79.L.length?'<p>No Hit Dice left.</p>':'')+
- (R79.log.length?`<p>${R79.log.map(esc).join(' · ')}</p>`:'')+`<ul class="li79">${res.length?`<li>✓ Back: ${res.map(r=>esc(r[0])).join(', ')}</li>`:''}${sodWs()?'<li>🏜 Wasteland: no Long Rest</li>':''}</ul><div class="go79"><button type="button" onclick="g79ShortGo()">Finish rest</button><button type="button" class="x" onclick="closeM()">Cancel</button></div></div>`,460);
- const e=$('r79n');if(e&&R79.log.length)e.focus()}
+ (R79.log.length?`<p>${R79.log.map(esc).join(' · ')}</p>`:'')+g81Rest()+`<ul class="li79">${res.length?`<li>✓ Back: ${res.map(r=>esc(r[0])).join(', ')}</li>`:''}${sodWs()?'<li>🏜 Wasteland: no Long Rest</li>':''}</ul><div class="go79"><button type="button" onclick="g79ShortGo()">Finish rest</button><button type="button" class="x" onclick="closeM()">Cancel</button></div></div>`,460);
+ g81Hp();const e=$('r79n');if(e&&R79.log.length)e.focus()}
 function g79Gem(j,d){const l=R79.L[j];l.u=Math.max(0,Math.min(l.n,l.u+d));g79ShortUi()}
-const g79Gain=n=>Math.max(0,n+g79ConM());
+const g79Gain=n=>Math.max(g81Dur()?Math.max(2,2*g79ConM()):0,n+g79ConM());
 function g79Rp(){const e=$('r79n'),mx=+R79.die.slice(1),n=+e.value,ok=Number.isInteger(n)&&n>=1&&n<=mx;$('r79b').disabled=!ok;$('r79t').textContent=sg(g79ConM())+' Con'+(ok?' = '+g79Gain(n):'');return ok?n:0}
-function g79Spend(){const n=g79Rp(),l=R79.L.find(x=>x.d===R79.die);if(!n||!l||l.u>=l.n)return;l.u++;const g=g79Gain(n);R79.h+=g;R79.log.push(l.d+': '+n+' '+sg(g79ConM()).replace('+','+ ').replace('-','− ')+' = '+g);if(l.u>=l.n){const f=R79.L.filter(x=>x.n>x.u);R79.die=f.length===1?f[0].d:''}g79ShortUi()}
-function g79ShortGo(){const v=C().v,pre=g79Snap(),o=v.hp,m=+v.mhp||0,h0=v.hp===''||v.hp==null?m:+v.hp||0;if(R79.h){v.hp=m?Math.max(h0,Math.min(m,h0+R79.h)):h0+R79.h;dsUp(v,o)}
+function g79Spend(){const n=g79Rp(),l=R79.L.find(x=>x.d===R79.die);if(!n||!l||l.u>=l.n)return;l.u++;const g=g79Gain(n);R79.h+=g;R79.log.push(l.d+': '+n+' '+sg(g79ConM()).replace('+','+ ').replace('-','− ')+' = '+g+(g>Math.max(0,n+g79ConM())?' (Durable)':''));if(l.u>=l.n){const f=R79.L.filter(x=>x.n>x.u);R79.die=f.length===1?f[0].d:''}g79ShortUi()}
+function g79ShortGo(){const v=C().v,pre=g79Snap(),o=v.hp,m=+v.mhp||0,h0=v.hp===''||v.hp==null?m:+v.hp||0;const add=R79.h+g81Song(),gone=g81End();if(add){v.hp=m?Math.max(h0,Math.min(m,h0+add)):h0+add;dsUp(v,o)}
  if(R79.L.some(l=>l.u)||v.hdu){v.hdu={};R79.L.forEach(l=>{if(l.u)v.hdu[l.d]=l.u})}
- g79ShortRes().forEach(r=>r[1]());const n=v.hp-h0;R79=null;closeM();save();g79Log('Short Rest',pre);cbSyncPC();draw();battleDraw();g79Toast('↺ Short Rest'+(n>0?' · +'+n+' HP':''))}
+ g79ShortRes().forEach(r=>r[1]());const n=v.hp-h0;R79=null;closeM();save();g79Log('Short Rest',pre);cbSyncPC();draw();battleDraw();g79Toast('↺ Short Rest'+(n>0?' · +'+n+' HP':'')+(gone.length?'<br><small>Ended: '+esc(gone.join(', '))+'</small>':''))}
 /* Long Rest: everything back, half the Hit Dice, Exhaustion −1, spells end */
 const _rest79=rest;rest=function(f){if(g72Cl())return;
  if(sodWs()&&f!==1){modal(`<div class="r79 s79"><h3>No Long Rest</h3><p>Long rests don't work in the Wasteland. Take a Short Rest, or reach an Oasis first.</p><div class="op79"><button type="button" class="on" onclick="closeM();shortRest()">↺ Short Rest</button><button type="button" onclick="closeM();sodOasis(1)">🌴 Reached an Oasis<small>Long Rest</small></button></div><p><button type="button" class="x" onclick="closeM()">Cancel</button></p></div>`,460);return}
@@ -7087,5 +7098,43 @@ function g80DownGo(yes){const v=C().v,pre=g79Snap(),m=+v.mhp;if(yes){v.mhp=g80Do
  ed('Skills','First box: proficient. Second box: expertise (double proficiency). The Skills button (top row, and in Battle Mode) shows all 18 on one screen, with Disadvantage from Poisoned or Exhaustion. In DM Mode, Party Skills compares the whole party for one skill, highest first.','תיבה ראשונה: מיומנות. שנייה: מומחיות (בונוס כפול). כפתור Skills (בשורה העליונה וב-Battle Mode) מציג את כל ה-18 במסך אחד, עם Disadvantage בגלל Poisoned או Exhaustion. ב-DM Mode, הכפתור Party Skills משווה את כל הקבוצה ב-Skill אחד, מהגבוה לנמוך.');
  ed('Level up','Raise your level (or a multiclass level) and a window takes you through it: type your Hit Die roll or take the average, see Max HP old → new, and Apply. Then every open choice comes one after another. Later keeps the rest under “Finish level up”. Lowering the level offers to take the HP back.','מעלים רמה (או רמה של קלאס נוסף) והחלון מוביל צעד צעד: מקלידים מה יצא ב-Hit Die או לוקחים ממוצע, רואים Max HP ישן ← חדש, ורק Apply משנה. אחר כך כל בחירה פתוחה אחת אחרי השנייה. Later שומר את השאר תחת "Finish level up". הורדת רמה מציעה להחזיר את ה-HP.')}
 window.__r80=1;try{draw();battleDraw();g80Top()}catch(e){console.warn(e)}
+
+
+/* ===== v1.81: Divine Smite slots · Song of Rest and Durable · short rest ends short effects · multiclass from a PDF ===== */
+/* ---- Divine Smite: choose the slot, see the dice, roll them yourself ---- */
+function g81SmB(f){return !window.__r81||f.n!=='Divine Smite'||g72Cl()?'':'<span class="sm81"><button type="button" class="cast79" onclick="g81Smite()">Smite</button></span>'}
+let M81=null;
+function g81Smite(){const g=g79Slots(),o=[];for(let l=1;l<=9;l++){const i=l-1,a=g.n[i]-g.nu[i],b=g.p[i]-g.pu[i];if(b>0)o.push({k:'p',l,t:ORD(l)+' · '+g.pl,s:b+' of '+g.p[i]+' left'});if(a>0)o.push({k:'n',l,t:ORD(l)+(g.p.some(Boolean)?' · Spell slot':' level'),s:a+' of '+g.n[i]+' left'})}
+ M81={o,sel:o.length===1?0:-1,u:0,c:0};g81SmUi()}
+const g81Dice=()=>(Math.min(5,1+M81.o[M81.sel].l)+(M81.u?1:0))*(M81.c?2:1)+'d8';
+function g81SmUi(){const x=M81,bt=(on,js,t,s,c)=>`<button type="button" class="${on?'on ':''}${c||''}" aria-pressed="${!!on}" onclick="${js};g81SmUi()">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`;
+ const H=`<div class="s79"><h4>Divine Smite</h4>${x.o.length?`<h5>Which slot?</h5><div class="op79">${x.o.map((o,j)=>bt(x.sel===j,'M81.sel='+j,o.t,o.s,o.k==='p'?'pm':'')).join('')}</div><div class="op79">${bt(x.u,'M81.u=+!M81.u','Undead or fiend','+1d8')}${bt(x.c,'M81.c=+!M81.c','Critical hit','double dice')}</div><p class="rl81">${x.sel<0?'–':'Roll '+g81Dice()+' radiant'}</p>`:'<p class="wn79">No slots left.</p>'}<div class="go79"><button type="button" onclick="g81SmGo()" ${x.sel<0?'disabled':''}>Smite</button><button type="button" class="x" onclick="cbSheetClose()">Cancel</button></div></div>`,p=document.querySelector('#cbsh .cbsp>.s79');if(p)p.outerHTML=H;else cbSheet(H)}
+function g81SmGo(){const o=M81&&M81.o[M81.sel];if(!o)return;const d=g81Dice(),pre=g79Snap();cbSheetClose();g79SlotSet(o.k,o.l,1);M81=null;save();g79Log('Divine Smite',pre);try{slroDraw()}catch(e){}battleDraw();g79Toast('<b>Divine Smite: '+d+' radiant</b> · '+esc(o.t))}
+
+/* ---- Short Rest: Durable, Song of Rest, and effects that are over after an hour ---- */
+function g81Dur(){const v=C().v;return(v.feats||[]).some(f=>/^durable$/i.test(String(f.n||'').trim()))||/(^|\n)\s*durable\b/i.test(String(v.feat||''))}
+const g81SrDie=()=>{const l=mcLv().Bard||0;return l<2?'':l<9?'d6':l<13?'d8':l<17?'d10':'d12'};
+const g81Song=()=>{if(!R79||!R79.log.length||!R79.sd)return 0;const n=+R79.sv;return Number.isInteger(n)&&n>=1&&n<=+R79.sd.slice(1)?n:0};
+const G81_1H=['armorofagathys','longstrider','bardicinspiration','wardingbond'],G81_LONG=['suggestion','findthepath','moveearth','controlweather'];
+/* every running effect, with the likely answer; a tap changes it */
+function g81Fx(){const v=bS(),o=[],cn=v.conc&&v.conc.n;if(cn){const k=bmN(cn),f=v.fx.find(x=>x.c&&x.cn===cn);let end=!G81_LONG.includes(k);if(G79_MARK.includes(k)){const g=g79Slots(),l=+v.conc.l||(k==='hex'?g.p.reduce((a,n,i)=>n?i+1:a,0):0);end=l<3}else if(f&&f.r!==''&&f.r!=null)end=+f.r<=600;o.push({k:'c',n:cn,end,c:1})}
+ v.fx.forEach(f=>{if(f.c&&f.cn===cn)return;const t=f.r!==''&&f.r!=null;o.push({k:'f'+f.n,n:f.n,end:t?+f.r<=600:!f.neg&&G81_1H.includes(bmN(f.n))})});
+ o.forEach(x=>{if(R79&&R79.fx[x.k]!==undefined)x.end=R79.fx[x.k]});return o}
+function g81FxT(i){const x=g81Fx()[i];if(x){R79.fx[x.k]=!x.end;g79ShortUi()}}
+function g81Rest(){const L=g81Fx(),hr=g81SrDie();if(hr&&!R79.sd)R79.sd=hr;let h='';
+ if(R79.log.length)h+=R79.sd?`<div class="ro79"><label for="r81s">🎵 Song of Rest ${R79.sd} roll</label><input id="r81s" type="number" inputmode="numeric" min="1" max="${R79.sd.slice(1)}" value="${esc(R79.sv)}" oninput="R79.sv=this.value;g81Hp()"></div>${hr?'':'<div class="so81"><button type="button" class="x" onclick="R79.sd=\'\';R79.sv=\'\';g79ShortUi()">No Song of Rest</button></div>'}`:R79.so?`<p>Your Bard’s die</p><div class="so81">${['d6','d8','d10','d12'].map(d=>`<button type="button" onclick="R79.sd='${d}';R79.so=0;g79ShortUi()">${d}</button>`).join('')}</div>`:'<div class="so81"><button type="button" onclick="R79.so=1;g79ShortUi()">🎵 Song of Rest</button></div>';
+ if(L.length)h+=`<h4>Effects</h4><div class="op79 ef81">${L.map((x,i)=>`<button type="button" class="${x.end?'':'on'}" aria-pressed="${!x.end}" onclick="g81FxT(${i})">${x.c?'🔮 ':''}${esc(x.n)}<small>${x.end?'⌛ Ends':'Stays'}</small></button>`).join('')}</div>`;return h}
+function g81Hp(){const v=C().v,m=+v.mhp||0,h0=v.hp===''||v.hp==null?m:+v.hp||0,a=R79.h+g81Song(),h=m?Math.min(m,h0+a):h0+a,e=$('r81h');if(e)e.innerHTML=`${h0}${a?' → <em>'+h+'</em>':''} / ${m||'—'} HP`}
+function g81End(){const v=bS(),out=[];g81Fx().filter(x=>x.end).forEach(x=>{out.push(x.n);if(x.c)g79CcEnd(v);else v.fx=v.fx.filter(f=>f.n!==x.n);if(bmN(x.n)==='armorofagathys')v.thp=0});return out}
+
+/* ---- PDF: “Warlock (The Hexblade) 2 / Paladin (Oath of Vengeance) 3” ---- */
+function g81Cls(t){const P=String(t||'').replace(/\s+/g,' ').split(/\s*[\/,;&+|]\s*(?![^()]*\))/).filter(Boolean).map(x=>x.trim().match(/^([A-Za-z][A-Za-z' ’]*?)\s*(?:\(([^)]*)\))?\s*(?:lvl\.?|level|lv\.?)?\s*(\d{1,2})$/i));
+ if(!P.length||P.some(m=>!m))return null;const o=P.map(m=>({c:ciKey(m[1]),l:Math.max(1,Math.min(20,+m[3])),sub:(m[2]||'').trim()}));return o.some(x=>!x.c)||new Set(o.map(x=>x.c)).size!==o.length?null:o}
+
+/* ---- help ---- */
+{const ad=(t,a,he)=>{const x=HELP.find(h=>h[1]===t);if(x)x[2]+=' '+a;if(HEN[t])HEN[t]+=' '+he};
+ ad('Hit Points & rests','Short Rest also counts Durable and Song of Rest, and lists running effects: tap one to choose Ends or Stays.','Short Rest מחשב גם Durable ו-Song of Rest, ומציג אפקטים פעילים: לוחצים כדי לבחור Ends או Stays.');
+ ad('Cast and Use','Cast is also on the Spells page. Smite on Divine Smite asks for a slot and shows which dice to roll. After a bonus action spell, a reminder says you can only add a cantrip that takes 1 action.','Cast נמצא גם בעמוד Spells. כפתור Smite ב-Divine Smite שואל איזה סלוט ומראה אילו קוביות להטיל. אחרי לחש ב-Bonus Action מופיעה תזכורת שאפשר להוסיף רק Cantrip של Action.')}
+window.__r81=1;try{draw();battleDraw()}catch(e){console.warn(e)}
 
 </script></body></html>
