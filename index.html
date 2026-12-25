@@ -2446,7 +2446,7 @@ const blank=()=>({id:uid(),v:{},atk:[],inv:[],items:[],spells:[],rolls:[],cb:[],
 let S;try{S=JSON.parse(localStorage.fdData)}catch(e){}
 if(!S||!S.chars||!S.chars.length){const c=blank();c.v.name='New Hero';S={cur:c.id,chars:[c]}}
 
-const APP_VER='1.81';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
+const APP_VER='1.82';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
 const SN_COL={NPC:'#2f5d8a',Loot:'#8a5a14',Quest:'#7a1a14',Clue:'#3d6b3a',Rule:'#5b4a7a'},SN_TAGS=Object.keys(SN_COL);
 let snOpen=false,snTab='notes',snFil='All',snTag='Quest',snView=null;
 const $=id=>document.getElementById(id);
@@ -5487,6 +5487,7 @@ const INV=[
 ['Devil’s Sight','You see normally in darkness, magical or not, out to 120 ft.',{}],
 ['Dreadful Word','Cast confusion once with a warlock spell slot; again after a long rest.',{l:7}],
 ['Eldritch Sight','Cast detect magic at will, without a spell slot.',{}],
+['Eldritch Smite','Once per turn, when you hit with your pact weapon, spend a pact slot: +1d8 force damage and +1d8 more per slot level, and you can knock a Huge or smaller target prone.',{l:5,pact:'Pact of the Blade'}],
 ['Eldritch Spear','Eldritch blast reaches 300 ft.',{eb:1}],
 ['Eyes of the Rune Keeper','You can read all writing.',{}],
 ['Fiendish Vigor','Cast false life on yourself at will as a 1st-level spell, without a slot.',{}],
@@ -5654,6 +5655,7 @@ BM_CF.push(
  ...Object.keys(MMG).map(n=>bmF(n.toLowerCase(),n,n==='Quickened Spell'?'bon':'act','Sorcerer · Metamagic',MMG[n],{ac:'Sorcerer',ex:()=>MMG[n].split(':')[0]})),
  bmF('repelling blast','Repelling Blast','act','Warlock · invocation','When an eldritch blast beam hits, push the creature up to 10 ft away from you.'),
  bmF('eldritch spear','Eldritch Spear','act','Warlock · invocation','Eldritch blast range 300 ft.'),
+ bmF('eldritch smite','Eldritch Smite','act','Warlock · invocation','Once per turn, when you hit with your pact weapon, expend a pact slot for extra force damage: 1d8, +1d8 per slot level. You can also knock the target prone if it is Huge or smaller',{hl:1}),
  bmF('thirsting blade','Thirsting Blade','act','Warlock · invocation','Attack twice with your pact weapon when you take the Attack action.',{ex:()=>'2 attacks'}),
  bmF('lifedrinker','Lifedrinker','act','Warlock · invocation','Pact weapon hits deal extra necrotic damage equal to your Charisma modifier (minimum 1).',{ex:()=>'+'+Math.max(1,mod('cha'))+' necrotic'}),
  bmF("devil’s sight","Devil’s Sight",'def','Warlock · invocation','You see normally in darkness, magical or not, out to 120 ft.'),
@@ -7102,14 +7104,14 @@ window.__r80=1;try{draw();battleDraw();g80Top()}catch(e){console.warn(e)}
 
 /* ===== v1.81: Divine Smite slots · Song of Rest and Durable · short rest ends short effects · multiclass from a PDF ===== */
 /* ---- Divine Smite: choose the slot, see the dice, roll them yourself ---- */
-function g81SmB(f){return !window.__r81||f.n!=='Divine Smite'||g72Cl()?'':'<span class="sm81"><button type="button" class="cast79" onclick="g81Smite()">Smite</button></span>'}
+function g81SmB(f){return !window.__r81||!/^(Divine|Eldritch) Smite$/.test(f.n)||g72Cl()?'':`<span class="sm81"><button type="button" class="cast79" onclick="g81Smite(${f.n==='Eldritch Smite'?1:0})" aria-label="${f.n}">Smite</button></span>`}
 let M81=null;
-function g81Smite(){const g=g79Slots(),o=[];for(let l=1;l<=9;l++){const i=l-1,a=g.n[i]-g.nu[i],b=g.p[i]-g.pu[i];if(b>0)o.push({k:'p',l,t:ORD(l)+' · '+g.pl,s:b+' of '+g.p[i]+' left'});if(a>0)o.push({k:'n',l,t:ORD(l)+(g.p.some(Boolean)?' · Spell slot':' level'),s:a+' of '+g.n[i]+' left'})}
- M81={o,sel:o.length===1?0:-1,u:0,c:0};g81SmUi()}
-const g81Dice=()=>(Math.min(5,1+M81.o[M81.sel].l)+(M81.u?1:0))*(M81.c?2:1)+'d8';
+function g81Smite(el){const g=g79Slots(),o=[];for(let l=1;l<=9;l++){const i=l-1,a=el&&!g.man?0:g.n[i]-g.nu[i],b=el&&g.pl!=='Pact'?0:g.p[i]-g.pu[i];if(b>0)o.push({k:'p',l,t:ORD(l)+' · '+g.pl,s:b+' of '+g.p[i]+' left'});if(a>0)o.push({k:'n',l,t:ORD(l)+(g.p.some(Boolean)?' · Spell slot':' level'),s:a+' of '+g.n[i]+' left'})}
+ M81={el:el?1:0,n:el?'Eldritch Smite':'Divine Smite',o,sel:o.length===1?0:-1,u:0,c:0};g81SmUi()}
+const g81Dice=()=>((M81.el?1+M81.o[M81.sel].l:Math.min(5,1+M81.o[M81.sel].l))+(M81.u?1:0))*(M81.c?2:1)+'d8';
 function g81SmUi(){const x=M81,bt=(on,js,t,s,c)=>`<button type="button" class="${on?'on ':''}${c||''}" aria-pressed="${!!on}" onclick="${js};g81SmUi()">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`;
- const H=`<div class="s79"><h4>Divine Smite</h4>${x.o.length?`<h5>Which slot?</h5><div class="op79">${x.o.map((o,j)=>bt(x.sel===j,'M81.sel='+j,o.t,o.s,o.k==='p'?'pm':'')).join('')}</div><div class="op79">${bt(x.u,'M81.u=+!M81.u','Undead or fiend','+1d8')}${bt(x.c,'M81.c=+!M81.c','Critical hit','double dice')}</div><p class="rl81">${x.sel<0?'–':'Roll '+g81Dice()+' radiant'}</p>`:'<p class="wn79">No slots left.</p>'}<div class="go79"><button type="button" onclick="g81SmGo()" ${x.sel<0?'disabled':''}>Smite</button><button type="button" class="x" onclick="cbSheetClose()">Cancel</button></div></div>`,p=document.querySelector('#cbsh .cbsp>.s79');if(p)p.outerHTML=H;else cbSheet(H)}
-function g81SmGo(){const o=M81&&M81.o[M81.sel];if(!o)return;const d=g81Dice(),pre=g79Snap();cbSheetClose();g79SlotSet(o.k,o.l,1);M81=null;save();g79Log('Divine Smite',pre);try{slroDraw()}catch(e){}battleDraw();g79Toast('<b>Divine Smite: '+d+' radiant</b> · '+esc(o.t))}
+ const H=`<div class="s79"><h4>${x.n}</h4>${x.el&&dmS().bm&&g76Ae().es?'<p class="wn79">Already used this turn</p>':''}${x.o.length?`<h5>Which slot?</h5><div class="op79">${x.o.map((o,j)=>bt(x.sel===j,'M81.sel='+j,o.t,o.s,o.k==='p'?'pm':'')).join('')}</div><div class="op79">${x.el?'':bt(x.u,'M81.u=+!M81.u','Undead or fiend','+1d8')}${bt(x.c,'M81.c=+!M81.c','Critical hit','double dice')}</div><p class="rl81">${x.sel<0?'–':'Roll '+g81Dice()+(x.el?' force':' radiant')}</p>`:`<p class="wn79">No ${x.el?'pact ':''}slots left.</p>`}<div class="go79"><button type="button" onclick="g81SmGo()" ${x.sel<0?'disabled':''}>Smite</button><button type="button" class="x" onclick="cbSheetClose()">Cancel</button></div></div>`,p=document.querySelector('#cbsh .cbsp>.s79');if(p)p.outerHTML=H;else cbSheet(H)}
+function g81SmGo(){const o=M81&&M81.o[M81.sel];if(!o)return;const d=g81Dice(),pre=g79Snap(),{el,n}=M81;cbSheetClose();g79SlotSet(o.k,o.l,1);if(el&&dmS().bm)g76Ae().es=1;M81=null;save();g79Log(n,pre);try{slroDraw()}catch(e){}battleDraw();g79Toast('<b>'+n+': '+d+(el?' force':' radiant')+'</b> · '+esc(o.t)+(el?'<br><small>Huge or smaller: you can knock it prone</small>':''))}
 
 /* ---- Short Rest: Durable, Song of Rest, and effects that are over after an hour ---- */
 function g81Dur(){const v=C().v;return(v.feats||[]).some(f=>/^durable$/i.test(String(f.n||'').trim()))||/(^|\n)\s*durable\b/i.test(String(v.feat||''))}
@@ -7134,7 +7136,7 @@ function g81Cls(t){const P=String(t||'').replace(/\s+/g,' ').split(/\s*[\/,;&+|]
 /* ---- help ---- */
 {const ad=(t,a,he)=>{const x=HELP.find(h=>h[1]===t);if(x)x[2]+=' '+a;if(HEN[t])HEN[t]+=' '+he};
  ad('Hit Points & rests','Short Rest also counts Durable and Song of Rest, and lists running effects: tap one to choose Ends or Stays.','Short Rest מחשב גם Durable ו-Song of Rest, ומציג אפקטים פעילים: לוחצים כדי לבחור Ends או Stays.');
- ad('Cast and Use','Cast is also on the Spells page. Smite on Divine Smite asks for a slot and shows which dice to roll. After a bonus action spell, a reminder says you can only add a cantrip that takes 1 action.','Cast נמצא גם בעמוד Spells. כפתור Smite ב-Divine Smite שואל איזה סלוט ומראה אילו קוביות להטיל. אחרי לחש ב-Bonus Action מופיעה תזכורת שאפשר להוסיף רק Cantrip של Action.')}
+ ad('Cast and Use','Cast is also on the Spells page. Smite on Divine Smite or Eldritch Smite asks for a slot and shows which dice to roll. After a bonus action spell, a reminder says you can only add a cantrip that takes 1 action.','Cast נמצא גם בעמוד Spells. כפתור Smite ב-Divine Smite וב-Eldritch Smite שואל איזה סלוט ומראה אילו קוביות להטיל. אחרי לחש ב-Bonus Action מופיעה תזכורת שאפשר להוסיף רק Cantrip של Action.')}
 window.__r81=1;try{draw();battleDraw()}catch(e){console.warn(e)}
 
 </script></body></html>
