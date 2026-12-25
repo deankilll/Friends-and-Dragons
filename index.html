@@ -2280,7 +2280,150 @@ select:not([multiple])::-ms-expand{display:none}
 #cbl .cbi>.row>b{flex:0 0 18px;text-align:center}
 #spcs{min-width:72px!important;width:auto!important}
 .box select:not([multiple]):not(.hdsel select){background-color:transparent!important}
+/* v1.78: centered labels, breathing room */
+#p0 .hdrf label,#p1 .f label{display:block;text-align:center}
+.featadd{margin-bottom:12px}
+#p0 .atkb>button,#p1 .box>button.x{display:block;margin:10px auto 0}
+.eqitems+label{margin-top:10px}
+#dc,#sab2{margin-left:auto;margin-right:auto}
+@media (min-width:768px) and (max-width:1100px){#dmi .dmadd{flex-wrap:wrap}#dmi .dmadd>button{flex:0 0 auto}}
+#p2 #spl{margin-bottom:10px}
+@media (max-width:430px){.dmtab{font-size:.7rem;padding:0 2px;flex:1 1 auto}}
+@media (min-width:768px){
+#spl:not(.spl-list) .spc .r1{display:grid;grid-template-columns:minmax(0,1fr) auto 44px 44px;grid-template-areas:"lv pp i x" "nm nm nm nm";gap:8px 6px;align-items:center}
+#spl:not(.spl-list) .spc .lv{grid-area:lv;width:100%}
+#spl:not(.spl-list) .spc .nmI{grid-area:nm;width:100%;min-width:0}
+#spl:not(.spl-list) .spc .pp{grid-area:pp;justify-content:center;min-height:44px;gap:8px}
+#spl:not(.spl-list) .spc .r1>button:nth-of-type(1){grid-area:i}
+#spl:not(.spl-list) .spc .r1>button:nth-of-type(2){grid-area:x}
+}
+.hpc input[type=number]{appearance:textfield;-moz-appearance:textfield}.hpc input::-webkit-inner-spin-button,.hpc input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
+/* v79 */
+.vb79{position:sticky;top:0;z-index:30;background:var(--card);color:var(--ink);border:2px solid var(--gold);border-top-width:3px;border-radius:0 0 14px 14px;box-shadow:0 5px 14px #0005;padding:8px 10px 10px;margin:0 0 10px}
+.vb79t{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.vb79k{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.vb79k small{font-family:Cinzel,serif;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.vb79k b{font-family:Cinzel,serif;font-size:1.3rem}
+.vb79k.on b{color:#1f6fb5}body.dark .vb79k.on b{color:#8fc9ff}
+.vb79h{text-align:center;line-height:1;white-space:nowrap}
+.vb79h b{font-family:Cinzel,serif;font-size:2.1rem;color:var(--rt)}
+.vb79h span{font-family:Cinzel,serif;font-size:1.15rem;opacity:.85}
+.vb79 .hpbar{height:8px;margin:6px 0 8px;display:flex}
+.vb79 .hpbar i.mid{background:#c98a16}.vb79 .hpbar u{display:block;height:100%;background:#3a8fd0}
+.vb79c{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr) 48px;gap:6px}
+.vb79 .vb79c button,.vb79 .vb79c input{min-height:46px;height:46px;margin:0;padding:0 4px;box-sizing:border-box;width:100%}
+.vb79c input{text-align:center;font-size:1.35rem;font-weight:700;appearance:textfield;-moz-appearance:textfield}
+.vb79c input::-webkit-inner-spin-button,.vb79c input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.vb79 .hit79{background:#a81e1e;color:#fff;border-color:#6e0f0f}.vb79 .heal79{background:#1b7468;color:#fff;border-color:#0e4b43}
+.vb79 .un79b{font-size:1.25rem}.vb79 .un79b:disabled{opacity:.35}
+.cc79{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;margin-top:8px;padding:6px 8px;border-radius:10px;background:#3a2357;color:#fff;text-align:center}
+.cc79 span{flex:1 1 150px;min-width:0}.cc79 b{white-space:nowrap}
+.vb79 .cc79 button{min-height:44px;margin:0;padding:0 14px}
+.cc79 .ok79{background:#1b7468;color:#fff;border-color:#8fe0d2}.cc79 .no79{background:#a81e1e;color:#fff;border-color:#ffb3a8}
+.dn79{margin:8px 0 0;text-align:center}.vb79 .dn79 button{min-height:44px;margin:0}
+.un79{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(94vw,460px);box-sizing:border-box;padding:8px 10px 8px 16px;border-radius:14px;border:2px solid #d9a441;background:#2b1a12;color:#f5e6c0;box-shadow:0 8px 24px #0007}
+.un79 span{min-width:0}.un79 button{flex:none;min-height:44px;margin:0;padding:0 14px;background:#d9a441;color:#2b1a12;border-color:#f5e6c0;font-weight:700}
+.cast79{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:84px;margin:6px 0 2px;padding:0 16px;background:#6a35a3!important;color:#fff!important;border-color:#b58ae0!important}
+.cast79.use79{background:#1b7468!important;border-color:#6fc7ba!important}
+.cast79:disabled{opacity:.5}
+.brow>.cs79{grid-column:1/-1;text-align:center}
+.brow .bd .cs79{display:inline-block;margin-left:8px;vertical-align:middle}.brow .bd .cast79{margin:4px 0}.brow .bd .bsum{min-height:44px;vertical-align:middle}
+body.battle .g73t{top:auto;bottom:88px}
+.s79{text-align:center}.s79 h4{font-size:1.45rem;margin-bottom:2px!important}.s79 h5{font-size:1rem}
+.s79 .sub79{margin:0 0 6px;font-size:1.05rem}
+.op79{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 8px}
+.op79 button{min-height:50px;margin:0;padding:6px 14px;background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;text-shadow:none;border-radius:10px;font-size:1rem;line-height:1.15}
+.op79 button small{display:block;font-size:.8rem;opacity:.9;text-transform:none;letter-spacing:0}
+.op79 button.on{background:var(--red);color:#fff;border-color:var(--gold)}
+.op79 button.pm{border-color:#8a4fd0}.op79 button.pm.on{background:#6a35a3}
+.wn79{margin:8px auto;padding:8px 12px;border-radius:10px;background:#3a2357;color:#fff;font-weight:700}
+.go79{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}.go79 button{min-height:50px;margin:0;font-size:1.05rem}
+.go79 button:disabled{opacity:.45}
+.s79 input[type=number],.s79 input.tg79{display:block;width:150px;min-height:50px;margin:4px auto;box-sizing:border-box;text-align:center;font-size:1.4rem;font-weight:700}
+.s79 input.tg79{width:min(100%,300px);font-size:1.1rem}
+.r79 h3{margin-bottom:6px}
+.hd79{display:grid;gap:8px;margin:6px 0 10px}
+.hd79r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border:2px solid var(--line);border-radius:12px}
+.hd79r.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.hd79r>button.dt79{min-width:64px;min-height:46px;margin:0;font-size:1.15rem;font-family:Cinzel,serif}
+.hd79r .gm79{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.gm79 .gem{width:34px;height:44px;min-height:44px!important}.gm79 .gem::before{width:15px;height:15px}
+.gm79.many .gem{width:28px;height:36px;min-height:36px!important}
+.ro79{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.r79 .ro79 input{width:110px;min-height:50px;margin:0;text-align:center;font-size:1.5rem;font-weight:700}
+.r79 .ro79 button{min-height:50px;margin:0}
+.pv79{font-family:Cinzel,serif;font-size:1.6rem;font-weight:700;margin:6px 0 2px;color:var(--rt)}
+.pv79 em{font-style:normal;color:#1b7468}body.dark .pv79 em{color:#7bd3c4}
+.li79{list-style:none;margin:8px auto;padding:0!important;text-align:center}.li79 li{margin:0!important;padding:7px 4px;border-bottom:1px dotted var(--line);font-size:1.08rem}
+.li79 li:last-child{border-bottom:0}
+.hdl79{display:block;margin-top:4px;text-align:center;font-size:.9rem;text-transform:none;letter-spacing:0}
+body.battle #snfab,#snb79{display:none}
+@media (max-width:899px){
+ body:not(.battle) #snb79{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;margin:0;border-radius:50%;background:#0003;color:#f5e6c0;border:2px solid var(--gold)}
+ #snb79 svg{width:20px;height:20px}
+ #snfab{transition:transform .22s,opacity .22s}
+ body.fab79 #snfab:not(.on){transform:translateY(110px);opacity:0;pointer-events:none}
+ body.battle .brand{padding:4px 8px}
+ body.battle .brand h1{font-size:1.05rem!important;white-space:nowrap}
+ body.battle .brand .art{width:44px;height:26px}
+ body.battle #nav .hc>button:not(#cldbtn),body.battle #nav .hc>.dd{display:none!important}
+ body.battle #nav .hc{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+ body.battle #nav .hc>#sel{flex:1 1 auto;min-width:0;margin:0}
+ body.battle #nav .hc>#cldbtn{flex:0 0 auto}
+}
+@media (max-width:430px){body:not(.battle) .brand h1{font-size:1.3rem!important}}
+@media (min-width:900px){.vb79{display:grid;grid-template-columns:minmax(280px,1fr) minmax(360px,1.2fr);gap:4px 20px;align-items:center}.vb79 .hpbar{margin:6px 0 0}.vb79>.cc79,.vb79>.dn79{grid-column:1/-1;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){#snfab{transition:none!important}}
+/* v80 */
+.vb79{top:var(--nv80,0px)}
+main>.tabs{position:sticky;top:var(--nv80,0px);z-index:4;margin:0 0 8px;padding:8px 0 6px;background:var(--bg)}
+.tab.sk80{flex:0 0 auto;padding-left:12px;padding-right:12px;border-color:var(--gold)}
+@media (max-width:767px){main>.tabs{margin-left:-8px;margin-right:-8px;padding:8px 8px 6px;box-shadow:0 4px 10px #0003}.tab.sk80{padding-left:9px;padding-right:9px}}
+.clnowr{gap:8px;flex-wrap:wrap}
+#sk80d{display:none}
+body.dmon #sk80d{display:flex;justify-content:center;margin:0 0 10px}#sk80d button{min-height:46px;padding:0 22px;margin:0}
+.k80{text-align:center}.k80 h3{margin-bottom:6px}
+.k80g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin:8px 0}
+.k80s{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:6px;min-height:42px;padding:2px 10px 2px 8px;border:1px solid var(--line);border-radius:9px;text-align:left}
+.k80s.pr{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.k80s span{line-height:1.05;font-size:1.02rem}.k80s span small{display:block;color:#a81e1e;font-weight:700;font-size:.76rem}body.dark .k80s span small{color:#ff9d8f}
+.k80s b{font-family:Cinzel,serif;font-size:1.3rem}
+.dm80{width:11px;height:11px;transform:rotate(45deg);border:2px solid var(--line);border-radius:2px;box-sizing:border-box;justify-self:center}
+.dm80.p{background:var(--gold);border-color:var(--gold)}.dm80.e{background:#7a45b5;border-color:var(--gold);width:14px;height:14px}
+.ky80{display:flex;justify-content:center;gap:18px;font-size:.92rem;margin:6px 0}.ky80 span{display:inline-flex;align-items:center;gap:8px}
+.ds80{margin:6px 0;padding:8px 12px;border-radius:10px;background:#a81e1e;color:#fff;font-weight:700}
+.ds80 small{display:block;font-weight:400;font-size:.92rem}
+.pk80{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.pk80 button{min-height:44px;margin:0;padding:2px 4px;font-size:.86rem;line-height:1.05;background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;text-shadow:none}
+.pk80 button.on{background:var(--red);color:#fff;border-color:var(--gold)}
+.pt80{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px dotted var(--line);text-align:left}
+.pt80 span{font-size:1.12rem;font-weight:700}.pt80 span small{display:block;font-weight:700;color:#a81e1e;font-size:.85rem}body.dark .pt80 span small{color:#ff9d8f}
+.pt80 b{font-family:Cinzel,serif;font-size:1.5rem}
+.l80{text-align:center}.l80 .lu{margin-top:12px}.l80 .lu h4{text-align:center}
+.st80{display:grid;gap:7px;margin:10px 0}
+.st80 button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:52px;margin:0;padding:6px 12px;text-align:left;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:12px;box-shadow:none;text-shadow:none;font-size:1.02rem;line-height:1.15}
+.st80 button.nx{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.st80 button.ok{opacity:.8;cursor:default}
+.st80 i{font-style:normal;font-family:Cinzel,serif;font-weight:700;font-size:1.15rem;text-align:center}
+.st80 small{font-size:.95rem;text-transform:none;letter-spacing:0;text-align:right}
+.hr80{display:grid;grid-template-columns:minmax(0,1fr) 88px auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line)}
+.hr80 span{font-weight:700;text-align:left}.hr80 span small{display:block;font-weight:400;font-size:.9rem}
+.l80 .hr80 input{width:88px;min-height:48px;margin:0;text-align:center;font-size:1.35rem;font-weight:700;box-sizing:border-box}
+.l80 .hr80 button{min-height:48px;margin:0;padding:0 10px}
+.go80{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.go80 button{min-height:50px;margin:0}.go80 .w{grid-column:1/-1;font-size:1.08rem}.go80 button:disabled{opacity:.45}
+#lup80{text-align:center;margin:0 0 10px}#lup80 button{min-height:50px;padding:0 22px;margin:0;font-size:1.05rem}
+.sg80 button{min-height:44px!important}
+.st80 button,.pk80 button:not(.on){background:transparent!important;color:var(--ink)!important}
+.st80 button.nx{background:color-mix(in srgb,var(--gold) 22%,transparent)!important}
+/* v81 */
+.spc .r3 .cs79{display:block;margin-top:6px}.spc .r3 .cast79{width:100%}
+.ef81{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ef81 button:only-child{grid-column:1/-1}
+.sm81{display:inline-block;margin-left:8px;vertical-align:middle}
+.rl81{font-family:Cinzel,serif;font-size:1.5rem;font-weight:700;margin:12px 0 4px}
+.so81{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.so81 button{min-width:56px;min-height:44px;margin:0}
+.ef81 button.on{background:#1b7468!important;color:#fff!important;border-color:#6fc7ba!important}
+.s79 .op79 button:not(.on){background:transparent!important;color:var(--ink)!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="dr" viewBox="0 0 120 70"><path d="M58 40L14 4l14 22L4 20l22 16L2 40l34 6zM56 44C60 30 70 24 82 24l14-6-4 10 16 3-14 6c-2 10-16 16-30 16l-24 10 12-14zM82 24L76 8l14 14z"/><circle cx="95" cy="28" r="2.2" fill="#ff3b2a"/></symbol></svg><div class="brand"><svg class="art" style="color:var(--gold)"><use href="#dr"/></svg><h1>Friends &amp; Dragons</h1><span class="ver" id="appver" title="File version"></span></div>
 <header id="nav"><div class="hl"><label class="sw" title="Battle Mode: streamlined Attack / Defense view of the open character"><input type="checkbox" id="bmt" onchange="battleMode()"><span class="tg"></span> Battle Mode</label></div><div class="hc"><select id="sel" title="Character name" aria-label="Character name"></select><button onclick="newC()">New</button><button class="x" onclick="delChar()" title="Delete this character">Delete</button><button onclick="imp.click()" title="Import a character sheet PDF">Import</button><input type="file" id="imp" hidden accept=".pdf,.json" onchange="impF(this)"><button onclick="exportPDF()" title="Download the filled official character sheet PDF">Export</button><div class="dd"><button onclick="ddT()">Design ▾</button><div id="ddm" class="ddm"></div></div></div><div class="hr"><label class="sw"><input type="checkbox" id="dmt" onchange="dmMode()"><span class="tg"></span> DM Mode</label></div></header>
@@ -2303,20 +2446,25 @@ const blank=()=>({id:uid(),v:{},atk:[],inv:[],items:[],spells:[],rolls:[],cb:[],
 let S;try{S=JSON.parse(localStorage.fdData)}catch(e){}
 if(!S||!S.chars||!S.chars.length){const c=blank();c.v.name='New Hero';S={cur:c.id,chars:[c]}}
 
-const APP_VER='1.77';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
+const APP_VER='1.82';/* file version: bump the number after the dot with every new file (friends-and-dragons40.html = 1.39) */
 const SN_COL={NPC:'#2f5d8a',Loot:'#8a5a14',Quest:'#7a1a14',Clue:'#3d6b3a',Rule:'#5b4a7a'},SN_TAGS=Object.keys(SN_COL);
 let snOpen=false,snTab='notes',snFil='All',snTag='Quest',snView=null;
 const $=id=>document.getElementById(id);
 {const e=document.getElementById('appver');if(e)e.textContent='v'+APP_VER}
 const C=()=>S.chars.find(c=>c.id==S.cur)||S.chars[0];
-let save=()=>localStorage.fdData=JSON.stringify(S);
+let saveBad=0;
+let save=()=>{const j=JSON.stringify(S);try{localStorage.fdData=j;saveBad=0;return}catch(e){}
+ /* storage is full: drop the downloaded spell cache (it reloads from the net) and try again */
+ try{localStorage.removeItem('fdDB');localStorage.fdData=j;saveBad=0}catch(e){if(!saveBad){saveBad=1;setTimeout(()=>uiInfo('Not saved: the storage on this device is full. Make a backup (☁ → Backup all), then remove a portrait or an old character.'),0)}}};
 const V=(k,d='')=>C().v[k]??d,N=k=>+V(k,0)||0;
 const mod=k=>Math.floor((N(k)-10)/2),sg=n=>(n>=0?'+':'')+n,pb=()=>N('pb')||2;
-const inp=(k,l,t='text',cls='')=>`<div class="${cls}"><label>${l}</label><input type="${t}" value="${String(V(k)).replace(/"/g,'&quot;')}" oninput="set('${k}',this.value,${t=='number'})"></div>`;
-const ta=(k,l)=>`<label>${l}</label><textarea oninput="set('${k}',this.value)">${V(k)}</textarea>`;
+const inp=(k,l,t='text',cls='')=>`<div class="${cls}"><label>${l}</label><input type="${t}" value="${esc(V(k))}" oninput="set('${k}',this.value,${t=='number'})"></div>`;
+const ta=(k,l)=>`<label>${l}</label><textarea oninput="set('${k}',this.value)">${esc(V(k))}</textarea>`;
 const chk=k=>`<input type="checkbox" ${V(k)?'checked':''} onchange="set('${k}',this.checked?1:0,1)">`;
 function syncKey(k,v){document.querySelectorAll('input[oninput^="set(\''+k+'\'"],input[onchange^="set(\''+k+'\'"]').forEach(e=>{if(e===document.activeElement)return;if(e.type==='checkbox')e.checked=!!+v;else if(e.value!=v)e.value=v??''})}
-function set(k,v,re){C().v[k]=v;save();if(re)calc();syncKey(k,v);if(k==='hp'||k==='mhp'||k==='name')cbSyncPC();
+/* regaining HP at 0 ends death saves (failures stay with the Wasteland option) */
+function dsUp(v,o){if(+o>0||!(+v.hp>0))return;[0,1,2].forEach(i=>{if(+v['ds'+i])v['ds'+i]=0;if(+v['df'+i]&&!sodPds())v['df'+i]=0;if(v===C().v){syncKey('ds'+i,v['ds'+i]||0);syncKey('df'+i,v['df'+i]||0)}})}
+function set(k,v,re){const o=C().v[k];C().v[k]=v;if(k==='hp')dsUp(C().v,o);save();if(re)calc();syncKey(k,v);if(k==='hp'||k==='mhp'||k==='name')cbSyncPC();
  {if(k=='hp'||k=='mhp'||k=='thp')hudR();if(/^s[te]\d$/.test(k))orbsR()}}
 function calc(){const c=C();abNote();spAutoZ();
 AB.forEach(a=>{$('m_'+a).textContent=sg(mod(a));const s=mod(a)+(V('sp_'+a)?pb():0);$('s_'+a).textContent=sg(s)});
@@ -2327,7 +2475,7 @@ let persShow=false,persId=null,spFil=null,spLv=null;
 const persBox=()=>`<div class="wide pers"><button type="button" class="ptog" id="ptog" aria-expanded="${persShow}" aria-controls="pbody" onclick="persTog()">${persShow?'Hide':'Show'} Personality &amp; Proficiencies</button><div class="box" id="pbody" ${persShow?'':'hidden'}><h3>Personality &amp; Proficiencies</h3>${tb('pers','Personality Traits')}${tb('ideals','Ideals')}${tb('bonds','Bonds')}${tb('flaws','Flaws')}${tb('prof','Other Proficiencies & Languages')}</div></div>`;
 function persTog(){persShow=!persShow;const b=$('pbody'),t=$('ptog');if(!b||!t)return;b.hidden=!persShow;t.setAttribute('aria-expanded',persShow);t.innerHTML=(persShow?'Hide':'Show')+' Personality &amp; Proficiencies';if(persShow)growAll()}
 function draw(){abMig();const c=C();if(persId!==c.id){persId=c.id;persShow=false;spFil=null;spLv=null}
-$('sel').innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${x.v.name||'Unnamed'}</option>`).join('');selDM();
+$('sel').innerHTML=S.chars.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${esc(x.v.name||'Unnamed')}</option>`).join('');selDM();
 
 $('p0').innerHTML=`<div class="box"><div class="f hdrf">${inp('name','Character Name')}${cbx('cls','Class','dl-cls')}${subBox()}<div class="cmb"><label>Level (1–99)</label>${cmbH('cmlvl',V('lvl',1),'lvl','Lv','inputmode="numeric" maxlength="2"')}</div><div class="cmb"><label>Background</label>${cmbH('cmbg',V('bg'),'bg','Pick or type…')}</div>${inp('pl','Player Name')}${cbx('race','Race','dl-rc')}${inp('al','Alignment')}</div>${mcBox()}</div><div class="dv"><svg class="art"><use href="#dr"/></svg></div>
 <div class="grid"><div class="box abbox"><h3>Abilities</h3><div class="ab abh" style="font-size:.7rem;font-family:Cinzel"><span style="width:42px"></span><span style="flex:1">Ability</span><span style="width:60px;text-align:center">Base</span><span style="width:46px;text-align:center">Final</span><span style="width:40px;text-align:center">Bonus</span></div>${AB.map(a=>`<div class="ab"><div class="mod" id="m_${a}"></div><div style="flex:1"><label>${AN[a]}</label><br><small id="rb_${a}" style="color:var(--gold)"></small></div>${abCell(a)}</div>`).join('')}
@@ -2365,7 +2513,7 @@ function hdSet(){const xe=$('hdx'),ye=$('hdy');let x=xe.value,y=ye.value;if(x||y
 function parseHD(raw,tot){raw=String(raw||'').trim();tot=String(tot||'').trim();let m=raw.match(/(\d+)\s*d\s*(\d+)/i);if(m)return m[1]+'d'+m[2];const n=parseInt(tot)||0;m=raw.match(/d\s*(\d+)/i);if(m)return(n||1)+'d'+m[1];const r=parseInt(raw);if(r&&n&&[4,6,8,10,12,20].includes(r))return n+'d'+r;if(r)return String(r);return n?String(n):''}
 function hp(d,amt){const c=C(),a=amt!==undefined?amt:(+$('hpa').value||0);let h=N('hp'),t=N('thp');
 if(d<0){const ab=Math.min(t,a);t-=ab;h=Math.max(0,h-(a-ab))}else h=Math.min(N('mhp')||h+a,h+a);
-c.v.hp=h;c.v.thp=t;save();draw();tab(0)}
+const o=c.v.hp;c.v.hp=h;c.v.thp=t;dsUp(c.v,o);save();draw();tab(0)}
 function sl(l,d){const c=C();c.v['se'+l]=Math.max(0,Math.min(N('st'+l),N('se'+l)+d));save();draw();tab(2)}
 function rest(){const c=C();c.v.res={};for(let l=1;l<=9;l++)c.v['se'+l]=0;c.v.hp=N('mhp');c.v.thp=0;[0,1,2].forEach(i=>{c.v['ds'+i]=0;c.v['df'+i]=0});save();draw()}
 function shortRest(){const v=C().v,df=bmResDefs(),nm=[];v.res=v.res||{};Object.values(df).forEach(d=>{if(d.rec==='short'){v.res[d.id]=d.max;nm.push(d.n)}});save();modal('<h3>Short Rest</h3><p>'+(nm.length?'Restored: '+nm.map(esc).join(', ')+'.':'No short-rest abilities to restore.')+'</p><p><button onclick="closeM()">OK</button></p>');battleDraw()}
@@ -2398,7 +2546,7 @@ function gmCopy(){const s=GM[0];GM.forEach((m,j)=>{if(j){m.mhp=s.mhp;m.hp=s.hp;m
 function addCb(){const n=$('cn').value.trim();if(!n)return;const x={n,t:$('ct').value,i:+$('ci').value||0};
 if(GRP)x.g=GM.map((m,j)=>{const o={n:n+' '+(j+1),hp:m.hp!==''?+m.hp:(m.mhp!==''?+m.mhp:''),mhp:m.mhp!==''?+m.mhp:''};if(m.ed)o.hl=false;return o});else{x.hp='';x.mhp=''}
 dmS().cb.push(x);['cn','ci'].forEach(id=>$(id).value='');GM=GM.map(()=>({hp:'',mhp:'',ed:false}));if(GRP)grpTog();cbSort()}
-function cbSort(){const d=dmS(),cur=d.cb[d.turn];d.cb.sort((a,b)=>b.i-a.i);if(cur)d.turn=Math.max(0,d.cb.indexOf(cur));save();cbDraw()}
+function cbSort(){const d=dmS(),cur=d.bs||d.rd>1||d.turn>0?d.cb[d.turn]:null;d.cb.sort((a,b)=>b.i-a.i);if(cur)d.turn=Math.max(0,d.cb.indexOf(cur));save();cbDraw()}
 function rdReset(){const s=dmS();if((+s.rd||1)>1&&!confirm('Reset to Round 1?'))return;s.rd=1;s.turn=0;save();cbDraw()}
 function turn(dir){if(rdLocked())return;const d=dmS(),n=d.cb.length;if(!n)return;d.turn+=dir;if(d.turn>=n){d.turn=0;d.rd++}if(d.turn<0){d.turn=n-1;d.rd=Math.max(1,d.rd-1)}save();cbDraw()}
 function endCb(){const d=dmS();if(cfm('End combat and clear the tracker?',()=>endCb(),'End')){d.cb=[];d.rd=1;d.turn=0;d.ask=0;d.bs=0;save();cbDraw()}}
@@ -2406,7 +2554,7 @@ function endCb(){const d=dmS();if(cfm('End combat and clear the tracker?',()=>en
 const chOf=id=>S.chars.find(c=>c.id==id);
 const chIni=ch=>{const v=ch.v;return v.iniO!==undefined&&v.iniO!==''?(+v.iniO||0):Math.floor(((+v.dex||10)-10)/2)};
 function cbPull(x){if(!x.pc)return;const ch=chOf(x.pc);if(!ch){delete x.pc;return}const h=ch.v.hp,m=ch.v.mhp;x.n=ch.v.name||'Unnamed';x.hp=h===undefined||h===''?'':+h;x.mhp=m===undefined||m===''?'':+m;x.hl=false}
-function pcPush(id,k,val){const ch=chOf(id);if(!ch)return;ch.v[k]=val;save();if(id==S.cur)syncKey(k,val)}
+function pcPush(id,k,val){const ch=chOf(id);if(!ch)return;const o=ch.v[k];ch.v[k]=val;if(k==='hp')dsUp(ch.v,o);save();if(id==S.cur)syncKey(k,val)}
 function cbSyncPC(){const d=dmS();let any=false;d.cb.forEach((x,i)=>{if(!x.pc)return;any=true;cbPull(x);const h=$('cbh'+i+'_-1'),m=$('cbm'+i+'_-1'),n=$('cbn'+i);if(h)h.value=x.hp;if(m)m.value=x.mhp;if(n)n.value=x.n;cbMeta(i,-1)});if(any)dmTabsDraw()}
 function dmTab(id){if(id!==S.cur){S.cur=id;save();draw()}else dmTabsDraw()}
 function dmTabsDraw(){if(dmS().on&&dmTab0()=='party')dmToolsDraw()}
@@ -2416,7 +2564,8 @@ return `<div class="pcc"><div class="pch"><b>${esc(v.name||'Unnamed')}</b><span>
 <div class="row">${inI?`<span>✓ In initiative — HP stays in sync with the sheet</span><button class="x" onclick="dmRemPC('${ch.id}')">Remove from initiative</button>`:`<span class="pcl">Init</span><input id="pci" class="nm" type="number" value="${chIni(ch)}" title="Initiative"><button onclick="dmAddPC('${ch.id}')">Add to Initiative</button>`}</div></div>`};
 function dmPcSet(id,k,v){pcPush(id,k,v===''?'':+v);cbSyncPC();dmTabsDraw()}
 function dmAddPC(id){const ch=chOf(id),d=dmS();if(!ch||d.cb.some(x=>x.pc==id))return;const e=$('pci'),ini=e&&e.value!==''?+e.value:chIni(ch),x={n:'',t:'PC',i:ini,pc:id};cbPull(x);d.cb.push(x);cbSort()}
-function dmRemPC(id){const d=dmS();d.cb=d.cb.filter(x=>x.pc!=id);if(d.turn>=d.cb.length)d.turn=0;save();cbDraw()}
+function cbCut(i){const d=dmS();d.cb.splice(i,1);if(i<d.turn)d.turn--;if(d.turn>=d.cb.length)d.turn=0}
+function dmRemPC(id){const d=dmS();for(let i=d.cb.length-1;i>=0;i--)if(d.cb[i].pc==id)cbCut(i);save();cbDraw()}
 /* ---- HP tracking ---- */
 const cbT=(i,j)=>j<0?dmS().cb[i]:dmS().cb[i].g[j];
 const cbPct=t=>(+t.mhp>0&&t.hp!==''&&t.hp!=null)?Math.max(0,Math.min(100,(+t.hp/+t.mhp)*100)):0;
@@ -2428,8 +2577,8 @@ function cbCur(i,j,v){const t=cbT(i,j);t.hp=v===''?'':+v;t.hl=false;save();if(j<
 function cbFix(i,j){const t=cbT(i,j);if(t.hp!==''&&+t.hp<0){t.hp=0;const e=$('cbh'+i+'_'+j);if(e)e.value=0;save();if(j<0&&t.pc)pcPush(t.pc,'hp',0);cbMeta(i,j)}}
 function cbMN(i,j,v){cbT(i,j).n=v;save()}
 function cbAddMem(i){const x=dmS().cb[i],l=x.g[x.g.length-1]||{};x.g.push({n:x.n+' '+(x.g.length+1),hp:l.mhp??'',mhp:l.mhp??''});save();cbDraw()}
-function cbDelMem(i,j){const d=dmS(),x=d.cb[i];x.g.splice(j,1);if(!x.g.length){d.cb.splice(i,1);if(d.turn>=d.cb.length)d.turn=0}save();cbDraw()}
-function cbDel(i){const d=dmS();d.cb.splice(i,1);if(d.turn>=d.cb.length)d.turn=0;save();cbDraw()}
+function cbDelMem(i,j){const d=dmS(),x=d.cb[i];x.g.splice(j,1);if(!x.g.length)cbCut(i);save();cbDraw()}
+function cbDel(i){cbCut(i);save();cbDraw()}
 function cbDraw(){const d=dmS();dmApply();bmApply();d.cb.forEach(cbPull);$('rdn').textContent=d.rd;
 const hpB=(i,j,t)=>`<span class="hpb2"><input class="hpn" type="number" id="cbh${i}_${j}" value="${t.hp??''}" placeholder="HP" title="Current HP" oninput="cbCur(${i},${j},this.value)" onchange="cbFix(${i},${j})"><span>/</span><input class="hpn" type="number" min="0" id="cbm${i}_${j}" value="${t.mhp??''}" placeholder="Max" title="Max HP — Current HP fills in automatically until you edit it" oninput="cbMax(${i},${j},this.value)"></span>`;
 const bar=(i,j,t)=>`<div class="hpbar"><i id="cbb${i}_${j}" class="${cbPct(t)<=25?'lo':''}" style="width:${cbPct(t)}%"></i></div>`;
@@ -2453,9 +2602,9 @@ const bmRe=p=>new RegExp('(^|[^a-z])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').re
 const bmTest=(p,blob)=>bmRe(p).test(blob);
 const bmHas=(list,blob)=>list.filter(f=>bmTest(f[0],blob));
 function bmSpells(){const c=C(),any=c.spells.some(s=>s.p);return c.spells.filter(s=>s.n&&(!any||+s.l===0||s.p))}
-function bmMove(){const v=C().v,spd=String(v.spd||''),lv=+v.lvl||1,cls=String(v.cls||''),walk=parseInt(spd)||0,mods=[];
- if(cls=='Barbarian'&&lv>=5)mods.push([10,'Fast Movement']);
- if(cls=='Monk'&&lv>=2)mods.push([lv<6?10:lv<10?15:lv<14?20:lv<18?25:30,'Unarmored Movement']);
+function bmMove(){const v=C().v,spd=String(v.spd||''),lc=mcLv(),lv=lc.Monk||0,walk=parseInt(spd)||0,mods=[];
+ if(lc.Barbarian>=5)mods.push([10,'Fast Movement']);
+ if(lv>=2)mods.push([lv<6?10:lv<10?15:lv<14?20:lv<18?25:30,'Unarmored Movement']);
  return{walk,tot:walk+mods.reduce((a,x)=>a+x[0],0),mods,spd}}
 const bmRow=(n,d,cnt)=>`<div class="brow bnote"><span class="bn">${n}</span><span class="bd">${d}${cnt?`<span class="rcw">${cnt}</span>`:''}</span></div>`;
 /* ===== v24: combat features in Battle Mode (Sneak Attack, subclass features, fighting styles, feats) ===== */
@@ -2531,13 +2680,13 @@ function bmCFs(){const v=C().v,L=Math.max(1,+v.lvl||1),cls=bmCls(),blob=bmBlob()
   let x='';try{x=f.ex?f.ex(Lc,ka||cls,blob):''}catch(e){}
   out.push(Object.assign({},f,{x}))});
  return out.map((f,i)=>[f,i]).sort((a,b)=>(b[0].hl?1:0)-(a[0].hl?1:0)||a[1]-b[1]).map(a=>a[0])}
-const bmCFRows=tab=>bmCFs().filter(f=>f.tab===tab&&bmNew(f.n)).map(f=>{const r=bmRow(esc(f.n)+'<small>'+esc(f.k)+'</small>',(f.x?'<b class="bx">'+esc(f.x)+'</b> — ':'')+esc(f.d),f.res?bmCnt(f.res):'');return f.hl?r.replace('class="brow bnote"','class="brow bnote bhl"'):r}).join('');
+const bmCFRows=tab=>bmCFs().filter(f=>f.tab===tab&&bmNew(f.n)).map(f=>{const r=bmRow(esc(f.n)+'<small>'+esc(f.k)+'</small>',(f.x?'<b class="bx">'+esc(f.x)+'</b> — ':'')+esc(f.d)+g81SmB(f),f.res?bmCnt(f.res):'');return f.hl?r.replace('class="brow bnote"','class="brow bnote bhl"'):r}).join('');
 /* resource pools (X/Y) */
 const BM_RES=[
  {id:'loh',p:'lay on hands',n:'Lay on Hands',cls:'Paladin',max:L=>5*L,rec:'long',step:5,unit:'HP pool'},
  {id:'rage',p:'rage',n:'Rage',cls:'Barbarian',max:L=>L<3?2:L<6?3:L<12?4:L<17?5:L<20?6:0,rec:'long',unit:'rages'},
  {id:'bi',p:'bardic inspiration',n:'Bardic Inspiration',cls:'Bard',max:()=>Math.max(1,mod('cha')),rec:L=>L>=5?'short':'long',unit:'dice'},
- {id:'cd',p:'channel divinity',n:'Channel Divinity',max:(L,c)=>c=='Cleric'?(L<6?1:L<18?2:3):c=='Paladin'?1:0,rec:'short',unit:'uses'},
+ {id:'cd',p:'channel divinity',n:'Channel Divinity',max:()=>{const m=mcLv(),k=m.Cleric||0;return k>=2?(k<6?1:k<18?2:3):m.Paladin>=3?1:0},rec:'short',unit:'uses'},
  {id:'sw',p:'second wind',n:'Second Wind',cls:'Fighter',max:()=>1,rec:'short',unit:'use'},
  {id:'as',p:'action surge',n:'Action Surge',cls:'Fighter',max:L=>L<17?1:2,rec:'short',unit:'uses'},
  {id:'ind',p:'indomitable',n:'Indomitable',cls:'Fighter',max:L=>L<13?1:L<17?2:3,rec:'long',unit:'uses'},
@@ -2557,8 +2706,8 @@ const BM_RES=[
  {id:'hx',p:"hexblade's curse",alt:'hexblade',n:"Hexblade's Curse",cls:'Warlock',max:()=>1,rec:'short',unit:'use'},
  {id:'hr',p:'infernal legacy',n:'Hellish Rebuke',min:3,max:()=>1,rec:'long',unit:'use'},
  {id:'dk',p:'infernal legacy',n:'Darkness',min:5,max:()=>1,rec:'long',unit:'use'}];
-function bmResDefs(){const v=C().v,L=+v.lvl||1,cls=bmCls()||String(v.cls||''),blob=bmBlob(),out={};
- const CLV=mcLv();BM_RES.forEach(d=>{const Lc=d.cls?CLV[d.cls]:L;if(d.cls&&!Lc)return;if(d.min&&Lc<d.min)return;if(!bmTest(d.p,blob)&&!(d.alt&&bmTest(d.alt,blob)))return;const max=d.max(Lc,d.cls||cls);if(!(max>0))return;out[d.id]=Object.assign({},d,{max,rec:typeof d.rec=='function'?d.rec(L):d.rec})});return out}
+function bmResDefs(){const v=C().v,L=mcTot(),cls=bmCls()||String(v.cls||''),blob=bmBlob(),out={};
+ const CLV=mcLv();BM_RES.forEach(d=>{const Lc=d.cls?CLV[d.cls]:L;if(d.cls&&!Lc)return;if(d.min&&Lc<d.min)return;if(!bmTest(d.p,blob)&&!(d.alt&&bmTest(d.alt,blob)))return;const max=d.max(Lc,d.cls||cls);if(!(max>0))return;out[d.id]=Object.assign({},d,{max,rec:typeof d.rec=='function'?d.rec(Lc):d.rec})});return out}
 const bmResCur=d=>{const r=C().v.res||{};return r[d.id]===undefined?d.max:Math.max(0,Math.min(d.max,+r[d.id]||0))};
 function bmCnt(id){const d=bmResDefs()[id];if(!d)return'';const st=d.step||1;
  return `<span class="rcnt" data-id="${id}"><button type="button" class="sm" aria-label="Spend ${st} of ${esc(d.n)}" onclick="bmRes('${id}',-${st})">−${st>1?st:''}</button><input class="rcn" type="number" min="0" max="${d.max}" value="${bmResCur(d)}" aria-label="${esc(d.n)} remaining" onchange="bmResSet('${id}',this.value)"><span class="rtot">/ ${d.max}</span><button type="button" class="sm" aria-label="Recover ${st} of ${esc(d.n)}" onclick="bmRes('${id}',${st})">+${st>1?st:''}</button><small>${esc(d.unit)} · ${d.rec==='manual'?'reload by hand':d.rec+' rest'}</small></span>`}
@@ -2570,7 +2719,7 @@ function bmShort(){const v=C().v,df=bmResDefs();v.res=v.res||{};Object.values(df
 function bmLong(){rest()}
 /* racial traits */
 const BM_RT={'relentless endurance':['def','re'],'damage resistance':['def'],'dwarven resilience':['def'],'fey ancestry':['def'],'gnome cunning':['def'],'brave':['def'],'hellish resistance':['def'],'celestial resistance':['def'],'lucky':['def'],"stone's endurance":['rea','se'],'infernal legacy':['special'],'breath weapon':['act','bw'],'healing hands':['act','hh'],'savage attacks':['act'],'fury of the small':['act','fs'],"cat's claws":['act'],'nimble escape':['bon'],'adrenaline rush':['bon','ar'],'feline agility':['mov'],'halfling nimbleness':['mov'],'speed not reduced by heavy armor':['mov']};
-function bmRace(){const v=C().v,r=raceOf(v);if(!r)return[];const L=+v.lvl||1,out=[];
+function bmRace(){const v=C().v,r=raceOf(v);if(!r)return[];const L=mcTot(),out=[];
  r[2].split(';').forEach(t=>{t=t.trim();if(!t)return;const name=t.replace(/\s*\(.*$/,'').split(':')[0].trim(),k=name.toLowerCase().replace(/’/g,"'"),m=BM_RT[k];if(!m)return;
   const det=(t.match(/\((.*)\)/)||[])[1]||'',desc=FD[name.toLowerCase()]||FD[name.toLowerCase().replace(/’/g,"'")]||det;let ex='';
   if(k=='breath weapon')ex=(L<6?2:L<11?3:L<16?4:5)+'d6 · save DC '+(8+mod('con')+pb());
@@ -2590,14 +2739,14 @@ function bmAttack(c){const b=pb()+mod(V('sab','int')),dc=8+b,mv=bmMove(),t=mv.to
  const cell=(l,x)=>`<span data-l="${l}">${x}</span>`,dm=(x,y)=>+x>0?esc(x+(y||'d6')):'—';
  let wr='',sr='',notes='';bmSeen=new Set();const ra=bmRaceRows('act'),cfa=bmCFRows('act'),rb=bmRaceRows('bon'),cb=bmCFRows('bon');
  c.atk.forEach(a=>{wr+=`<div class="brow"><span class="bn">${esc(a.n||'Attack')}</span>${cell('Attack',esc(a.b||'—'))}${cell('Damage',+a.x>0?esc(dcTxt(a.x,a.y,a.m)):(+a.m?sg(+a.m):'—'))}${cell('Type',+a.x>0&&a.k?esc(a.k):'—')}${cell('Save / DC','—')}</div>`});
- bmSpells().filter(s=>spKind(s)=='action'&&bmNew(s.n)).forEach(s=>{const x=+s.x>0,atk=spCat(s)=='dmg'&&!s.sv,z=spZ(s);if(!x){sr+=bmSpD(s,'Spell');return}sr+=`<div class="brow"><span class="bn">${esc(s.n)}<small>${+s.l>0?'Spell · Lv '+s.l:'Cantrip'}</small></span>${cell('Attack',atk?sg(b):'—')}${cell('Damage',x?esc(dcTxt(s.x,s.y,z)):'—')}${cell('Type',x&&s.k&&s.k!=TY[0]?esc(s.k):'—')}${cell('Save / DC',s.sv?AN[s.sv].slice(0,3).toUpperCase()+' '+dc:'—')}</div>`});
+ bmSpells().filter(s=>spKind(s)=='action'&&bmNew(s.n)).forEach(s=>{const x=+s.x>0,atk=spCat(s)=='dmg'&&!s.sv,z=spZ(s);if(!x){sr+=bmSpD(s,'Spell');return}sr+=`<div class="brow"><span class="bn">${esc(s.n)}<small>${+s.l>0?'Spell · Lv '+s.l:'Cantrip'}</small></span>${cell('Attack',atk?sg(b):'—')}${cell('Damage',x?esc(dcTxt(s.x,s.y,z)):'—')}${cell('Type',x&&s.k&&s.k!=TY[0]?esc(s.k):'—')}${cell('Save / DC',s.sv?AN[s.sv].slice(0,3).toUpperCase()+' '+dc:'—')}${g79Btn(s)}</div>`});
  bmHas(BM_ACT,bmBlob()).forEach(f=>{if(bmNew(f[1]))notes+=bmRow(f[1],f[2],bmCntP(f[0]))});
- (c.items||[]).filter(it=>it.n&&/potion|elixir|scroll|antitoxin|acid|holy water|alchemist|oil|wand|rod|staff|bomb|dust|healer/i.test(it.n)).forEach(it=>{notes+=bmRow('Use: '+esc(it.n)+(+it.q>1?' ×'+it.q:''),esc(it.d||'Use an object (action)'))});
+ (c.items||[]).filter(it=>it.n&&/potion|elixir|scroll|antitoxin|acid|holy water|alchemist|oil|wand|rod|staff|bomb|dust|healer/i.test(it.n)&&g79ItQ(it)>0).forEach(it=>{notes+=bmRow('Use: '+esc(it.n)+(+it.q>1?' ×'+it.q:''),esc(it.d||'Use an object (action)')+g79UseB(it))});
  const grp=(t,x)=>x?`<div class="bsub">${t}</div>${x}`:'';
  h+=`<div class="box bsec"><h3>2 · Actions</h3><div class="bgrid act"><div class="bhdr"><span>Name</span><span>Attack</span><span>Damage</span><span>Type</span><span>DC</span></div>${grp('Weapons',wr)}${grp('Combat Features',cfa)}${grp('Spells',sr)}${grp('Racial Traits',ra)}${grp('Features &amp; Items',notes)}${(wr||sr||notes||cfa||ra)?'':'<div class="empty">No weapon or action-spell attacks yet — add them on the normal sheet (turn Battle Mode off).</div>'}</div><div class="bhint">Anyone can also: Attack · Cast a Spell · Dash · Disengage · Dodge · Help · Hide · Ready · Search · Use an Object</div></div>`;
  /* bonus actions */
  let bo='';bmHas(BM_BON,bmBlob()).forEach(f=>{if(bmNew(f[1]))bo+=bmRow(f[1],f[2],bmCntP(f[0]))});
- bmSpells().filter(s=>spKind(s)=='bonus'&&bmNew(s.n)).forEach(s=>{const x=+s.x>0;if(!x){bo+=bmSpD(s,'Bonus action');return}bo+=bmRow(esc(s.n)+' <small>'+(+s.l>0?'Lv '+s.l:'Cantrip')+'</small>','Bonus action spell'+(x?' · '+esc(s.x+(s.y||'d6'))+(s.k&&s.k!=TY[0]?' '+esc(s.k):''):'')+(s.sv?' · '+AN[s.sv].slice(0,3).toUpperCase()+' Save DC '+dc:''))});
+ bmSpells().filter(s=>spKind(s)=='bonus'&&bmNew(s.n)).forEach(s=>{const x=+s.x>0;if(!x){bo+=bmSpD(s,'Bonus action');return}bo+=bmRow(esc(s.n)+' <small>'+(+s.l>0?'Lv '+s.l:'Cantrip')+'</small>','Bonus action spell'+(x?' · '+esc(s.x+(s.y||'d6'))+(s.k&&s.k!=TY[0]?' '+esc(s.k):''):'')+(s.sv?' · '+AN[s.sv].slice(0,3).toUpperCase()+' Save DC '+dc:'')+g79Btn(s))});
  h+=`<div class="box bsec"><h3>3 · Bonus Actions</h3><div class="bgrid">${(bo+cb+rb)||'<div class="empty">No bonus actions found for this character yet.</div>'}</div><div class="bhint">Anyone can also: Off-hand attack when wielding a second light weapon.</div></div>`;
  return h}
 function bmDefense(c){const v=c.v;bmSeen=new Set();
@@ -2608,7 +2757,7 @@ function bmDefense(c){const v=c.v;bmSeen=new Set();
  {if(cd)h+=`<div class="box bsec"><h3>Combat Features</h3><div class="bgrid">${cd}</div></div>`}
  let re=bmRow('Opportunity Attack','When a hostile creature you can see leaves your reach, make one melee attack against it')+bmRow('Readied action','Take the action you readied when its trigger occurs');
  bmHas(BM_REA,bmBlob()).forEach(f=>{if(bmNew(f[1]))re+=bmRow(f[1],f[2])});re+=cr+rr;
- bmSpells().filter(s=>spKind(s)=='reaction'&&bmNew(s.n)).forEach(s=>{re+=+s.x>0?bmRow(esc(s.n)+' <small>'+(+s.l>0?'Lv '+s.l:'Cantrip')+'</small>','Reaction spell'):bmSpD(s,'Reaction')});
+ bmSpells().filter(s=>spKind(s)=='reaction'&&bmNew(s.n)).forEach(s=>{re+=+s.x>0?bmRow(esc(s.n)+' <small>'+(+s.l>0?'Lv '+s.l:'Cantrip')+'</small>','Reaction spell'+g79Btn(s)):bmSpD(s,'Reaction')});
  h+=`<div class="box bsec"><h3>Reactions</h3><div class="bgrid">${re}</div></div>`;
  return h}
 function bmTab(t){dmS().bt=t;save();battleDraw()}
@@ -3011,9 +3160,15 @@ if(ck){const mp={};CF[ck].split(';').forEach(e=>{const i=e.indexOf(':');mp[e.sli
 o.push(`══ ${ck.toUpperCase()} · LEVEL ${l} ══`);Object.keys(mp).map(Number).filter(n=>n<=L).sort((a,b)=>a-b).forEach(n=>o.push(`Lv ${n}: ${f(mp[n].join(' • '))}`))}
 if(ri){if(o.length)o.push('');o.push(`══ ${ri[0].toUpperCase()} ══`,'Speed '+ri[1]);ri[2].split(';').forEach(t=>o.push('• '+f(t.trim())))}
 return o.join('\n')}
+/* class saves are set when the class changes; saves ticked by hand stay. Diamond Soul (Monk 14) and Slippery Mind (Rogue 15) are added */
+function svAuto(v,ck,sv){const base=AB.filter(a=>sv.includes(a)),on=a=>!!+v['sp_'+a];
+if(v._svck!==ck){if(v._svck!==undefined||!base.every(on)){AB.forEach(a=>v['sp_'+a]=base.includes(a)?1:0);v._svx=''}v._svck=ck}
+const m=mcLv(),want=m.Monk>=14?AB:m.Rogue>=15?['wis']:[];let had=String(v._svx||'').split(' ').filter(Boolean);
+had.forEach(a=>{if(!want.includes(a))v['sp_'+a]=0});had=had.filter(a=>want.includes(a));
+want.forEach(a=>{if(!on(a)&&!had.includes(a)&&!base.includes(a)){v['sp_'+a]=1;had.push(a)}});if(had.length||v._svx)v._svx=had.join(' ')}
 function autoFill(){const c=C(),v=c.v,l=Math.max(1,Math.min(99,+v.lvl||1)),cn=(v.cls||'').toLowerCase().trim(),ck=Object.keys(CI).find(k=>k.toLowerCase()==cn)||Object.keys(CI).find(k=>cn&&cn.includes(k.toLowerCase())),rn=(v.race||'').toLowerCase().trim(),ri=RC.filter(r=>rn&&rn.includes(r[0].toLowerCase())).sort((a,b)=>b[0].length-a[0].length)[0];
 v.lvl=l;v.pb=2+Math.floor((Math.min(l,20)-1)/4);
-if(ck){const[d,sv,cs,ab]=CI[ck];v.hd=l+'d'+d;AB.forEach(a=>v['sp_'+a]=sv.includes(a)?1:0);
+if(ck){const[d,sv,cs,ab]=CI[ck];v.hd=l+'d'+d;svAuto(v,ck,sv);
 if(cs!='-'){slotsFor(cs,l).forEach((n,i)=>{v['st'+(i+1)]=n;v['se'+(i+1)]=Math.min(+v['se'+(i+1)]||0,n)});v.sab=ab;v.scls=ck}}
 if(ri)v.spd=ri[1];applyRace(v);
 if(ck||ri)v.auto=featText(ck,ri,l);
@@ -3234,6 +3389,7 @@ put('addf',tx(['feattraits','additionalfeaturestraits','additionalfeatures']));p
 put('scls',tx(['spellcastingclass','spellcastingclass2'],['spellcastingclass'],1));
 const cl=tx(['classlevel','classandlevel','class','classlevels','classlvl'],['classlevel','classandlevel']),cm=cl.match(/^(.*?)[\s,]*(\d+)\b[\s,\/-]*(.*)$/),lf=num(tx(['level','charlevel','totallevel','characterlevel'],[],1));
 let subc='';if(cm){let cn=cm[1].trim(),sb=cm[3].trim();if(/^(level|lvl)$/i.test(cn)){cn=sb;sb=''}v.cls=cn;v.lvl=+cm[2];if(sb&&!/\d/.test(sb))subc=sb}else{v.cls=cl;v.lvl=lf||1}v.lvl=Math.max(1,Math.min(99,v.lvl||1));
+{const M=g81Cls(cl);if(M){v.cls=M[0].c;v.lvl=M[0].l;subc=M[0].sub;if(M.length>1)v.mc=M.slice(1).map(x=>Object.assign({c:x.c,l:x.l,sub:x.sub},x.sub?{subImp:1}:{}))}}
 if(subc){v.sub=subc;v.subImp=1}
 const nm=t=>String(t).toLowerCase().replace(/[^a-z]/g,''),canon=(list,t)=>{const x=nm(t);if(!x)return t;return list.find(o=>nm(o)==x)||list.find(o=>x.includes(nm(o)))||t};
 v.cls=canon(Object.keys(CI),v.cls||'');v.race=canon(RC.map(r=>r[0]).concat(DB.rc),v.race||'');
@@ -3260,8 +3416,8 @@ PM.s.forEach((names,L)=>names.forEach((nme,i)=>{const f=FL.find(x=>x.k==norm(nme
 FL.filter(x=>!used.has(x)&&x.t&&x.t.trim()&&/^spells?\d*[a-z]*\d*$/.test(x.k)&&!/(class|ability|dc|atk|attack|bonus|slots|total|remain|expend|prepared)/.test(x.k)).forEach(x=>add(x.t.trim(),null,null));
 c.spells=spl;c.inv=[];
 if(miss.length)console.warn('PDF import: fields not found in this PDF:',[...new Set(miss)]);
-impPlace(c);const impSpd=v.spd,impIni=num(tx(['initiative','init'],[],1));save();autoFill();{const cv=C().v;if(impSpd)cv.spd=impSpd;if(impIni!==null&&impIni!==Math.floor(((+cv.dex||10)-10)/2))cv.iniO=impIni;save();draw()}
-modal(`<h3>PDF imported</h3><p>“${esc(v.name||'Character')}” was loaded — Class: <b>${esc(v.cls||'—')}</b>, Race: <b>${esc(v.race||'—')}</b>, Level: <b>${v.lvl}</b>${spl.length?', '+spl.length+' spells':''}.</p><button onclick="closeM()">OK</button>`)}
+impPlace(c);const impSpd=v.spd,impIni=num(tx(['initiative','init'],[],1)),impSe=[1,2,3,4,5,6,7,8,9].map(l=>+v['se'+l]||0);save();autoFill();{const cv=C().v;impSe.forEach((n,i)=>{cv['se'+(i+1)]=Math.min(n,+cv['st'+(i+1)]||0)});if(impSpd)cv.spd=impSpd;if(impIni!==null&&impIni!==Math.floor(((+cv.dex||10)-10)/2))cv.iniO=impIni;save();draw()}
+modal(`<h3>PDF imported</h3><p>“${esc(v.name||'Character')}” was loaded — Class: <b>${esc(v.cls||'—')}</b>, Race: <b>${esc(v.race||'—')}</b>, Level: <b>${v.lvl}</b>${(v.mc||[]).filter(m=>m.c).map(m=>' + '+esc(m.c)+' <b>'+m.l+'</b>').join('')}${spl.length?', '+spl.length+' spells':''}.</p><button onclick="closeM()">OK</button>`)}
 function flatFromItems(items){const FL=[],ents=WG.map(g=>({g,k:norm(g[0]),full:norm(g[0]),its:[]}));
 items.forEach(it=>{let b=null,ba=1e9;ents.forEach(e=>{const g=e.g;if(g[2]===it.p&&it.x>=g[3]-2&&it.x<=g[5]+2&&it.y>=g[4]-2&&it.y<=g[6]+2){const a=(g[5]-g[3])*(g[6]-g[4]);if(a<ba){ba=a;b=e}}});if(b)b.its.push(it)});
 ents.forEach(e=>{const g=e.g;if(g[1]=='B'&&/^checkbox/.test(e.k)){FL.push({k:e.k,full:e.full,c:e.its.some(i=>/[●•✓✔■xX]/.test(i.s))});return}
@@ -3315,7 +3471,7 @@ function spAuto(i){const s=C().spells[i];delete s.mo;s.m=0;save();updSp(i);rende
 const spCard=(s,i)=>{const cat=spCat(s),dice=+s.x>0;
 return `<div class="spc c-${cat}" id="spc${i}"><div class="r1"><select class="lv" title="Spell level" onchange="sp(${i},'l',this.value,1);rowsDraw()">${[0,1,2,3,4,5,6,7,8,9,10].map(l=>`<option value="${l}" ${s.l==l?'selected':''}>${l?'Level '+l:'Cantrip / 0'}</option>`).join('')}</select><input class="nmI" list="dls${i}" value="${esc(s.n)}" placeholder="Spell name (pick or type)" oninput="sp(${i},'n',this.value)" onchange="spPick(${i},this.value)"><datalist id="dls${i}">${spOpts(s)}</datalist><label class="pp" title="Prepared">Prep <input type="checkbox" ${s.p?'checked':''} onchange="sp(${i},'p',this.checked)"></label><button class="sm" title="Spell info and description" onclick="spInfo(${i})">ℹ</button><button class="sm x" title="Remove spell" onclick="C().spells.splice(${i},1);save();rowsDraw()">×</button></div>
 <div class="r2"><div class="dmg ${dice?'':'dim'}" title="Dice formula: X d Y + Z"><input class="nm" type="number" min="0" value="${s.x||''}" placeholder="–" oninput="sp(${i},'x',this.value,1)"><select onchange="sp(${i},'y',this.value)">${op(DT,s.y||'d6')}</select><span>+</span><input class="nm zin" data-i="${i}" type="number" value="${dice?spZ(s):''}" placeholder="Z" title="Bonus Z: filled in from your spellcasting modifier; type to override" oninput="sp(${i},'m',this.value,1)"><button class="sm" title="Reset the bonus to automatic" onclick="spAuto(${i})">↺</button><select onchange="sp(${i},'k',this.value)">${op(TY,s.k||TY[0])}</select></div><select class="sv" title="Saving throw" onchange="sp(${i},'sv',this.value)"><option value="">Save: none</option>${AB.map(a=>`<option value="${a}" ${s.sv==a?'selected':''}>Save: ${AN[a]}</option>`).join('')}</select><select class="ct" title="Spell type (colour)" onchange="sp(${i},'cat',this.value)">${[['auto','Type: auto'],['dmg','Attack / Damage'],['heal','Healing'],['sum','Summoning'],['oth','Utility / Other']].map(x=>`<option value="${x[0]}" ${(s.cat||'auto')==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
-<div class="r3"><span class="bdg" id="spb${i}">${CATN[cat]}</span><b class="fm" id="spf${i}">${spFmt(s)}</b></div>
+<div class="r3"><span class="bdg" id="spb${i}">${CATN[cat]}</span><b class="fm" id="spf${i}">${spFmt(s)}</b>${s.n?g79Btn(s):''}</div>
 <textarea class="nt" placeholder="Notes: casting time, range, effects, duration…" oninput="sp(${i},'t',this.value)">${esc(s.t)}</textarea></div>`};
 
 /* ===== v28: Sands of Doom (desert spells, Pact of Bone and Bellow feats, backgrounds, Grimfire Pistol, optional Wasteland rules) + Monster Classes (Earth Elemental, Gnoll, Troll) ===== */
@@ -3588,7 +3744,7 @@ BM_RES.push({id:'eeb',p:'elemental barrier',n:'Elemental Barrier',cls:'Earth Ele
 {id:'gf',p:'grimfire pistol',n:'Grimfire Pistol',max:()=>1,rec:'manual',unit:'shot loaded'});
 
 /* Earth Magic (and Warlock pact slots) come back on a short rest */
-const _shortRest=shortRest;shortRest=function(){const v=C().v,ck=bmCls(),t=ck&&CI[ck]?CI[ck][2]:'',re=(t==='ee'||t==='pact')&&[1,2,3,4,5,6,7,8,9].some(l=>+v['se'+l]>0);if(re){for(let l=1;l<=9;l++)v['se'+l]=0;save();draw()}_shortRest();if(re){const p=document.querySelector('#mdl p');if(p)p.textContent=/^No short-rest/.test(p.textContent)?'Restored: spell slots.':p.textContent.replace(/\.$/,', spell slots.')}};
+const _shortRest=shortRest;shortRest=function(){const v=C().v,sc=slotsCalc(),all=sc&&!sc.norm.some(Boolean);let re=false;if(sc&&(sc.hasPact||sc.hasEE)){for(let l=1;l<=9;l++){const u=+v['se'+l]||0,k=all?0:sc.pact[l-1]?Math.min(u,Math.max(0,(+v['st'+l]||0)-sc.pact[l-1])):u;if(k<u){v['se'+l]=k;re=true}}}if(re){save();draw()}_shortRest();if(re){const p=document.querySelector('#mdl p');if(p)p.textContent=/^No short-rest/.test(p.textContent)?'Restored: spell slots.':p.textContent.replace(/\.$/,', spell slots.')}};
 
 /* --- Optional Wasteland rules (off by default) --- */
 const sodS=()=>{if(!S.sod||typeof S.sod!=='object')S.sod={ws:0,pds:0};return S.sod};
@@ -4066,12 +4222,12 @@ function adSum(){const v=Math.max(0,+($('adv')||{}).value||0),L=adList(),pick=L.
  b.disabled=!v||!pick.length;b.textContent=!pick.length?'Apply':`Apply to ${pick.length}: `+[...new Set(pick.map(([e,k])=>amt(k)))].join(' / ')}
 function adApply(){const v=Math.max(0,+($('adv')||{}).value||0),L=adList(),k0=($('adk')||{}).value||'',undo=[],names=[];if(!v)return;
  L.forEach((e,k)=>{if(!($('adc'+k)||{}).checked)return;const s=adSel[k]||'1',a=adMode!='dmg'?v:s=='1'?v:s=='h'?Math.floor(v/2):0;const t=e.t;
-  if(e.pc){const ch=chOf(e.pc);if(!ch)return;const w=ch.v;undo.push({pc:e.pc,hp:w.hp,thp:w.thp});let hp=+w.hp||0,th=+w.thp||0;if(adMode=='dmg'){const ab=Math.min(th,a);th-=ab;hp=Math.max(0,hp-(a-ab))}else hp=Math.min(+w.mhp||hp+a,hp+a);w.hp=hp;w.thp=th;t.hp=hp}
-  else{undo.push({i:e.i,j:e.j,hp:t.hp});const hp=t.hp===''||t.hp==null?(+t.mhp||0):+t.hp;t.hp=adMode=='dmg'?Math.max(0,hp-a):Math.min(+t.mhp||hp+a,hp+a);t.hl=false}
+  if(e.pc){const ch=chOf(e.pc);if(!ch)return;const w=ch.v;const sv={};['ds0','ds1','ds2','df0','df1','df2'].forEach(k=>sv[k]=w[k]||0);undo.push({pc:e.pc,hp:w.hp,thp:w.thp,sv});const o=w.hp;let hp=+w.hp||0,th=+w.thp||0;if(adMode=='dmg'){const ab=Math.min(th,a);th-=ab;hp=Math.max(0,hp-(a-ab))}else hp=Math.min(+w.mhp||hp+a,hp+a);w.hp=hp;w.thp=th;dsUp(w,o);t.hp=hp}
+  else{undo.push({t,hp:t.hp});const hp=t.hp===''||t.hp==null?(+t.mhp||0):+t.hp;t.hp=adMode=='dmg'?Math.max(0,hp-a):Math.min(+t.mhp||hp+a,hp+a);t.hl=false}
   names.push(e.n)});
- if(!undo.length)return;adUndo={u:undo,l:(adMode=='dmg'?v+' '+k0.toLowerCase()+' damage':'+'+v+' HP')+' → '+names.length};save();cbSheetClose();cbDraw();try{if(S.cur&&undo.some(x=>x.pc==S.cur)){syncKey('hp',C().v.hp);hudR()}}catch(e){}
+ if(!undo.length)return;adUndo={u:undo,l:(adMode=='dmg'?v+' '+k0.toLowerCase()+' damage':'+'+v+' HP')+' → '+names.length};save();cbSheetClose();cbDraw();try{if(S.cur&&undo.some(x=>x.pc==S.cur)){syncKey('hp',C().v.hp);syncKey('thp',C().v.thp);hudR()}}catch(e){}
  bsToast((adMode=='dmg'?'💥 ':'✚ ')+adUndo.l+(names.length<=3?' ('+names.join(', ')+')':''))}
-function adUndoGo(){if(!adUndo)return;adUndo.u.forEach(x=>{if(x.pc){const ch=chOf(x.pc);if(ch){ch.v.hp=x.hp;ch.v.thp=x.thp}}else{const t=cbAt(x.i,x.j);if(t)t.hp=x.hp}});const l=adUndo.l;adUndo=null;save();cbDraw();try{syncKey('hp',C().v.hp);hudR()}catch(e){}bsToast('Undone: '+l)}
+function adUndoGo(){if(!adUndo)return;adUndo.u.forEach(x=>{if(x.pc){const ch=chOf(x.pc);if(ch){ch.v.hp=x.hp;ch.v.thp=x.thp;Object.assign(ch.v,x.sv)}}else if(dmS().cb.some(c=>c===x.t||(c.g||[]).includes(x.t)))x.t.hp=x.hp});const l=adUndo.l;adUndo=null;save();cbDraw();try{['hp','thp','ds0','ds1','ds2','df0','df1','df2'].forEach(k=>syncKey(k,C().v[k]));hudR()}catch(e){}bsToast('Undone: '+l)}
 
 /* ---------- hook into the tracker render ---------- */
 
@@ -4173,7 +4329,7 @@ function monToInit(id,cnt,ini){const m=monGet(id);if(!m)return;const q=Math.max(
  cbSheet(`<h4>⚔ ${esc(m.n)}${q>1?' ×'+q:''} to initiative</h4><div class="adt"><label for="mini">Initiative roll</label><input id="mini" type="number" inputmode="numeric" placeholder="${sg(mAbM(m.ab[1]))}"><small>DEX ${sg(mAbM(m.ab[1]))}</small></div><div class="adt"><label for="mhpv">HP each</label><input id="mhpv" type="number" inputmode="numeric" value="${m.hp}"><small>${esc(m.hpd||'')}</small></div><p class="cbsb"><button type="button" class="x" onclick="monInitGo('${id}',${q})">Add</button> <button type="button" onclick="cbSheetClose()">Cancel</button></p>`);
  setTimeout(()=>{const e=$('mini');if(e)e.focus()},0)}
 function monInitGo(id,q){const m=monGet(id);if(!m)return;const iv=$('mini').value,i=iv===''?mAbM(m.ab[1]):+iv,hp=Math.max(1,+$('mhpv').value||m.hp),d=dmS();monCache[id]=m;
- const same=d.cb.filter(x=>x.mid===id).length,nm=m.n+(same?' '+String.fromCharCode(65+same):'');
+ const same=d.cb.filter(x=>x.mid===id).length,used=new Set(d.cb.map(x=>x.n));let nm=m.n;for(let k=same;(k||used.has(nm))&&k<26;k++){nm=m.n+' '+String.fromCharCode(65+(k||1));if(!used.has(nm))break}
  const x=q>1?{n:nm,t:m.isNpc?'NPC':'Monster',i,mid:id,g:Array.from({length:q},(_,j)=>({n:nm+' '+(j+1),hp,mhp:hp}))}:{n:nm,t:m.isNpc?'NPC':'Monster',i,mid:id,hp,mhp:hp};
  if(!monS().some(x=>x.id==id))x.mblk=m;d.cb.push(x);cbSheetClose();cbSort();bsToast(nm+(q>1?' ×'+q:'')+' joined initiative ('+i+')')}
 function monBlock(m){const ab=m.ab||[10,10,10,10,10,10],ln=(l,t)=>t?`<div class="mbl"><b>${l}</b> ${esc(t)}</div>`:'',para=t=>String(t||'').split('\n').filter(x=>x.trim()).map(p=>{const k=p.indexOf('. ');return k>0&&k<60?`<p><b><i>${esc(p.slice(0,k+1))}</i></b>${esc(p.slice(k+1))}</p>`:`<p>${esc(p)}</p>`}).join(''),sec=(t,x)=>x&&String(x).trim()?`<h5>${t}</h5>${para(x)}`:'';
@@ -4519,7 +4675,7 @@ async function clSend(){const c=CL(),el=$('cl_mt'),t=(el.value||'').trim();if(!t
  const a={p_code:c.code,p_tok:c.dm?c.dmTok:c.devTok,p_author:c.me||'',p_body:t};if(clTo==='dm')a.p_to_dm=true;else if(clTo.startsWith('c:'))a.p_to_char=clTo.slice(2);
  try{await clRpc('fd_send_msg',a);el.value='';await clPull()}catch(e){clChErr(clMsg(e))}}
 /* ---- Backup all / Restore ---- */
-const BK_KEYS=['fdDB','fdTheme','fdDark','fdHelpHe'];
+const BK_KEYS=['fdDB','fdSpellDesc','fdTheme','fdDark','fdHelpHe'];
 async function bkAll(){S.bkAt=Date.now();_save0();const o={fdBackup:1,app:APP_VER,at:new Date().toISOString(),data:JSON.stringify(S)};BK_KEYS.forEach(k=>{try{if(localStorage[k]!=null)o[k]=localStorage[k]}catch(e){}});
  const fn='friends-and-dragons-backup-'+new Date().toISOString().slice(0,10)+'.json',blob=new Blob([JSON.stringify(o)],{type:'application/json'});
  try{const f=new File([blob],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Friends & Dragons backup'});clDraw();return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -4639,7 +4795,7 @@ const _clPull44=clPull;clPull=async function(){clLastPull=null;await _clPull44()
   if(chg){_save0();dmS().cb.forEach(cbPull);try{if(dmS().on){dmToolsDraw();cbDraw()}}catch(e){}clRefresh()}}
  else{for(const x of r.chars||[]){if(!c.push[x.id]||!(x.patches||[]).length)continue;const ch=chOf(x.id);if(!ch)continue;
    if(!c.ack)c.ack={};const done=c.ack[x.id]||0,nw=x.patches.filter(p=>+p.id>done);if(!nw.length)continue;
-   let sum=0;nw.forEach(p=>{const d=+p.dhp||0;const[h,t]=hp44(ch.v,d);ch.v.hp=h;ch.v.thp=t;sum+=d});
+   let sum=0;nw.forEach(p=>{const d=+p.dhp||0;const[h,t]=hp44(ch.v,d),o=ch.v.hp;ch.v.hp=h;ch.v.thp=t;dsUp(ch.v,o);sum+=d});
    const up=Math.max(...nw.map(p=>+p.id));c.ack[x.id]=up;_save0();
    g73HpToast(sum,ch);try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}
    try{draw();if(dmS().bm)battleDraw()}catch(e){}
@@ -5057,7 +5213,12 @@ const _snToggle51=snToggle;snToggle=function(){if(window.__snOnly){window.close(
 if(location.hash==='#notes'){window.__snOnly=1;document.body.classList.add('snpage');snOpen=true;if(snTab==='players')snTab='notes';snDraw()}
 window.addEventListener('storage',e=>{if(e.key!=='fdData'||!e.newValue)return;let n;try{n=JSON.parse(e.newValue)}catch(x){return}
  if(window.__snOnly){S=n;snDraw();return}
- (n.chars||[]).forEach(nc=>{const ch=chOf(nc.id);if(ch&&nc.sn)ch.sn=nc.sn});if(n.snDM)S.snDM=n.snDM;if(snOpen)snDraw()});
+ if(!Array.isArray(n.chars)||!n.chars.length)return;
+ /* another tab saved: take its data so this tab can't write old data over it; the screen redraws when you come back to this tab */
+ const cur=S.cur,o=dmS(),cc=(S.cloud||{}).code||'',was=JSON.stringify(S);S=n;if(S.chars.some(c=>c.id==cur))S.cur=cur;dmS().on=o.on;dmS().bm=o.bm;if(JSON.stringify(S)===was)return;
+ if(((S.cloud||{}).code||'')!==cc)tabOld=2;else if(!tabOld)tabOld=1;if(snOpen)snDraw();if(document.hasFocus())tabSync()});
+let tabOld=0;function tabSync(){if(!tabOld)return;const k=tabOld;tabOld=0;if(k===2){location.reload();return}draw();dmApply();cbDraw()}
+window.addEventListener('focus',tabSync);
 if(snTab==='players')snTab='notes';
 
 /* ---------- Vows & Beliefs ---------- */
@@ -5326,6 +5487,7 @@ const INV=[
 ['Devil’s Sight','You see normally in darkness, magical or not, out to 120 ft.',{}],
 ['Dreadful Word','Cast confusion once with a warlock spell slot; again after a long rest.',{l:7}],
 ['Eldritch Sight','Cast detect magic at will, without a spell slot.',{}],
+['Eldritch Smite','Once per turn, when you hit with your pact weapon, spend a pact slot: +1d8 force damage and +1d8 more per slot level, and you can knock a Huge or smaller target prone.',{l:5,pact:'Pact of the Blade'}],
 ['Eldritch Spear','Eldritch blast reaches 300 ft.',{eb:1}],
 ['Eyes of the Rune Keeper','You can read all writing.',{}],
 ['Fiendish Vigor','Cast false life on yourself at will as a 1st-level spell, without a slot.',{}],
@@ -5476,8 +5638,9 @@ function slotsCalc(){const v=C().v,E=decCtxList();if(!E.length)return null;
  else if(sc.length>1){const cl=sc.reduce((a,e)=>{const t=ty(e);return a+(t==='full'?e.l:t==='halfup'?Math.ceil(e.l/2):t==='half'?Math.floor(e.l/2):Math.floor(e.l/3))},0);if(cl)slotsFor('full',cl).forEach((n,i)=>norm[i]=n)}
  E.forEach(e=>{if(['pact','ee'].includes(ty(e)))slotsFor(ty(e),e.l).forEach((n,i)=>pact[i]+=n)});
  return{norm,pact,casters:E.filter(e=>ty(e)!=='-'),third:E.find(e=>ty(e)==='third'),hasPact:E.some(e=>ty(e)==='pact'),hasEE:E.some(e=>ty(e)==='ee')}}
-function slotsApply(v){const s=slotsCalc();if(!s)return;for(let i=0;i<9;i++){const n=s.norm[i]+s.pact[i];v['st'+(i+1)]=n;v['se'+(i+1)]=Math.min(+v['se'+(i+1)]||0,n)}
- if(!s.casters.length)v.scls='';else if(s.third&&s.casters.length===1){v.sab='int';v.scls=s.third.ck+' ('+s.third.sub+')'}}
+let afBoot=true;/* page load: don't erase a hand-typed Spellcasting Class */
+function slotsApply(v){if(v.stMan)return;const s=slotsCalc();if(!s)return;for(let i=0;i<9;i++){const n=s.norm[i]+s.pact[i];v['st'+(i+1)]=n;v['se'+(i+1)]=Math.min(+v['se'+(i+1)]||0,n)}
+ if(!s.casters.length){if(!afBoot)v.scls=''}else if(s.third&&s.casters.length===1){v.sab='int';v.scls=s.third.ck+' ('+s.third.sub+')'}}
 function slroDraw(){const b=document.querySelector('#p2 .slots');if(!b)return;let e=document.getElementById('slro');const h=slroHtml();if(!h){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='slro';e.className='slro';b.after(e)}e.innerHTML=h}
 
 /* ---------- 2014: a spell adds your ability modifier only when the spell says so ---------- */
@@ -5492,6 +5655,7 @@ BM_CF.push(
  ...Object.keys(MMG).map(n=>bmF(n.toLowerCase(),n,n==='Quickened Spell'?'bon':'act','Sorcerer · Metamagic',MMG[n],{ac:'Sorcerer',ex:()=>MMG[n].split(':')[0]})),
  bmF('repelling blast','Repelling Blast','act','Warlock · invocation','When an eldritch blast beam hits, push the creature up to 10 ft away from you.'),
  bmF('eldritch spear','Eldritch Spear','act','Warlock · invocation','Eldritch blast range 300 ft.'),
+ bmF('eldritch smite','Eldritch Smite','act','Warlock · invocation','Once per turn, when you hit with your pact weapon, expend a pact slot for extra force damage: 1d8, +1d8 per slot level. You can also knock the target prone if it is Huge or smaller',{hl:1}),
  bmF('thirsting blade','Thirsting Blade','act','Warlock · invocation','Attack twice with your pact weapon when you take the Attack action.',{ex:()=>'2 attacks'}),
  bmF('lifedrinker','Lifedrinker','act','Warlock · invocation','Pact weapon hits deal extra necrotic damage equal to your Charisma modifier (minimum 1).',{ex:()=>'+'+Math.max(1,mod('cha'))+' necrotic'}),
  bmF("devil’s sight","Devil’s Sight",'def','Warlock · invocation','You see normally in darkness, magical or not, out to 120 ft.'),
@@ -5513,7 +5677,7 @@ Object.assign(FD,{'magical secrets':'Learn two spells from any class (a level yo
 function af55(){const c=C(),v=c.v;try{slotsApply(v)}catch(e){console.warn(e)}try{decAsiApply(v)}catch(e){console.warn(e)}if(v.auto)v.auto=decTransform(v);try{decSync()}catch(e){console.warn(e)}save()}
 /* each class keeps its own subclass when you switch class */
 function subSwap(){const v=C().v,n=bmCls();if(v._subck===undefined){v._subck=n;return}if(v._subck===n)return;v.subs=v.subs||{};if(v._subck)v.subs[v._subck]={sub:v.sub||'',subf:v.subf||''};const r=v.subs[n]||{};v.sub=r.sub||'';v.subf=r.subf||'';v._subck=n}
-const _af55=autoFill;autoFill=function(){try{subSwap()}catch(e){}_af55.apply(this,arguments);af55();draw()};
+const _af55=autoFill;autoFill=function(){afBoot=false;try{subSwap()}catch(e){}_af55.apply(this,arguments);af55();draw()};
 const _draw55=draw;draw=function(){_draw55.apply(this,arguments);try{slroDraw()}catch(e){console.warn(e)}};
 
 /* ---------- help ---------- */
@@ -5595,8 +5759,8 @@ renderFeat=function(){const el=$('fl');if(!el)return;const v=C().v;if(v.auto){co
  el.innerHTML=h||'<div class="empty"><svg class="art"><use href="#dr"/></svg><br>Pick a Class, Level and Race above to fill in your features and traits.</div>'};
 
 /* ---------- spell slots: tap to use / restore, ✎ to edit; the DM tracks his own marks ---------- */
-slroHtml=function(){const v=C().v,s=slotsCalc(),use=[1,2,3,4,5,6,7,8,9].map(l=>+v['se'+l]||0);
- const row=(lab,arr,cls)=>{const ls=arr.map((n,i)=>[i+1,n]).filter(x=>x[1]);if(!ls.length)return '';return `<div class="slrr${cls?' '+cls:''}"><span class="slrt">${lab}</span>${ls.map(([l,n])=>{const u=Math.min(n,use[l-1]||0);use[l-1]-=u;return `<span class="sll" title="${n-u} of ${n} ${ORD(l)}-level slots left"><small>${ORD(l)}</small>${Array.from({length:n},(_,k)=>{const on=k<n-u;return `<button type="button" class="gem${on?' on':''}" aria-label="${ORD(l)} level slot ${k+1} of ${n}, ${on?'available. Tap to use':'used. Tap to restore'}" onclick="slUse(${l},${on?1:0})"></button>`}).join('')}</span>`}).join('')}</div>`};
+slroHtml=function(){const v=C().v,s=slotsCalc(),g=g79Slots();
+ const row=(lab,arr,cls)=>{const ls=arr.map((n,i)=>[i+1,n]).filter(x=>x[1]);if(!ls.length)return '';return `<div class="slrr${cls?' '+cls:''}"><span class="slrt">${lab}</span>${ls.map(([l,n])=>{const u=Math.min(n,(cls?g.pu:g.nu)[l-1]);return `<span class="sll" title="${n-u} of ${n} ${ORD(l)}-level slots left"><small>${ORD(l)}</small>${Array.from({length:n},(_,k)=>{const on=k<n-u;return `<button type="button" class="gem${on?' on':''}" aria-label="${ORD(l)} level slot ${k+1} of ${n}, ${on?'available. Tap to use':'used. Tap to restore'}" onclick="slUse(${l},${on?1:0},'${cls?'p':'n'}')"></button>`}).join('')}</span>`}).join('')}</div>`};
  let h='';
  if(!s||v.stMan){const a=[1,2,3,4,5,6,7,8,9].map(l=>+v['st'+l]||0);h=a.some(Boolean)?row('Spell Slots',a):''}
  else h=row('Spell Slots',s.norm)+row(s.hasEE&&!s.hasPact?'Earth Magic':'Pact Magic',s.pact,'pm');
@@ -6038,7 +6202,7 @@ renderAtk=function(){dpClose();const e=$('atk');if(!e)return;const c=C(),b=pb()+
  e.innerHTML=h};
 /* Battle Mode: spells without damage show their description with a Summary button */
 function bmSpD(s,kind){const k=cdKey(s.n),f=DB.sp.find(x=>x.n.toLowerCase()==k),own=CDM[k],t=String(own!==undefined?own:((f&&f.d)||SPOFF[k]||'')).replace(/\s+/g,' ').trim(),i=C().spells.indexOf(s),dc=8+pb()+mod(V('sab','int')),sh=t.length>150?t.slice(0,150).replace(/\s+\S*$/,'')+'…':t;
- return bmRow(esc(s.n)+' <small>'+(+s.l>0?'Lv '+s.l:'Cantrip')+' · '+kind+'</small>',(sh?esc(sh):'<i>Open the summary to read the description</i>')+(s.sv?' · '+AN[s.sv].slice(0,3).toUpperCase()+' Save DC '+dc:'')+' <button type="button" class="bsum" onclick="spInfo('+i+')">Summary</button>')}
+ return bmRow(esc(s.n)+' <small>'+(+s.l>0?'Lv '+s.l:'Cantrip')+' · '+kind+'</small>',(sh?esc(sh):'<i>Open the summary to read the description</i>')+(s.sv?' · '+AN[s.sv].slice(0,3).toUpperCase()+' Save DC '+dc:'')+' <button type="button" class="bsum" onclick="spInfo('+i+')">Summary</button>'+g79Btn(s))}
 
 
 /* ===== v68: campaign list order · gone campaign · guest character · slots in Battle Mode · test-campaign Battle Mode · PWA ===== */
@@ -6659,5 +6823,320 @@ let g76WasLive=null;
 const _clf76=clFlow;clFlow=function(){_clf76.apply(this,arguments);try{const c=CL(),s=c.init;if(!c.code||c.dm||!s)return;const live=+s.bs>0&&+s.bs>=+s.ask;
  if(g76WasLive&&!live&&!(+s.ask)){g73Toast('<b>🏁 The battle is over</b><span>The DM ended the battle.</span>','next',4500);g76AeReset();battleDraw()}g76WasLive=live}catch(e){}};
 
+
+/* ===== v1.79: vital bar · full rests · Cast · Use for potions · notes button out of the way ===== */
+/* ---- undo: remembers only what an action changed, and gives back only what nobody changed since ---- */
+let g79U=[];try{g79U=JSON.parse(sessionStorage.fdUndo79||'[]')}catch(e){}
+const g79Js=x=>x===undefined?null:JSON.stringify(x);
+const g79Snap=()=>{const v=C().v,o={};Object.keys(v).forEach(k=>o[k]=g79Js(v[k]));return o};
+const g79Pv=s=>s==null?undefined:JSON.parse(s);
+function g79Log(l,pre,ex){const c=C(),now=g79Snap(),b={},a={};new Set([...Object.keys(pre),...Object.keys(now)]).forEach(k=>{if((pre[k]??null)!==(now[k]??null)){b[k]=pre[k]??null;a[k]=now[k]??null}});
+ const e=Object.assign({id:c.id,l,b,a},ex||{});if(!Object.keys(b).length&&!e.it)return null;g79U.push(e);g79U=g79U.slice(-20);g79UStore();return e}
+function g79UStore(){try{sessionStorage.fdUndo79=JSON.stringify(g79U)}catch(e){}}
+const g79Last=()=>[...g79U].reverse().find(e=>e.id==C().id);
+function g79Undo(){const c=C(),v=c.v,e=g79Last();if(!e)return;g79U.splice(g79U.indexOf(e),1);g79UStore();
+ Object.keys(e.b).forEach(k=>{const b=g79Pv(e.b[k]),a=g79Pv(e.a[k]),cur=v[k],put=x=>{if(x===undefined)delete v[k];else v[k]=x};
+  if((g79Js(cur)??null)===e.a[k])return put(b);
+  if(k==='hp'||k==='thp'||/^se\d$/.test(k)){const mx=k==='hp'?(+v.mhp||1e9):k==='thp'?1e9:(+v['st'+k[2]]||0);put(Math.max(0,Math.min(mx,(+cur||0)+(+b||0)-(+a||0))));return}
+  if(k==='fx'){const B=b||[],A=a||[],nm=L=>L.map(f=>f.n);put((cur||[]).filter(f=>!(nm(A).includes(f.n)&&!nm(B).includes(f.n))).concat(B.filter(f=>!nm(A).includes(f.n)&&!nm(cur||[]).includes(f.n))));return}
+  if((k==='res'||k==='hdu'||k==='psu'||k==='arcu')&&cur&&typeof cur==='object'){const B=b||{},A=a||{};new Set([...Object.keys(B),...Object.keys(A)]).forEach(i=>{if(g79Js(A[i])!==g79Js(B[i])&&g79Js(cur[i])===g79Js(A[i])){if(B[i]===undefined)delete cur[i];else cur[i]=B[i]}})}});
+ if(e.it){const x=(c.items||[]).find(i=>i.n===e.it);if(x)x.q=(+x.q||0)+1;else c.items.push({n:e.it,d:e.itd||'',q:1})}
+ if(e.cc)g79CC=g79CC.filter(x=>x.k!==e.cc);
+ save();g79Bye();draw();if(dmS().bm)battleDraw();try{cbSyncPC()}catch(er){}bsToast('Undone: '+e.l)}
+function g79Bye(){const o=$('un79');if(o)o.remove()}
+function g79Toast(h){g79Bye();const b=$('bstst');if(b)b.remove();document.body.insertAdjacentHTML('beforeend',`<div id="un79" class="un79" role="status"><span>${h}</span><button type="button" onclick="g79Undo()">↶ Undo</button></div>`);clearTimeout(g79Toast.t);g79Toast.t=setTimeout(g79Bye,8000)}
+
+/* an open window never sits under a message */
+const g79Clr=()=>{g79Bye();const t=$('g73t');if(t)t.remove()};
+const _mo79=modal;modal=function(){g79Clr();return _mo79.apply(this,arguments)};
+const _cs79=cbSheet;cbSheet=function(){g79Clr();return _cs79.apply(this,arguments)};
+
+/* ---- concentration checks waiting for an answer ---- */
+let g79CC=[],g79Ck=0;
+function g79CcAdd(ch,dmg){const v=ch.v;if(!v.conc||!(dmg>0)||!(+v.hp>0))return 0;const k='c'+Date.now()+(++g79Ck);g79CC.push({k,id:ch.id,n:v.conc.n,dc:Math.max(10,Math.floor(dmg/2))});return k}
+const g79CcL=()=>{const c=C(),n=(c.v.conc||{}).n;g79CC=g79CC.filter(x=>x.id!=c.id||x.n===n);return g79CC.filter(x=>x.id==c.id)};
+function g79CcEnd(v){const n=v.conc&&v.conc.n;delete v.conc;if(Array.isArray(v.fx))v.fx=v.fx.filter(f=>!(f.c&&f.cn===n));return n}
+function g79Cc(ok){const x=g79CcL()[0];if(!x)return;g79CC=g79CC.filter(y=>y!==x);if(ok){g79BarUp();return}
+ const pre=g79Snap(),n=g79CcEnd(C().v);g79Log(n+' lost',pre);save();battleDraw();g79Toast('🔮 '+esc(n)+' ended')}
+
+/* ---- HP: the bar in Battle Mode, on both tabs ---- */
+let g79Amt='';
+function g79Hp(d){const e=$('v79n'),n=Math.floor(+(e?e.value:g79Amt)||0),c=C(),v=c.v;if(!(n>0)){if(e)e.focus();return}
+ const pre=g79Snap(),o=v.hp,[h,t]=hp44(v,d*n);v.hp=h;v.thp=t;dsUp(v,o);
+ let lost='',k=0;if(d<0){if(h<=0&&v.conc)lost=g79CcEnd(v);else k=g79CcAdd(c,n)}
+ g79Log((d<0?'−':'+')+n+' HP',pre,k?{cc:k}:null);g79Amt='';save();['hp','thp','ds0','ds1','ds2','df0','df1','df2'].forEach(x=>syncKey(x,v[x]));cbSyncPC();hudR();if(e)e.blur();battleDraw();
+ if(d<0){const r=g76ReaTxt(c);if(lost)g73Toast('<b>🔮 '+esc(lost)+' ends</b><span>You dropped to 0 HP.</span>','conc',4500);else if(r)g73Toast('<b>'+esc(r)+'</b>'+(/already/.test(r)?'':'<span>Tap Reaction or Cast if you use it.</span>'),'rea',4000)}}
+function g79Bar(){const v=C().v,m=+v.mhp||0,h=v.hp===''||v.hp==null?m:Math.max(0,+v.hp||0),t=Math.max(0,+v.thp||0),tot=Math.max(m,h+t,1),fx=fxAc(),ac=v.ac===''||v.ac==null?'—':(+v.ac||0)+fx,p=m?h/m*100:100,ro=g72Cl(),u=g79Last(),cc=g79CcL(),x=cc[0],sv=mod('con')+(V('sp_con')?pb():0);
+ return `<div class="vb79m"><div class="vb79t"><div class="vb79k${t?' on':''}"><small>Temp</small><b>${t}</b></div><div class="vb79h" aria-label="Hit points ${h} of ${m||'unknown'}"><b>${h}</b><span> / ${m||'—'}</span></div><div class="vb79k${fx?' on':''}"><small>AC</small><b>🛡 ${ac}</b></div></div><div class="hpbar" aria-hidden="true"><i class="${p<=25?'lo':p<=50?'mid':''}" style="width:${m?h/tot*100:0}%"></i>${t&&m?`<u style="width:${t/tot*100}%"></u>`:''}</div></div>`+
+ (ro?'':`<div class="vb79c"><button type="button" class="hit79" onclick="g79Hp(-1)">− Hit</button><input id="v79n" type="number" inputmode="numeric" min="0" value="${esc(g79Amt)}" placeholder="0" aria-label="Damage or healing" oninput="g79Amt=this.value" onkeydown="if(event.key==='Enter')event.preventDefault()"><button type="button" class="heal79" onclick="g79Hp(1)">+ Heal</button><button type="button" class="un79b" onclick="g79Undo()" ${u?'':'disabled'} aria-label="${u?'Undo '+esc(u.l):'Nothing to undo'}" title="${u?'Undo: '+esc(u.l):'Nothing to undo'}">↶</button></div>`+
+ (x?`<div class="cc79" role="alert"><span>🔮 ${esc(x.n)}: Con save <b>DC ${x.dc}</b> <small>(yours ${sg(sv)})${cc.length>1?' · '+(cc.length-1)+' more':''}</small></span><button type="button" class="ok79" onclick="g79Cc(1)">Kept it</button><button type="button" class="no79" onclick="g79Cc(0)">Lost it</button></div>`:'')+
+ (h<=0&&m?`<p class="dn79"><button type="button" onclick="bmTab('def')">☠ 0 HP · Death Saves</button></p>`:''))}
+function g79BarUp(){const el=$('battle');if(!el||el.hidden)return;let b=el.querySelector('.vb79');const had=document.activeElement&&document.activeElement.id==='v79n';if(!b){b=document.createElement('div');b.className='vb79';el.prepend(b)}b.innerHTML=g79Bar();if(had){const e=$('v79n');if(e)e.focus({preventScroll:true})}}
+const _bd79=battleDraw;battleDraw=function(){const had=document.activeElement&&document.activeElement.id==='v79n';_bd79.apply(this,arguments);try{g79BarUp();if(had){const e=$('v79n');if(e)e.focus({preventScroll:true})}}catch(e){console.warn(e)}};
+const _hud79=hudR;hudR=function(){_hud79.apply(this,arguments);try{g79BarUp()}catch(e){}};
+const _set79=set;set=function(k){const r=_set79.apply(this,arguments);if(k==='ac')try{g79BarUp()}catch(e){}return r};
+/* damage sent by the DM asks for the same check */
+const _hpt79=g73HpToast;g73HpToast=function(sum,ch){_hpt79.apply(this,arguments);try{if(sum<0&&ch.v.conc){if(+ch.v.hp<=0)g79CcEnd(ch.v);else g79CcAdd(ch,-sum);g79BarUp()}}catch(e){console.warn(e)}};
+/* damage and healing on the normal sheet can be undone too */
+const _hp79=hp;hp=function(d,amt){const a=amt!==undefined?+amt:(+(($('hpa')||{}).value)||0),pre=g79Snap(),r=_hp79.apply(this,arguments);if(a>0&&g79Log((d<0?'−':'+')+a+' HP',pre))g79Toast((d<0?'−':'+')+a+' HP');return r};
+const _hf79=healFull;healFull=function(){const pre=g79Snap(),r=_hf79.apply(this,arguments);if(N('mhp')&&g79Log('Heal to full',pre))g79Toast('❤ Healed to '+N('mhp'));return r};
+
+/* ---- normal and pact slots are counted apart (se = both together, psu = the pact part) ---- */
+function g79Slots(){const v=C().v,s=v.stMan?null:slotsCalc(),Z=()=>Array(9).fill(0),o={man:!s,n:Z(),p:Z(),nu:Z(),pu:Z(),pl:s&&s.hasEE&&!s.hasPact?'Earth Magic':'Pact'};
+ for(let i=0;i<9;i++){const st=+v['st'+(i+1)]||0,se=Math.min(st,+v['se'+(i+1)]||0);if(!s){o.n[i]=st;o.nu[i]=se;continue}
+  const n=s.norm[i],p=s.pact[i],lo=Math.max(0,se-n),hi=Math.min(p,se),w=(v.psu||{})[i+1];o.n[i]=n;o.p[i]=p;o.pu[i]=Math.max(lo,Math.min(hi,w===undefined?lo:+w||0));o.nu[i]=se-o.pu[i]}
+ return o}
+function g79SlotSet(k,l,d){const v=C().v,g=g79Slots(),i=l-1;if(k==='p')g.pu[i]=Math.max(0,Math.min(g.p[i],g.pu[i]+d));else g.nu[i]=Math.max(0,Math.min(g.n[i],g.nu[i]+d));
+ if(g.p[i]&&g.n[i]){v.psu=v.psu||{};v.psu[l]=g.pu[i]}set('se'+l,g.nu[i]+g.pu[i])}
+slUse=function(l,on,k){g79SlotSet(k||'n',l,on?1:-1);slroDraw()};
+
+/* ---- Cast ---- */
+const G79_CONC=new Set(('create bonfire|dancing lights|friends|guidance|resistance|true strike|bane|bless|cause fear|compelled duel|detect evil and good|detect magic|detect poison and disease|divine favor|ensnaring strike|entangle|expeditious retreat|faerie fire|fog cloud|hail of thorns|heroism|hex|hunters mark|protection from evil and good|searing smite|shield of faith|silent image|hideous laughter|tashas hideous laughter|thunderous smite|witch bolt|wrathful smite|zephyr strike|alter self|barkskin|beast sense|blur|branding smite|calm emotions|cloud of daggers|crown of madness|darkness|detect thoughts|dust devil|earthbind|enhance ability|enlarge/reduce|flame blade|flaming sphere|flock of familiars|gust of wind|healing spirit|heat metal|hold person|invisibility|levitate|locate object|magic weapon|moonbeam|pass without trace|phantasmal force|ray of enfeeblement|shadow blade|silence|skywrite|spider climb|spike growth|suggestion|summon beast|warding wind|web|aura of vitality|bestow curse|blinding smite|call lightning|clairvoyance|conjure animals|crusaders mantle|elemental weapon|enemies abound|fear|fly|gaseous form|haste|hunger of hadar|hypnotic pattern|incite greed|intellect fortress|lightning arrow|major image|protection from energy|sleet storm|slow|spirit guardians|spirit shroud|stinking cloud|summon fey|summon lesser demons|summon shadowspawn|summon undead|wall of sand|wall of water|vampiric touch|wind wall|melfs minute meteors|arcane eye|aura of life|aura of purity|banishment|compulsion|confusion|conjure minor elementals|conjure woodland beings|control water|dominate beast|elemental bane|evards black tentacles|black tentacles|giant insect|grasping vine|greater invisibility|guardian of nature|locate creature|phantasmal killer|polymorph|shadow of moil|sickening radiance|staggering smite|stoneskin|storm sphere|summon aberration|summon construct|summon elemental|summon greater demon|wall of fire|watery sphere|animate objects|banishing smite|bigbys hand|arcane hand|circle of power|cloudkill|conjure elemental|control winds|dawn|dominate person|enervation|far step|hold monster|holy weapon|immolation|infernal calling|insect plague|maelstrom|modify memory|scrying|skill empowerment|summon celestial|summon draconic spirit|swift quiver|telekinesis|tree stride|wall of force|wall of light|wall of stone|wrath of nature|blade barrier|conjure fey|eyebite|find the path|flesh to stone|globe of invulnerability|investiture of flame|investiture of ice|investiture of stone|investiture of wind|mental prison|move earth|ottos irresistible dance|irresistible dance|primordial ward|summon fiend|sunbeam|tashas otherworldly guise|tensers transformation|wall of ice|wall of thorns|conjure celestial|delayed blast fireball|draconic transformation|mordenkainens sword|arcane sword|reverse gravity|whirlwind|animal shapes|antimagic field|dominate monster|earthquake|holy aura|incendiary cloud|maddening darkness|tsunami|blade of disaster|gate|invulnerability|mass polymorph|shapechange|storm of vengeance|weird').split('|').map(bmN));
+function g79IsConc(s){const k=bmN(s.n);if(G79_CONC.has(k))return true;const b=g79Clb(s);if(b&&(b.fx()||{}).c)return true;const f=DB.sp.find(x=>bmN(x.n)===k);return /\bconcentration\b/i.test(String((f&&f.t)||s.t||''))}
+const g79Clb=s=>{const k=bmN(s.n);return CLB.find(b=>bmN(b.n)===k||(b.n==='Enlarge'&&k==='enlargereduce'))};
+const G79_MARK=['hex','huntersmark'],G79_ALLY=['bless','shieldoffaith','haste','magicweapon','enlargereduce','magearmor','barkskin','heroism'];
+const G79_INV={'armor of shadows':'magearmor','beast speech':'speakwithanimals','eldritch sight':'detectmagic','fiendish vigor':'falselife','mask of many faces':'disguiseself','misty visions':'silentimage','ascendant step':'levitate','otherworldly leap':'jump','whispers of the grave':'speakwithdead','visions of distant realms':'arcaneeye','master of myriad forms':'alterself'};
+const G79_RES={hellishrebuke:'hr',darkness:'dk',thunderoussmite:'tsm',summonbeast:'sbst'};
+/* every way to pay for this spell; more than one = ask */
+function g79Opts(s){const v=C().v,L=+s.l||0,k=bmN(s.n),o=[];if(!L)return{o:[{k:'c',t:'Cantrip'}]};
+ if(s.fr)return{o:[{k:'f',t:'Free spell',s:'no slot'}]};
+ if(G79_MARK.includes(k)&&v.conc&&bmN(v.conc.n)===k)o.push({k:'mv',t:'New target',s:'same spell, no slot'});
+ const has=re=>{try{return Object.entries(decAll()).some(([d,r])=>re.test(d)&&r&&(r.v||[]).some(n=>bmN(n)===k))}catch(e){return false}},g=g79Slots(),top=g.n.some((n,i)=>i>=L-1&&n>0);
+ let arc=has(/^Warlock\|arc\|/)||(L>=6&&(mcLv().Warlock||0)>=11&&!top),sp='';
+ if(arc){if((v.arcu||{})[k])sp='Mystic Arcanum already used. It comes back after a Long Rest.';else o.push({k:'a',r:'long',t:'Mystic Arcanum',s:'no slot, once per Long Rest'})}
+ if(has(/^Wizard\|smas\|/))o.push({k:'f',t:'Spell Mastery',s:'no slot'});
+ if(has(/^Wizard\|sig\|/)){if(!(v.arcu||{})[k])o.push({k:'a',r:'short',t:'Signature Spell',s:'no slot, once per rest'})}
+ try{decActive().filter(r=>r.d.kind==='inv').forEach(r=>r.ch.forEach(n=>{if(G79_INV[String(n).toLowerCase()]===k)o.push({k:'f',t:n,s:'no slot'})}))}catch(e){}
+ const rd=G79_RES[k]&&bmResDefs()[G79_RES[k]];if(rd&&bmResCur(rd)>0)o.push({k:'r',id:rd.id,t:rd.p==='infernal legacy'?'Infernal Legacy':'Free use',s:'no slot'});
+ for(let l=L;l<=9;l++){const i=l-1,a=g.n[i]-g.nu[i],b=g.p[i]-g.pu[i];if(b>0)o.push({k:'p',l,t:ORD(l)+' · '+g.pl,s:b+' of '+g.p[i]+' left'});if(a>0)o.push({k:'n',l,t:ORD(l)+(g.p.some(Boolean)?' · Spell slot':' level'),s:a+' of '+g.n[i]+' left'})}
+ if(L&&!dmS().bm&&o.length){const f=DB.sp.find(x=>bmN(x.n)===k),m=mcLv(),bk=/book of ancient secrets/i.test(bmBlob())||/ritual caster/i.test(bmBlob())||(()=>{try{return decActive().some(r=>r.ch.some(n=>/book of ancient secrets/i.test(n)))}catch(e){return false}})();if(/\britual\b/i.test(String((f&&f.t)||'')+' '+String(s.t||''))&&(bk||['Bard','Cleric','Druid','Wizard','Artificer'].some(c=>m[c])))o.push({k:'z',t:'Ritual',s:'no slot, 10 minutes longer'})}
+ return{o,sp}}
+function g79Btn(s){if(!window.__r79)return'';const i=C().spells.indexOf(s);return g72Cl()||i<0?'':`<span class="cs79"><button type="button" class="cast79" onclick="g79Cast(${i})" aria-label="Cast ${esc(s.n)}">Cast</button></span>`};
+let C79=null;
+function g79Cast(i){const s=C().spells[i];if(!s)return;const v=bS(),q=g79Opts(s),k=bmN(s.n),b=g79Clb(s),con=g79IsConc(s),old=v.conc&&v.conc.n,mark=G79_MARK.includes(k),kd=spKind(s),bt=dmS().bm,ae=bt?g76Ae():{},a1=kd==='action'&&!(+s.l),bw=bt&&((kd==='bonus'&&ae.sn)||(ae.sb&&kd!=='reaction'&&!a1)),np=+s.l>0&&!s.fr&&!bmSpells().includes(s)&&['Cleric','Druid','Paladin','Wizard','Artificer'].some(c=>mcLv()[c]);
+ C79={i,q,con,mark,bw,np,ally:G79_ALLY.includes(k)&&!!b,fl:k==='falselife',sel:q.o.length===1?0:-1,me:null,roll:'',tgt:'',tl:mark?g75TgList():[],drop:con&&old&&bmN(old)!==k&&!(b&&old===b.n)?old:''};
+ if(C79.sel===0&&!C79.drop&&!C79.ally&&!C79.fl&&!mark&&!bw&&!np)return g79Go();g79Sheet()}
+function g79Sheet(){const x=C79,s=C().spells[x.i],kd={action:'Action',bonus:'Bonus action',reaction:'Reaction',long:'Longer than an action'}[spKind(s)],Q=x.q.o,
+ op=(on,cls,js,t,sm)=>`<button type="button" class="${on?'on ':''}${cls}" aria-pressed="${!!on}" onclick="${js}">${esc(t)}${sm?`<small>${esc(sm)}</small>`:''}</button>`,cur=String(C().v.tgt||'');
+ const ok=x.sel>=0&&(!x.ally||x.me!==null)&&(!x.fl||(+x.roll>=1&&+x.roll<=4));
+ const H=`<div class="s79"><h4>${esc(s.n)}</h4><p class="sub79">${kd}${x.con?' · Concentration':''}</p>`+
+ (Q.length?`<h5>${Q.length>1?'Which slot?':'Uses'}</h5><div class="op79">${Q.map((o,j)=>op(x.sel===j,o.k==='p'?'pm':'',`C79.sel=${j};g79Sheet()`,o.t,o.s)).join('')}</div>`:`<p class="wn79">${esc(x.q.sp||'No slots left for this spell.')}</p>`)+
+ (Q.some(o=>o.k==='z')||x.sel>=0&&Q.length===1?'':`<div class="op79">${op(0,'','g79NoSlot()','Cast without a slot','item, ritual or feature')}</div>`)+
+ (x.mark?`<h5>Target</h5><div class="op79">${x.tl.map(([n,inf],j)=>op(x.tgt===n,'',`C79.tgt=C79.tl[${j}][0];g79Sheet()`,n,inf)).join('')}</div>${x.tl.length?'':`<input class="tg79" value="${esc(x.tgt)}" placeholder="${esc(cur||'Name (optional)')}" aria-label="Target name" oninput="C79.tgt=this.value">`}`:'')+
+ (x.ally?`<h5>Who gets it?</h5><div class="op79">${op(x.me===1,'','C79.me=1;g79Sheet()','Me','adds the buff')}${op(x.me===0,'','C79.me=0;g79Sheet()','Someone else')}</div>`:'')+
+ (x.fl?`<h5>Your d4 roll</h5><input type="number" inputmode="numeric" min="1" max="4" value="${esc(x.roll)}" aria-label="Your d4 roll" oninput="C79.roll=this.value;$('go79').disabled=!(C79.sel>=0&&+this.value>=1&&+this.value<=4)">`:'')+
+ (x.np?'<p class="wn79">Not marked as prepared</p>':'')+(x.bw&&!(x.sel>=0&&Q[x.sel].k==='mv')?'<p class="wn79">With a bonus action spell, the only other spell this turn is a cantrip that takes 1 action</p>':'')+
+ (x.drop?`<p class="wn79">🔮 ${esc(x.drop)} will end</p>`:'')+
+ `<div class="go79"><button type="button" id="go79" onclick="g79Go()" ${ok?'':'disabled'}>Cast</button><button type="button" class="x" onclick="cbSheetClose()">Cancel</button></div></div>`,p=document.querySelector('#cbsh .cbsp>.s79');if(p)p.outerHTML=H;else cbSheet(H)}
+function g79NoSlot(){C79.q.o.push({k:'z',t:'Without a slot',s:'item, ritual or feature'});C79.sel=C79.q.o.length-1;g79Sheet()}
+function g79Go(){const x=C79,c=C(),s=c.spells[x.i],o=x.q.o[x.sel];if(!s||!o)return;const pre=g79Snap(),v=bS(),k=bmN(s.n),b=g79Clb(s),kd=spKind(s),L=o.l||+s.l||0;cbSheetClose();
+ if(o.k==='p'||o.k==='n')g79SlotSet(o.k,o.l,1);if(o.k==='a'){v.arcu=v.arcu||{};v.arcu[k]=o.r}
+ if(o.k==='r')bmResStore(o.id,Math.max(0,bmResCur(bmResDefs()[o.id])-1));
+ const ak={action:'a',bonus:'b',reaction:'r'}[kd],u=dmS().bm?g76Ae():{},was=ak&&u[ak];if(ak)u[ak]=1;if(o.k!=='mv'){if(kd==='bonus')u.sb=1;else if(kd==='action'&&+s.l>0)u.sn=1}
+ if(x.mark&&x.tgt.trim())v.tgt=x.tgt.trim();
+ if(o.k!=='mv'){if(b&&x.me!==0){const f=b.fx();if(k==='armorofagathys'){f.thp=5*L;f.xa='Melee attackers take '+5*L+' cold damage'}if(x.fl)f.thp=+x.roll+4+5*(L-1);
+   fxAddObj(b.n,f,0)}
+  else if(x.con){if(v.conc&&bmN(v.conc.n)!==k)g79CcEnd(v);v.conc={n:s.n,r:+dmS().rd||1}}if(v.conc&&L&&(bmN(v.conc.n)===k||(b&&v.conc.n===b.n)))v.conc.l=L}
+ C79=null;save();const pay=o.k==='p'||o.k==='n'?o.t:o.k==='c'?'':o.k==='mv'?'new target':o.s==='no slot'||o.k==='a'?o.t+', no slot':'no slot';
+ g79Log(s.n,pre);try{slroDraw()}catch(e){}battleDraw();try{hudR();syncKey('thp',v.thp)}catch(e){}
+ g79Toast('<b>'+esc(s.n)+'</b>'+(pay?' · '+esc(pay):'')+(was?'<br><small>'+{a:'Action',b:'Bonus action',r:'Reaction'}[ak]+' was already used this turn</small>':''))}
+
+/* ---- Use: potions and other one-use items ---- */
+const g79UseOk=it=>/potion|elixir|scroll|antitoxin|acid|holy water|alchemist|oil|bomb|dust/i.test(it.n)&&!/wand|\brod\b|staff|alchemist.{0,3}s (supplies|tools)|recipe|spellbook/i.test(it.n);
+function g79ItQ(it){return it.q===''||it.q==null?1:+it.q||0}
+function g79UseB(it){return !window.__r79||g72Cl()||!g79UseOk(it)?'':`<span class="cs79"><button type="button" class="cast79 use79" onclick="g79Use(${C().items.indexOf(it)})" aria-label="Use ${esc(it.n)}">Use</button></span>`}
+function g79Heal(it){const t=String(it.d||'')+' '+((ITEMS.find(x=>x[0]===it.n)||[])[1]||'');if(!/potion|elixir/i.test(it.n)||!/regain|heal|\bhp\b|hit points/i.test(t)||/temporary/i.test(t))return null;const m=t.match(/(\d+)\s*d\s*(\d+)(?:\s*\+\s*(\d+))?/);return m?{x:+m[1],y:+m[2],m:+m[3]||0}:null}
+function g79Use(i){const it=C().items[i];if(!it||g79ItQ(it)<1)return;const h=g79Heal(it);if(!h)return g79UseGo(i,0);
+ cbSheet(`<div class="s79"><h4>${esc(it.n)}</h4><h5><label for="p79">Your ${h.x}d${h.y} roll</label></h5><input id="p79" type="number" inputmode="numeric" min="${h.x}" max="${h.x*h.y}" oninput="g79UseP(${h.x},${h.y},${h.m})"><p class="pv79" id="p79t">+ ${h.m} = –</p><div class="op79"><button type="button" onclick="g79UseGo(${i},0)">Someone else drinks it</button></div><div class="go79"><button type="button" id="go79" disabled onclick="g79UseGo(${i},(+$('p79').value||0)+${h.m})">Drink</button><button type="button" class="x" onclick="cbSheetClose()">Cancel</button></div></div>`);setTimeout(()=>{const e=$('p79');if(e)e.focus()},60)}
+function g79UseP(x,y,m){const n=+$('p79').value||0,ok=n>=x&&n<=x*y;$('p79t').textContent='+ '+m+' = '+(ok?(n+m)+' HP':'–');$('go79').disabled=!ok}
+function g79UseGo(i,n){const c=C(),v=bS(),it=c.items[i];if(!it||g79ItQ(it)<1)return;cbSheetClose();const pre=g79Snap(),o=v.hp;it.q=g79ItQ(it)-1;if(n>0){const[h,t]=hp44(v,n);v.hp=h;v.thp=t;dsUp(v,o)}
+ g76Ae().a=1;g79Log(it.n,pre,{it:it.n,itd:it.d||''});save();if(n>0){cbSyncPC();draw()}else itemsDraw();battleDraw();g79Toast('<b>'+esc(it.n)+'</b>'+(n>0?' · +'+n+' HP':'')+' · '+it.q+' left')}
+
+/* ---- Hit Dice: v.hdu = spent dice by size; missing = all full ---- */
+function g79Hd(){const v=C().v,o={},add=(d,n)=>{if(/^d\d+$/.test(d||'')&&n>0)o[d]=(o[d]||0)+n},[x,y]=hdParse(v.hd),p=bmCls();add(y||(p&&CI[p]?'d'+CI[p][0]:''),+x||Math.max(1,+v.lvl||1));mcList().forEach(e=>add('d'+CI[e.ck][0],e.l));
+ return Object.keys(o).sort((a,b)=>+b.slice(1)-+a.slice(1)).map(d=>({d,n:o[d],u:Math.max(0,Math.min(o[d],+((v.hdu||{})[d])||0))}))}
+const _hds79=hdSel;hdSel=function(){const L=g79Hd();return _hds79.apply(this,arguments)+(L.length?`<small class="hdl79">${L.map(x=>`${x.d}: <b>${x.n-x.u}</b> of ${x.n} left`).join(' · ')}</small>`:'')};
+let R79=null;
+function g79ShortRes(){const v=C().v,out=[];Object.values(bmResDefs()).forEach(d=>{if(d.rec==='short'&&bmResCur(d)<d.max)out.push([d.n,()=>{v.res=v.res||{};v.res[d.id]=d.max}])});
+ const g=g79Slots(),s=slotsCalc();if(s&&(s.hasPact||s.hasEE)){if(!g.man){const n=g.pu.reduce((a,b)=>a+b,0);if(n)out.push([(g.pl==='Pact'?'Pact':g.pl)+' slots',()=>g.pu.forEach((u,i)=>{if(u)g79SlotSet('p',i+1,-u)})])}
+  else{const all=!s.norm.some(Boolean),L=[];for(let l=1;l<=9;l++){const u=+v['se'+l]||0,k=all?0:s.pact[l-1]?Math.min(u,Math.max(0,(+v['st'+l]||0)-s.pact[l-1])):u;if(k<u)L.push([l,k])}if(L.length)out.push(['Pact slots',()=>L.forEach(([l,k])=>set('se'+l,k))])}}
+ const a=Object.entries(v.arcu||{}).filter(x=>x[1]==='short');if(a.length)out.push(['Signature Spells',()=>a.forEach(x=>delete v.arcu[x[0]])]);return out}
+shortRest=function(){if(g72Cl())return;const L=g79Hd(),f=L.filter(x=>x.n>x.u);R79={L,h:0,die:f.length===1?f[0].d:'',log:[],fx:{},sd:'',sv:'',so:0};g79ShortUi()};
+const g79ConM=()=>mod('con');
+function g79ShortUi(){const v=C().v,m=+v.mhp||0,h0=v.hp===''||v.hp==null?m:+v.hp||0,con=g79ConM(),x=R79.L.find(l=>l.d===R79.die),left=x&&x.n>x.u,any=R79.L.some(l=>l.n>l.u),res=g79ShortRes();
+ modal(`<div class="r79 s79"><h3>↺ Short Rest</h3><p class="pv79" id="r81h"></p><h4>Hit Dice</h4><div class="hd79">${R79.L.map((l,j)=>`<div class="hd79r${l.d===R79.die?' on':''}"><button type="button" class="dt79" aria-pressed="${l.d===R79.die}" ${l.n>l.u?'':'disabled'} onclick="R79.die='${l.d}';g79ShortUi()">${l.d}</button><span class="gm79${l.n>8?' many':''}">${Array.from({length:l.n},(_,i)=>{const on=i<l.n-l.u;return `<button type="button" class="gem${on?' on':''}" aria-label="${l.d} Hit Die ${i+1}, ${on?'available. Tap to mark as spent':'spent. Tap to restore'}" onclick="g79Gem(${j},${on?1:-1})"></button>`}).join('')}</span><b>${l.n-l.u} / ${l.n}</b></div>`).join('')||'<p>Set your class and level first.</p>'}</div>`+
+ (any&&!left?`<p>Choose a die to spend.</p>`:left?`<div class="ro79"><label for="r79n">Your ${x.d} roll</label><input id="r79n" type="number" inputmode="numeric" min="1" max="${x.d.slice(1)}" oninput="g79Rp()" onkeydown="if(event.key==='Enter')g79Spend()"><b id="r79t">${sg(con)} Con</b><button type="button" id="r79b" disabled onclick="g79Spend()">Spend ${x.d}</button></div>`:R79.L.length?'<p>No Hit Dice left.</p>':'')+
+ (R79.log.length?`<p>${R79.log.map(esc).join(' · ')}</p>`:'')+g81Rest()+`<ul class="li79">${res.length?`<li>✓ Back: ${res.map(r=>esc(r[0])).join(', ')}</li>`:''}${sodWs()?'<li>🏜 Wasteland: no Long Rest</li>':''}</ul><div class="go79"><button type="button" onclick="g79ShortGo()">Finish rest</button><button type="button" class="x" onclick="closeM()">Cancel</button></div></div>`,460);
+ g81Hp();const e=$('r79n');if(e&&R79.log.length)e.focus()}
+function g79Gem(j,d){const l=R79.L[j];l.u=Math.max(0,Math.min(l.n,l.u+d));g79ShortUi()}
+const g79Gain=n=>Math.max(g81Dur()?Math.max(2,2*g79ConM()):0,n+g79ConM());
+function g79Rp(){const e=$('r79n'),mx=+R79.die.slice(1),n=+e.value,ok=Number.isInteger(n)&&n>=1&&n<=mx;$('r79b').disabled=!ok;$('r79t').textContent=sg(g79ConM())+' Con'+(ok?' = '+g79Gain(n):'');return ok?n:0}
+function g79Spend(){const n=g79Rp(),l=R79.L.find(x=>x.d===R79.die);if(!n||!l||l.u>=l.n)return;l.u++;const g=g79Gain(n);R79.h+=g;R79.log.push(l.d+': '+n+' '+sg(g79ConM()).replace('+','+ ').replace('-','− ')+' = '+g+(g>Math.max(0,n+g79ConM())?' (Durable)':''));if(l.u>=l.n){const f=R79.L.filter(x=>x.n>x.u);R79.die=f.length===1?f[0].d:''}g79ShortUi()}
+function g79ShortGo(){const v=C().v,pre=g79Snap(),o=v.hp,m=+v.mhp||0,h0=v.hp===''||v.hp==null?m:+v.hp||0;const add=R79.h+g81Song(),gone=g81End();if(add){v.hp=m?Math.max(h0,Math.min(m,h0+add)):h0+add;dsUp(v,o)}
+ if(R79.L.some(l=>l.u)||v.hdu){v.hdu={};R79.L.forEach(l=>{if(l.u)v.hdu[l.d]=l.u})}
+ g79ShortRes().forEach(r=>r[1]());const n=v.hp-h0;R79=null;closeM();save();g79Log('Short Rest',pre);cbSyncPC();draw();battleDraw();g79Toast('↺ Short Rest'+(n>0?' · +'+n+' HP':'')+(gone.length?'<br><small>Ended: '+esc(gone.join(', '))+'</small>':''))}
+/* Long Rest: everything back, half the Hit Dice, Exhaustion −1, spells end */
+const _rest79=rest;rest=function(f){if(g72Cl())return;
+ if(sodWs()&&f!==1){modal(`<div class="r79 s79"><h3>No Long Rest</h3><p>Long rests don't work in the Wasteland. Take a Short Rest, or reach an Oasis first.</p><div class="op79"><button type="button" class="on" onclick="closeM();shortRest()">↺ Short Rest</button><button type="button" onclick="closeM();sodOasis(1)">🌴 Reached an Oasis<small>Long Rest</small></button></div><p><button type="button" class="x" onclick="closeM()">Cancel</button></p></div>`,460);return}
+ const pre=g79Snap(),v0=JSON.parse(JSON.stringify(C().v)),g0=g79Slots(),hd0=g79Hd(),pw=Object.values(bmResDefs()).filter(d=>d.rec!=='manual'&&bmResCur(d)<d.max).map(d=>d.n),h0=v0.hp;
+ _rest79.apply(this,arguments);const v=bS(),out=[];if(!(+v.mhp>0))v.hp=h0;
+ out.push(['❤ HP',(h0===''||h0==null?'—':h0)+' → '+(v.hp??'—')]);
+ const nn=g0.nu.reduce((a,b)=>a+b,0),pp=g0.pu.reduce((a,b)=>a+b,0);if(nn)out.push(['✦ Spell slots','+'+nn]);if(pp)out.push(['✦ '+g0.pl+' slots','+'+pp]);delete v.psu;delete v.arcu;
+ if(pw.length)out.push(['✓ Back',pw.join(', ')]);
+ let k=Math.max(1,Math.floor(hd0.reduce((a,x)=>a+x.n,0)/2)),back=[];const hu={};hd0.forEach(x=>{const b=Math.min(k,x.u);k-=b;if(b)back.push('+'+b+' '+x.d);if(x.u-b)hu[x.d]=x.u-b});if(hd0.some(x=>x.u)){v.hdu=hu;out.push(['⬢ Hit Dice',back.join(', ')+' ('+hd0.map(x=>(x.n-(hu[x.d]||0))+' of '+x.n+' '+x.d).join(', ')+')'])}
+ if(+v.exh>0){const e=+v.exh;v.exh=e-1;out.push(['😩 Exhaustion',e+' → '+(e-1)])}
+ const end=[];if(v.conc)end.push(v.conc.n);const known=new Set(CLB.map(b=>b.n));v.fx=v.fx.filter(f=>{const go=!f.neg&&(f.c||known.has(f.n)||BUFF_EXT.some(b=>b[0]===f.n))||(f.r!==''&&f.r!=null);if(go&&!end.includes(f.n))end.push(f.n);return !go});delete v.conc;v.ae76={};if(end.length)out.push(['⌛ Ended',end.join(', ')]);
+ save();g79Log('Long Rest',pre);cbSyncPC();draw();battleDraw();
+ modal(`<div class="r79 s79"><h3>🌙 Long Rest</h3><ul class="li79">${out.map(x=>`<li><b>${x[0]}</b> ${esc(String(x[1]))}</li>`).join('')}</ul><div class="go79"><button type="button" onclick="closeM()">Done</button><button type="button" class="x" onclick="closeM();g79Undo()">↶ Undo</button></div></div>`,420)};
+
+/* ---- Session Notes button: in Battle Mode it lives in the round bar; on a phone it sits in the header and floats only for a moment while you scroll up ---- */
+const _nm79=bsNoteM;bsNoteM=function(){_nm79.apply(this,arguments);const p=document.querySelector('#mdl .bfc');if(p)p.insertAdjacentHTML('beforeend',' <button type="button" onclick="closeM();if(!snOpen)snToggle()">Open notes</button>')};
+{const h=$('hlpbtn'),f=$('snfab');if(h&&f&&!$('snb79'))h.insertAdjacentHTML('beforebegin','<button type="button" id="snb79" aria-label="Session notes" title="Session notes" onclick="snToggle()">'+(f.querySelector('svg')||{outerHTML:'✎'}).outerHTML+'</button>');
+ let y0=window.scrollY||0,t=0;const hide=on=>document.body.classList.toggle('fab79',on);hide(true);
+ window.addEventListener('scroll',()=>{const y=window.scrollY||0;if(Math.abs(y-y0)<8)return;const up=y<y0&&y>140;y0=y;clearTimeout(t);hide(!up);if(up)t=setTimeout(()=>hide(true),2500)},{passive:true})}
+
+/* ---- help ---- */
+{const ed=(t,a,he)=>{const x=HELP.find(h=>h[1]===t);if(x)x[2]=a;if(he)HEN[t]=he};
+ ed('Hit Points & rests','Current, Max and Temp HP. Short Rest: choose a Hit Die, type your roll, and your Constitution is added; short-rest powers and pact slots come back. Long Rest: all HP, slots and powers, half of your Hit Dice, Exhaustion −1, and running spells end. ↶ Undo takes back a rest, damage or healing.','נוכחי, מקסימום וזמני. ב-Short Rest בוחרים Hit Die, מקלידים מה יצא, וה-Constitution נוסף לבד; כוחות של מנוחה קצרה ו-pact slots חוזרים. Long Rest מחזיר HP, סלוטים וכוחות, חצי מה-Hit Dice, מוריד Exhaustion ב-1 ומסיים לחשים פעילים. ↶ Undo מבטל מנוחה, נזק או ריפוי.');
+ ed('Death Saves & Hit Dice','Tick successes and failures while at 0 HP. Hit Dice: the sheet shows how many are left. Spend them in Short Rest; tap a gem there to correct the count.','מסמנים הצלחות (✓ ירוק) וכישלונות (☠ אדום) כשנמצאים ב-0 HP. מתחת ל-Hit Dice רואים כמה נשארו. מוציאים אותם ב-Short Rest, ולחיצה על יהלום שם מתקנת את הספירה.');
+ const k=HELP.findIndex(x=>x[1]==='Battle Mode');if(k>=0){const cat=HELP[k][0];HELP.splice(k+1,0,
+  [cat,'Damage, healing and Undo in battle','The bar at the top of Battle Mode shows HP, Temp HP and AC on both tabs. Type a number and tap − Hit or + Heal. Temp HP goes first. If you are concentrating, the save DC appears with Kept it / Lost it. ↶ takes back the last hit, heal, spell, potion or rest.','Your hearts are always on top. Oops, wrong number? Tap the arrow!','hit heal damage undo vital bar concentration'],
+  [cat,'Cast and Use','Cast on a spell row spends the slot, marks Action, Bonus or Reaction, and starts Concentration and the buff. If there is more than one way to pay, it asks which. Pact slots and normal slots are counted apart. Cantrips and spells marked “Free spell” use no slot. Use on a potion lowers its quantity.','Tap Cast to do your magic. Tap Use to drink a potion!','cast spell slot pact potion use'])}
+ HE['Damage, healing and Undo in battle']=['נזק, ריפוי וביטול','הלבבות תמיד למעלה. טעות במספר? לוחצים על החץ.'];HE['Cast and Use']=['Cast ו-Use','לוחצים Cast כדי להטיל לחש ו-Use כדי לשתות שיקוי.'];
+ HEN['Damage, healing and Undo in battle']='הפס למעלה מציג HP, Temp HP ו-AC בשתי הלשוניות. מקלידים מספר ולוחצים − Hit או + Heal. Temp HP יורד קודם. אם יש Concentration, מופיע ה-DC עם Kept it / Lost it. ↶ מבטל את הפעולה האחרונה: נזק, ריפוי, לחש, שיקוי או מנוחה.';
+ HEN['Cast and Use']='Cast בשורת הלחש מוריד סלוט, מסמן Action, Bonus או Reaction, ומפעיל Concentration ובאף. כשיש יותר מדרך אחת לשלם, נשאלים איזו. Pact slots וסלוטים רגילים נספרים בנפרד. Cantrips ולחשים שמסומנים Free spell לא מורידים סלוט. Use על שיקוי מוריד את הכמות.'}
+window.__r79=1;try{draw();battleDraw()}catch(e){console.warn(e)}
+
+
+/* ===== v1.80: Skills on one screen · party Skills for the DM · level up to the end ===== */
+/* the sticky rows sit below the header when the header itself is sticky */
+function g80Top(){const n=$('nav');if(!n)return;document.documentElement.style.setProperty('--nv80',(getComputedStyle(n).position==='sticky'?n.offsetHeight:0)+'px')}
+window.addEventListener('resize',g80Top);
+const _bma80=bmApply;bmApply=function(){const r=_bma80.apply(this,arguments);g80Top();return r};
+
+/* ---- Skills: the same sum as the sheet (calc) ---- */
+const g80Sk=i=>mod(SK[i][1])+(V('pr_'+i)?pb():0)+(V('ex_'+i)?pb():0);
+/* why ability checks have disadvantage; .s = this skill only, .m = only sometimes */
+function g80Dis(){const v=C().v,o=[],cd=Array.isArray(v.cond)?v.cond:[];if(cd.includes('Poisoned'))o.push({t:'Poisoned'});if(+v.exh>=1)o.push({t:'Exhaustion '+(+v.exh)});if(cd.includes('Frightened'))o.push({t:'Frightened',m:'while you see the source'});
+ (C().items||[]).forEach(it=>{const a=it.worn&&armOf(it);if(a&&a[5])o.push({t:a[0],s:SKI('Stealth')})});return o}
+const g80Mk=i=>`<i class="dm80${V('ex_'+i)?' e':V('pr_'+i)?' p':''}" aria-hidden="true"></i>`;
+const g80Why=(D,i)=>D.filter(d=>!d.m&&(d.s===undefined||d.s===i)).map(d=>d.t);
+function g80Skills(){if(dmS().on)return g80Party();const D=g80Dis(),all=D.filter(d=>d.s===undefined&&!d.m).map(d=>d.t),may=D.filter(d=>d.m),pi=SKI('Perception'),pp=V('ppO')!==''?V('ppO'):10+g80Sk(pi);
+ modal(`<div class="k80"><h3>Skills · ${esc(V('name')||'Unnamed')}</h3>${all.length?`<p class="ds80">Disadvantage on all: ${all.map(esc).join(', ')}</p>`:''}${may.map(d=>`<p class="ds80">${esc(d.t)}: disadvantage <small>${esc(d.m)}</small></p>`).join('')}<div class="k80g">${SK.map((s,i)=>{const w=D.filter(d=>d.s===i).map(d=>d.t),n=V('ex_'+i)?'expertise':V('pr_'+i)?'proficient':'';return `<div class="k80s${n?' pr':''}" title="${esc(s[0])}${n?', '+n:''}">${g80Mk(i)}<span>${s[0]}${w.length?`<small>Disadv. · ${esc(w.join(', '))}</small>`:''}</span><b>${sg(g80Sk(i))}</b></div>`}).join('')}</div><div class="ky80"><span><i class="dm80 p"></i>Proficient</span><span><i class="dm80 e"></i>Expertise</span></div><p>Passive Perception <b>${esc(pp)}</b></p><p><button type="button" onclick="closeM()">Close</button></p></div>`,520)}
+function g80Party(i){const d=dmS();if(i!==undefined){d.sk80=i;save()}const k=d.sk80===undefined?SKI('Perception'):+d.sk80,L=partyIds().map(id=>withChar(id,()=>({n:V('name')||'Unnamed',x:g80Sk(k),m:g80Mk(k),w:g80Why(g80Dis(),k),f:g80Dis().filter(z=>z.m)}))).sort((a,b)=>b.x-a.x||a.n.localeCompare(b.n));
+ modal(`<div class="k80"><h3>${SK[k][0]} · Party</h3>${L.length?L.map(p=>`<div class="pt80">${p.m}<span>${esc(p.n)}${p.w.length?`<small>Disadvantage: ${esc(p.w.join(', '))}</small>`:''}${p.f.length?`<small>Frightened: disadvantage while it sees the source</small>`:''}</span><b>${sg(p.x)}</b></div>`).join(''):'<p>No party yet. Add characters in the Party tab.</p>'}<div class="pk80">${SK.map((s,j)=>`<button type="button" class="${j===k?'on':''}" aria-pressed="${j===k}" onclick="g80Party(${j})">${s[0]}</button>`).join('')}</div><p><button type="button" onclick="closeM()">Close</button></p></div>`,520)}
+{const t=document.querySelector('main>.tabs');if(t)t.insertAdjacentHTML('beforeend','<div class="tab sk80" role="button" tabindex="0" onclick="g80Skills()" onkeydown="if(event.key===\'Enter\')g80Skills()">Skills</div>');
+ const m=$('dm');if(m)m.insertAdjacentHTML('beforebegin','<div id="sk80d"><button type="button" onclick="g80Skills()">🎯 Party Skills</button></div>')}
+const _bd80=battleDraw;battleDraw=function(){_bd80.apply(this,arguments);const r=document.querySelector('#battle .clnowr');if(r&&!r.querySelector('.sk80b'))r.insertAdjacentHTML('beforeend','<button type="button" class="clnowb sk80b" onclick="g80Skills()">🎯 Skills</button>')};
+
+/* ---- Level up: Hit Points, then every open choice, one after another ----
+   v.lup {n, hp:[{c,l}]} = levels whose HP was not decided yet · v.hpg {class:{level:roll}} = rolls already in Max HP · v.hpcm = the Con modifier Max HP was built with */
+const G80={on:false,cur:'',news:'',done:[],v:{}};let g80Lv={};
+const g80D=c=>CI[c]?CI[c][0]:8,g80Avg=c=>Math.floor(g80D(c)/2)+1,g80Key=x=>x.c+'|'+x.l;
+function g80Pend(){const v=C().v,L=mcLv();return((v.lup&&v.lup.hp)||[]).filter(x=>(L[x.c]||0)>=x.l)}
+/* rows of the HP step; with no Max HP yet, all levels count and level 1 of the first class is the full die */
+function g80Rows(){const v=C().v,p=bmCls();if(+v.mhp>0)return g80Pend();const L=mcLv(),o=[];Object.keys(L).forEach(c=>{for(let l=1;l<=L[c];l++)o.push(c===p&&l===1?{c,l,fix:g80D(c)}:{c,l})});return o}
+function g80Adj(){const v=C().v;if(!(+v.mhp>0))return null;const cm=mod('con'),was=v.hpcm===undefined?cm:+v.hpcm,lv=Math.max(0,mcTot()-g80Pend().length),con=(cm-was)*lv,h=g71Hp(),ex=g80Pend().length?0:h.n-(+v.hpb71||0);return con||ex?{con,was,cm,lv,ex,parts:h.parts.map(x=>x[0]).join(', ')}:null}
+function g80Decs(){const o=[],s=new Set();decActive().forEach(r=>{if(r.done||s.has(r.key))return;s.add(r.key);o.push(r)});return o.sort((a,b)=>(b.d.kind==='sub')-(a.d.kind==='sub')||(+b.lv||0)-(+a.lv||0))}
+function g80Steps(){const v=C().v,o=[];if(g80Pend().length)o.push({k:'hp',t:'Hit Points',s:'Max HP '+(+v.mhp||'—')});else if(g80Adj())o.push({k:'adj',t:'Max HP change',s:g80Adj().con?'Constitution':'Feature'});
+ g80Decs().forEach(r=>o.push({k:'d:'+r.key,t:String(r.lab).replace(/\s*\(.*$/,''),s:r.ctx&&r.ctx.race?'Race':String(r.key).split('|')[0]+' '+r.lv}));
+ const q=sreqState();if(q.missing)o.push({k:'sp',t:'Spells',s:q.txt});return o}
+function g80Hub(){const v=C().v,S0=g80Steps(),n=mcTot();G80.on=true;G80.cur='~';const dn=G80.done;
+ modal(`<div class="l80"><div class="luh"><span>Level up!</span><b>Level ${n}</b><em>${Object.entries(mcLv()).map(([k,l])=>esc(k)+' '+l).join(' · ')}</em></div><div class="st80">${dn.map(t=>`<button type="button" class="ok" disabled><i>✓</i><span>${esc(t[0])}</span><small>${esc(t[1])}</small></button>`).join('')}${S0.map((x,i)=>`<button type="button" class="${i?'':'nx'}" onclick="g80Open('${esc(x.k).replace(/'/g,"\\'")}')"><i>${dn.length+i+1}</i><span>${esc(x.t)}</span><small>${esc(x.s||'')}</small></button>`).join('')}</div>`+
+ `<div class="go80">${S0.length?`<button type="button" class="w" onclick="g80Open('${esc(S0[0].k).replace(/'/g,"\\'")}')">Next: ${esc(S0[0].t)}</button><button type="button" class="x w" onclick="g80Later()">Later</button>`:`<button type="button" class="w" onclick="g80End()">✓ All done</button>`}</div>${G80.news}</div>`,520);G80.cur=''}
+function g80Later(){G80.on=false;closeM();draw()}
+function g80End(){const v=C().v;delete v.lup;G80.on=false;G80.done=[];G80.news='';save();closeM();draw()}
+function g80Open(k){G80.cur=k;if(k==='hp')return g80HpUi();if(k==='adj')return g80AdjUi();if(k==='sp'){spBrowse();return}
+ const key=k.slice(2);decOpen(key);if(!$('mdl')){G80.on=false;decGo()}}
+function g80Was(k){return k&&!g80Steps().some(x=>x.k===k)}
+/* a closed window inside the flow: saved = next step, cancelled = back to the list */
+const _cm80=closeM;closeM=function(){const had=!!$('mdl'),r=_cm80.apply(this,arguments);if(had&&G80.on&&!G80.cur)G80.on=false;else if(had&&G80.on){const id=C().id;setTimeout(()=>{if(!G80.on||$('mdl')||$('cbsh')||C().id!==id)return;const k=G80.cur;
+  if(k&&k!=='hp'&&k!=='adj'&&g80Was(k)){const r=k==='sp'?null:decActive().find(x=>'d:'+x.key===k);G80.done.push(r?[String(r.lab).replace(/\s*\(.*$/,''),(r.ch||[]).join(', ')]:['Spells','✓']);const n=g80Steps()[0];if(n)return g80Open(n.k)}
+  g80Hub()},40)}return r};
+const _mo80=modal;modal=function(){const r=_mo80.apply(this,arguments),o=$('mdl');if(o&&G80.on){const f=o.onclick;o.onclick=e=>{if(e.target===o){G80.on=false;setTimeout(()=>{try{g80Ban()}catch(x){}},0)}return f&&f.call(o,e)}}return r};
+
+function g80HpUi(){const R=g80Rows();modal(`<div class="l80"><h3>Hit Points</h3>${R.map((x,i)=>x.fix?`<div class="hr80"><span>${esc(x.c)} ${x.l}</span><b>${x.fix}</b><small>full d${x.fix}</small></div>`:`<div class="hr80"><span><label for="h80_${i}">${esc(x.c)} ${x.l}<small>your d${g80D(x.c)} roll</small></label></span><input id="h80_${i}" type="number" inputmode="numeric" min="1" max="${g80D(x.c)}" value="${esc(G80.v[g80Key(x)]||'')}" oninput="G80.v['${esc(g80Key(x))}']=this.value;g80HpP()"><button type="button" onclick="$('h80_${i}').value=G80.v['${esc(g80Key(x))}']=${g80Avg(x.c)};g80HpP()">Average ${g80Avg(x.c)}</button></div>`).join('')}<div id="h80p"></div><div class="go80"><button type="button" class="w" id="h80ok" disabled onclick="g80HpGo()">Apply</button><button type="button" onclick="g80HpSkip()">Already added</button><button type="button" class="x" onclick="closeM()">Back</button></div></div>`,460);g80HpP()}
+function g80HpC(){const v=C().v,R=g80Rows(),cm=mod('con'),m=+v.mhp||0,ups={};let ok=R.length>0,sum=0;R.forEach(x=>{const n=x.fix||+G80.v[g80Key(x)];if(!Number.isInteger(n)||n<1||n>g80D(x.c)){ok=false;return}sum+=Math.max(1,n+cm);const u=ups[x.c]=ups[x.c]||[x.c,99,0];u[1]=Math.min(u[1],x.l-1);u[2]=Math.max(u[2],x.l)});
+ const row=g72LvHp(R.length?Object.values(R.reduce((a,x)=>{const u=a[x.c]=a[x.c]||[x.c,99,0];u[1]=Math.min(u[1],x.l-1);u[2]=Math.max(u[2],x.l);return a},{})):[])[0],ex=m?(row?+(row[1].match(/\+(\d+)/)||[0,0])[1]:0):g71Hp().n,a=m?g80Adj():null;
+ return{R,ok,cm,sum,ex,m,con:a?a.con:0,was:a?a.was:cm,lv:a?a.lv:0,parts:row?row[1].replace(/<button.*$/,'').replace(/<[^>]+>/g,''):g71Hp().parts.map(p=>p[0]).join(', '),n:m+sum+ex+(a?a.con:0)}}
+function g80HpP(){const x=g80HpC(),e=$('h80p');if(!e)return;e.innerHTML=`<p>${sg(x.cm)} Con on each level${x.ex?` · +${x.ex} ${esc(x.parts.replace(/^\+\d+\s*/,''))}`:''}${x.con?`<br>Con ${sg(x.was)} → ${sg(x.cm)}: ${sg(x.con)} for ${x.lv} earlier level${x.lv>1?'s':''}`:''}</p><p class="pv79">Max HP ${x.m||'—'} → <em>${x.ok?x.n:'?'}</em></p>`;$('h80ok').disabled=!x.ok}
+function g80HpGo(){const x=g80HpC();if(!x.ok)return;const v=C().v,pre=g79Snap(),add=x.n-x.m;v.hpg=v.hpg||{};x.R.forEach(r=>{(v.hpg[r.c]=v.hpg[r.c]||{})[r.l]=r.fix||+G80.v[g80Key(r)]});v.mhp=x.n;
+ if(!x.m){if(!(+v.hp>0))v.hp=x.n}else if(v.hp!==''&&v.hp!=null&&+v.hp>0)v.hp=Math.max(1,Math.min(x.n,+v.hp+add));
+ v.hpb71=x.m?(+v.hpb71||0)+x.ex:g71Hp().n;v.hpcm=x.cm;if(v.lup)v.lup.hp=[];G80.v={};G80.done.push(['Hit Points',(x.m||'—')+' → '+x.n]);save();g79Log('Max HP '+(x.m||'—')+' → '+x.n,pre);g80After()}
+function g80HpSkip(){const v=C().v,x=g80HpC();if(v.lup)v.lup.hp=[];if(x.m){v.hpb71=(+v.hpb71||0)+x.ex;v.hpcm=x.cm}G80.v={};G80.done.push(['Hit Points','already added']);save();g80After()}
+function g80After(){cbSyncPC();draw();if(dmS().bm)battleDraw();if(!G80.on){closeM();return}const n=g80Steps()[0];if(n)g80Open(n.k);else g80Hub()}
+function g80AdjTxt(a){return[a.con?`Con ${sg(a.was)} → ${sg(a.cm)}: ${sg(a.con)} (${a.lv} level${a.lv>1?'s':''})`:'',a.ex?`${a.parts||'Removed feature'}: ${sg(a.ex)}`:''].filter(Boolean)}
+function g80AdjUi(){const a=g80Adj(),m=+C().v.mhp;if(!a)return closeM();modal(`<div class="l80"><h3>Max HP change</h3><p>${g80AdjTxt(a).map(esc).join('<br>')}</p><p class="pv79">Max HP ${m} → <em>${Math.max(1,m+a.con+a.ex)}</em></p><div class="go80"><button type="button" class="w" onclick="g80AdjGo(1)">Apply</button><button type="button" onclick="g80AdjGo(0)">Keep ${m}</button><button type="button" class="x" onclick="closeM()">Back</button></div></div>`,420)}
+function g80AdjGo(yes,conOnly){const v=C().v,a=g80Adj();if(!a)return;const pre=g79Snap(),m=+v.mhp,add=a.con+(conOnly?0:a.ex);if(yes){v.mhp=Math.max(1,m+add);if(+v.hp>0)v.hp=Math.max(1,Math.min(v.mhp,+v.hp+add))}
+ v.hpcm=a.cm;if(!conOnly)v.hpb71=g71Hp().n;if(G80.on)G80.done.push(['Max HP change',yes?m+' → '+v.mhp:'kept '+m]);save();const e=g79Log(yes?'Max HP '+m+' → '+v.mhp:'Kept Max HP',pre);g80After();if(!G80.on&&yes&&e)g79Toast('Max HP '+m+' → '+v.mhp)}
+/* on the sheet: a waiting level up, and a Con change outside a level up */
+function g80Ban(){const p=$('p0');if(!p)return;const v=C().v;let b=$('lup80');const n=v.lup&&!g72Cl()?g80Steps().length:0;if(v.lup&&!n&&!G80.on)delete v.lup;if(!n){if(b)b.remove()}else{if(!b){p.insertAdjacentHTML('afterbegin','<div id="lup80"></div>');b=$('lup80')}b.innerHTML=`<button type="button" onclick="g80Hub()">⬆ Finish level up · ${n} left</button>`}
+ const hb=document.querySelector('#p0 .hpb'),old=$('sg80');if(old)old.remove();if(!hb||g72Cl())return;if(!(+v.mhp>0)){delete v.hpcm;return}if(v.hpcm===undefined){v.hpcm=mod('con');return}
+ const a=g80Adj();if(!a||!a.con||g80Pend().length)return;const f=hb.querySelector('.f.big')||hb.firstElementChild;f.insertAdjacentHTML('afterend',`<div class="acsug sg80" id="sg80"><span>Con ${sg(a.was)} → ${sg(a.cm)}: Max HP <b>${v.mhp} → ${Math.max(1,+v.mhp+a.con)}</b></span><button type="button" class="sm" onclick="g80AdjGo(1,1)">Apply</button><button type="button" class="sm" onclick="g80AdjGo(0,1)">Keep</button></div>`)}
+const _dr80=draw;draw=function(){const r=_dr80.apply(this,arguments);try{const id=C().id;if(g80Lv[id]===undefined)g80Lv[id]=mcLv();g80Ban();g80Top()}catch(e){console.warn(e)}return r};
+const _ca80=calc;calc=function(){const r=_ca80.apply(this,arguments);try{if(window.__r80)g80Ban()}catch(e){}return r};
+/* the old window's "what's new" part stays, below the steps */
+const _lu80=luShow;luShow=function(b,n){if(g72Cl())return;const v=C().v,L=mcLv(),old=v.lup&&v.lup.hp||[],seen=new Set(old.map(g80Key));v.lup={n,hp:old.filter(x=>(L[x.c]||0)>=x.l)};
+ Object.keys(L).forEach(c=>{for(let l=(b.cl[c]||0)+1;l<=L[c];l++)if(!seen.has(c+'|'+l))v.lup.hp.push({c,l})});save();
+ let h='';const m=modal;modal=x=>{h=x};try{_lu80(b,n)}finally{modal=m}
+ const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.luh,.lub').forEach(e=>e.remove());d.querySelectorAll('.lut').forEach(e=>{if(e.previousElementSibling)e.previousElementSibling.remove();e.remove()});d.querySelectorAll('tr').forEach(t=>{if(/^(Hit points \(|Extra max HP)/.test(t.textContent))t.remove()});
+ G80.news=d.innerHTML;G80.done=[];G80.v={};g80Hub();try{g80Ban()}catch(e){}};
+/* an imported character is not a level up: forget what the replaced “New Hero” looked like */
+const _ip80=impPlace;impPlace=function(c){const r=_ip80.apply(this,arguments);[lvSeen,luSnap,g80Lv].forEach(o=>delete o[c.id]);return r};
+/* going down again after a mistake: HP that was never confirmed just disappears; confirmed HP is offered back */
+let G80N=null;
+const _af80=autoFill;autoFill=function(){const c=C(),id=c.id,was=g80Lv[id]||mcLv(),r=_af80.apply(this,arguments);if(g72Cl()||C().id!==id)return r;const v=c.v,now=mcLv(),sum=o=>Object.values(o).reduce((a,b)=>a+b,0);g80Lv[id]=now;
+ if(sum(now)<sum(was)){const gone=[];Object.keys(was).forEach(k=>{for(let l=(now[k]||0)+1;l<=was[k];l++)gone.push({c:k,l})});const wait=new Set((v.lup&&v.lup.hp||[]).map(g80Key)),D=gone.filter(x=>!wait.has(g80Key(x)));if(v.lup){v.lup.hp=v.lup.hp.filter(x=>(now[x.c]||0)>=x.l);if(!v.lup.hp.length)delete v.lup}save();
+  if(D.length&&+v.mhp>0){const cm=v.hpcm===undefined?mod('con'):+v.hpcm;G80N={D:D.map(x=>{const q=((v.hpg||{})[x.c]||{})[x.l];return Object.assign(x,{rec:q!==undefined,n:Math.max(1,(q===undefined?g80Avg(x.c):+q)+cm)})}),ex:v.hpb71===undefined?0:Math.max(0,(+v.hpb71||0)-g71Hp().n)};g80DownUi()}else{G80.on=false;draw()}}
+ return r};
+function g80DownUi(){G80.on=false;const m=+C().v.mhp;modal(`<div class="l80"><h3>Level down</h3>${G80N.D.map((x,i)=>`<div class="hr80"><span>${esc(x.c)} ${x.l}<small>${x.rec?'what you added':'average, change it if needed'}</small></span><input type="number" inputmode="numeric" min="0" value="${x.n}" aria-label="HP to remove for ${esc(x.c)} ${x.l}" oninput="G80N.D[${i}].n=Math.max(0,+this.value||0);g80DownP()"><b>HP</b></div>`).join('')}<div id="d80p"></div><div class="go80"><button type="button" class="w" onclick="g80DownGo(1)">Lower Max HP</button><button type="button" class="x w" onclick="g80DownGo(0)">Keep ${m}</button></div></div>`,440);g80DownP()}
+const g80DownN=()=>Math.max(1,+C().v.mhp-G80N.D.reduce((a,x)=>a+x.n,0)-G80N.ex);
+function g80DownP(){const e=$('d80p');if(e)e.innerHTML=`${G80N.ex?`<p>−${G80N.ex} from features</p>`:''}<p class="pv79">Max HP ${C().v.mhp} → <em>${g80DownN()}</em></p>`}
+function g80DownGo(yes){const v=C().v,pre=g79Snap(),m=+v.mhp;if(yes){v.mhp=g80DownN();if(+v.hp>v.mhp)v.hp=v.mhp;if(v.hpb71!==undefined)v.hpb71=g71Hp().n}
+ G80N.D.forEach(x=>{if(v.hpg&&v.hpg[x.c])delete v.hpg[x.c][x.l]});G80N=null;closeM();save();g79Log('Level down HP',pre);cbSyncPC();draw();if(yes)g79Toast('Max HP '+m+' → '+v.mhp)}
+
+/* ---- help ---- */
+{const ed=(t,a,he)=>{const x=HELP.find(h=>h[1]===t);if(x)x[2]=a;HEN[t]=he};
+ ed('Skills','First box: proficient. Second box: expertise (double proficiency). The Skills button (top row, and in Battle Mode) shows all 18 on one screen, with Disadvantage from Poisoned or Exhaustion. In DM Mode, Party Skills compares the whole party for one skill, highest first.','תיבה ראשונה: מיומנות. שנייה: מומחיות (בונוס כפול). כפתור Skills (בשורה העליונה וב-Battle Mode) מציג את כל ה-18 במסך אחד, עם Disadvantage בגלל Poisoned או Exhaustion. ב-DM Mode, הכפתור Party Skills משווה את כל הקבוצה ב-Skill אחד, מהגבוה לנמוך.');
+ ed('Level up','Raise your level (or a multiclass level) and a window takes you through it: type your Hit Die roll or take the average, see Max HP old → new, and Apply. Then every open choice comes one after another. Later keeps the rest under “Finish level up”. Lowering the level offers to take the HP back.','מעלים רמה (או רמה של קלאס נוסף) והחלון מוביל צעד צעד: מקלידים מה יצא ב-Hit Die או לוקחים ממוצע, רואים Max HP ישן ← חדש, ורק Apply משנה. אחר כך כל בחירה פתוחה אחת אחרי השנייה. Later שומר את השאר תחת "Finish level up". הורדת רמה מציעה להחזיר את ה-HP.')}
+window.__r80=1;try{draw();battleDraw();g80Top()}catch(e){console.warn(e)}
+
+
+/* ===== v1.81: Divine Smite slots · Song of Rest and Durable · short rest ends short effects · multiclass from a PDF ===== */
+/* ---- Divine Smite: choose the slot, see the dice, roll them yourself ---- */
+function g81SmB(f){return !window.__r81||!/^(Divine|Eldritch) Smite$/.test(f.n)||g72Cl()?'':`<span class="sm81"><button type="button" class="cast79" onclick="g81Smite(${f.n==='Eldritch Smite'?1:0})" aria-label="${f.n}">Smite</button></span>`}
+let M81=null;
+function g81Smite(el){const g=g79Slots(),o=[];for(let l=1;l<=9;l++){const i=l-1,a=el&&!g.man?0:g.n[i]-g.nu[i],b=el&&g.pl!=='Pact'?0:g.p[i]-g.pu[i];if(b>0)o.push({k:'p',l,t:ORD(l)+' · '+g.pl,s:b+' of '+g.p[i]+' left'});if(a>0)o.push({k:'n',l,t:ORD(l)+(g.p.some(Boolean)?' · Spell slot':' level'),s:a+' of '+g.n[i]+' left'})}
+ M81={el:el?1:0,n:el?'Eldritch Smite':'Divine Smite',o,sel:o.length===1?0:-1,u:0,c:0};g81SmUi()}
+const g81Dice=()=>((M81.el?1+M81.o[M81.sel].l:Math.min(5,1+M81.o[M81.sel].l))+(M81.u?1:0))*(M81.c?2:1)+'d8';
+function g81SmUi(){const x=M81,bt=(on,js,t,s,c)=>`<button type="button" class="${on?'on ':''}${c||''}" aria-pressed="${!!on}" onclick="${js};g81SmUi()">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`;
+ const H=`<div class="s79"><h4>${x.n}</h4>${x.el&&dmS().bm&&g76Ae().es?'<p class="wn79">Already used this turn</p>':''}${x.o.length?`<h5>Which slot?</h5><div class="op79">${x.o.map((o,j)=>bt(x.sel===j,'M81.sel='+j,o.t,o.s,o.k==='p'?'pm':'')).join('')}</div><div class="op79">${x.el?'':bt(x.u,'M81.u=+!M81.u','Undead or fiend','+1d8')}${bt(x.c,'M81.c=+!M81.c','Critical hit','double dice')}</div><p class="rl81">${x.sel<0?'–':'Roll '+g81Dice()+(x.el?' force':' radiant')}</p>`:`<p class="wn79">No ${x.el?'pact ':''}slots left.</p>`}<div class="go79"><button type="button" onclick="g81SmGo()" ${x.sel<0?'disabled':''}>Smite</button><button type="button" class="x" onclick="cbSheetClose()">Cancel</button></div></div>`,p=document.querySelector('#cbsh .cbsp>.s79');if(p)p.outerHTML=H;else cbSheet(H)}
+function g81SmGo(){const o=M81&&M81.o[M81.sel];if(!o)return;const d=g81Dice(),pre=g79Snap(),{el,n}=M81;cbSheetClose();g79SlotSet(o.k,o.l,1);if(el&&dmS().bm)g76Ae().es=1;M81=null;save();g79Log(n,pre);try{slroDraw()}catch(e){}battleDraw();g79Toast('<b>'+n+': '+d+(el?' force':' radiant')+'</b> · '+esc(o.t)+(el?'<br><small>Huge or smaller: you can knock it prone</small>':''))}
+
+/* ---- Short Rest: Durable, Song of Rest, and effects that are over after an hour ---- */
+function g81Dur(){const v=C().v;return(v.feats||[]).some(f=>/^durable$/i.test(String(f.n||'').trim()))||/(^|\n)\s*durable\b/i.test(String(v.feat||''))}
+const g81SrDie=()=>{const l=mcLv().Bard||0;return l<2?'':l<9?'d6':l<13?'d8':l<17?'d10':'d12'};
+const g81Song=()=>{if(!R79||!R79.log.length||!R79.sd)return 0;const n=+R79.sv;return Number.isInteger(n)&&n>=1&&n<=+R79.sd.slice(1)?n:0};
+const G81_1H=['armorofagathys','longstrider','bardicinspiration','wardingbond'],G81_LONG=['suggestion','findthepath','moveearth','controlweather'];
+/* every running effect, with the likely answer; a tap changes it */
+function g81Fx(){const v=bS(),o=[],cn=v.conc&&v.conc.n;if(cn){const k=bmN(cn),f=v.fx.find(x=>x.c&&x.cn===cn);let end=!G81_LONG.includes(k);if(G79_MARK.includes(k)){const g=g79Slots(),l=+v.conc.l||(k==='hex'?g.p.reduce((a,n,i)=>n?i+1:a,0):0);end=l<3}else if(f&&f.r!==''&&f.r!=null)end=+f.r<=600;o.push({k:'c',n:cn,end,c:1})}
+ v.fx.forEach(f=>{if(f.c&&f.cn===cn)return;const t=f.r!==''&&f.r!=null;o.push({k:'f'+f.n,n:f.n,end:t?+f.r<=600:!f.neg&&G81_1H.includes(bmN(f.n))})});
+ o.forEach(x=>{if(R79&&R79.fx[x.k]!==undefined)x.end=R79.fx[x.k]});return o}
+function g81FxT(i){const x=g81Fx()[i];if(x){R79.fx[x.k]=!x.end;g79ShortUi()}}
+function g81Rest(){const L=g81Fx(),hr=g81SrDie();if(hr&&!R79.sd)R79.sd=hr;let h='';
+ if(R79.log.length)h+=R79.sd?`<div class="ro79"><label for="r81s">🎵 Song of Rest ${R79.sd} roll</label><input id="r81s" type="number" inputmode="numeric" min="1" max="${R79.sd.slice(1)}" value="${esc(R79.sv)}" oninput="R79.sv=this.value;g81Hp()"></div>${hr?'':'<div class="so81"><button type="button" class="x" onclick="R79.sd=\'\';R79.sv=\'\';g79ShortUi()">No Song of Rest</button></div>'}`:R79.so?`<p>Your Bard’s die</p><div class="so81">${['d6','d8','d10','d12'].map(d=>`<button type="button" onclick="R79.sd='${d}';R79.so=0;g79ShortUi()">${d}</button>`).join('')}</div>`:'<div class="so81"><button type="button" onclick="R79.so=1;g79ShortUi()">🎵 Song of Rest</button></div>';
+ if(L.length)h+=`<h4>Effects</h4><div class="op79 ef81">${L.map((x,i)=>`<button type="button" class="${x.end?'':'on'}" aria-pressed="${!x.end}" onclick="g81FxT(${i})">${x.c?'🔮 ':''}${esc(x.n)}<small>${x.end?'⌛ Ends':'Stays'}</small></button>`).join('')}</div>`;return h}
+function g81Hp(){const v=C().v,m=+v.mhp||0,h0=v.hp===''||v.hp==null?m:+v.hp||0,a=R79.h+g81Song(),h=m?Math.min(m,h0+a):h0+a,e=$('r81h');if(e)e.innerHTML=`${h0}${a?' → <em>'+h+'</em>':''} / ${m||'—'} HP`}
+function g81End(){const v=bS(),out=[];g81Fx().filter(x=>x.end).forEach(x=>{out.push(x.n);if(x.c)g79CcEnd(v);else v.fx=v.fx.filter(f=>f.n!==x.n);if(bmN(x.n)==='armorofagathys')v.thp=0});return out}
+
+/* ---- PDF: “Warlock (The Hexblade) 2 / Paladin (Oath of Vengeance) 3” ---- */
+function g81Cls(t){const P=String(t||'').replace(/\s+/g,' ').split(/\s*[\/,;&+|]\s*(?![^()]*\))/).filter(Boolean).map(x=>x.trim().match(/^([A-Za-z][A-Za-z' ’]*?)\s*(?:\(([^)]*)\))?\s*(?:lvl\.?|level|lv\.?)?\s*(\d{1,2})$/i));
+ if(!P.length||P.some(m=>!m))return null;const o=P.map(m=>({c:ciKey(m[1]),l:Math.max(1,Math.min(20,+m[3])),sub:(m[2]||'').trim()}));return o.some(x=>!x.c)||new Set(o.map(x=>x.c)).size!==o.length?null:o}
+
+/* ---- help ---- */
+{const ad=(t,a,he)=>{const x=HELP.find(h=>h[1]===t);if(x)x[2]+=' '+a;if(HEN[t])HEN[t]+=' '+he};
+ ad('Hit Points & rests','Short Rest also counts Durable and Song of Rest, and lists running effects: tap one to choose Ends or Stays.','Short Rest מחשב גם Durable ו-Song of Rest, ומציג אפקטים פעילים: לוחצים כדי לבחור Ends או Stays.');
+ ad('Cast and Use','Cast is also on the Spells page. Smite on Divine Smite or Eldritch Smite asks for a slot and shows which dice to roll. After a bonus action spell, a reminder says you can only add a cantrip that takes 1 action.','Cast נמצא גם בעמוד Spells. כפתור Smite ב-Divine Smite וב-Eldritch Smite שואל איזה סלוט ומראה אילו קוביות להטיל. אחרי לחש ב-Bonus Action מופיעה תזכורת שאפשר להוסיף רק Cantrip של Action.')}
+window.__r81=1;try{draw();battleDraw()}catch(e){console.warn(e)}
 
 </script></body></html>
